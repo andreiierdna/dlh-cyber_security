@@ -1,0 +1,564 @@
+{
+  "version": "1.1.0",
+  "author": "Andrei",
+  "description": "MedDefense unified event schema. Every normalized record carries every field below; optional fields with no value are explicit null, never absent.",
+  "conventions": {
+    "timestamps": "ISO 8601 UTC with second precision and a Z suffix, e.g. 2026-04-08T14:32:17Z",
+    "null_policy": "Optional fields without a value are null; required fields are never null or empty",
+    "source_types": ["windows_json", "linux_text", "firewall", "suricata", "pcap"],
+    "event_category_values": ["authentication", "session", "account_management", "process", "script", "scheduled_task", "service", "file", "registry", "dns", "network", "network_alert", "network_flow", "audit", "system", "other"],
+    "event_outcome_values": ["success", "failure"],
+    "severity_values": ["info", "low", "medium", "high", "critical"],
+    "zone_values": "zone_id from network_zones.json, or unknown when an IP matches no declared zone",
+    "changelog": {
+      "1.1.0": "Network source types firewall/suricata/pcap; categories network_alert and network_flow; added action, bytes_total, duration_seconds and the asset object; rule_name renamed to signature; zones fall back to unknown",
+      "1.0.0": "Initial schema"
+    }
+  },
+  "fields": [
+    {
+      "name": "record_id",
+      "type": "string",
+      "required": true,
+      "description": "Deterministic 32-character hex identifier derived from the source file and line the record came from",
+      "justification": "Gives every downstream project a stable key to cite, join and deduplicate on, and stays identical across pipeline reruns.",
+      "source_mapping": null
+    },
+    {
+      "name": "timestamp",
+      "type": "timestamp",
+      "required": true,
+      "description": "Time the event occurred, converted to ISO 8601 UTC",
+      "justification": "The timeline, baselines and every time-window detection rule sort and filter on one comparable clock.",
+      "source_mapping": {
+        "windows_json": "timestamp_raw (ISO 8601)",
+        "linux_text": "timestamp_raw (syslog 'Mon DD HH:MM:SS' + year_hint, or auditd epoch seconds)",
+        "firewall": "timestamp (Unix epoch seconds)",
+        "suricata": "timestamp (ISO 8601 with microseconds and offset)",
+        "pcap": "start_time (MM/DD/YYYY HH:MM:SS AM/PM in CST, converted to UTC)"
+      }
+    },
+    {
+      "name": "timestamp_raw",
+      "type": "string",
+      "required": true,
+      "description": "Timestamp exactly as written by the source before any conversion",
+      "justification": "Lets an analyst prove or correct a timestamp conversion, such as the planted clock skew and wrong-timezone records, without reopening raw files.",
+      "source_mapping": {
+        "windows_json": "timestamp_raw",
+        "linux_text": "timestamp_raw",
+        "firewall": "timestamp",
+        "suricata": "timestamp",
+        "pcap": "start_time"
+      }
+    },
+    {
+      "name": "hostname",
+      "type": "string",
+      "required": false,
+      "description": "Name of the host that produced or recorded the event, null when the source does not record one",
+      "justification": "It is the join key for asset enrichment and per-host baselines; it is optional because auditd exports without node= and network devices carry no host.",
+      "source_mapping": {
+        "windows_json": "hostname",
+        "linux_text": "hostname (syslog header, or auditd node=/hostname= key)",
+        "firewall": null,
+        "suricata": null,
+        "pcap": null
+      }
+    },
+    {
+      "name": "source_type",
+      "type": "string",
+      "required": true,
+      "description": "Source class of the record: windows_json, linux_text, firewall, suricata or pcap",
+      "justification": "Lets analysts and rules scope a query to one telemetry source and trace every record back to the parser that produced it.",
+      "source_mapping": {
+        "windows_json": "constant: windows_json",
+        "linux_text": "constant: linux_text",
+        "firewall": "constant: firewall",
+        "suricata": "constant: suricata",
+        "pcap": "constant: pcap"
+      }
+    },
+    {
+      "name": "source_origin",
+      "type": "string",
+      "required": true,
+      "description": "Provenance of the record: evidence_pack for Infrastructure exports or student_telemetry for Module 2 test activity",
+      "justification": "Detection tuning and triage must be able to exclude known Module 2 test actions from real activity.",
+      "source_mapping": {
+        "windows_json": "source_origin",
+        "linux_text": "source_origin",
+        "firewall": "constant: evidence_pack",
+        "suricata": "constant: evidence_pack",
+        "pcap": "constant: evidence_pack"
+      }
+    },
+    {
+      "name": "source_file",
+      "type": "string",
+      "required": true,
+      "description": "Path of the originating file relative to the evidence pack root",
+      "justification": "Tells an analyst which raw file to open to verify a record, and distinguishes channels that share a source_type.",
+      "source_mapping": {
+        "windows_json": "source_file",
+        "linux_text": "source_file",
+        "firewall": "constant: network/firewall.csv",
+        "suricata": "constant: network/suricata_eve.json",
+        "pcap": "constant: network/pcap_summary.json"
+      }
+    },
+    {
+      "name": "event_category",
+      "type": "string",
+      "required": true,
+      "description": "High-level category of the event from the controlled list in conventions.event_category_values",
+      "justification": "Needed by 3x02 detection rules and 3x03 triage filters to group events independently of source vendor.",
+      "source_mapping": {
+        "windows_json": "channel + event_id mapping table",
+        "linux_text": "program or audit_type mapping table (student telemetry: parsed_fields.event_category)",
+        "firewall": "constant: network",
+        "suricata": "constant: network_alert",
+        "pcap": "constant: network_flow"
+      }
+    },
+    {
+      "name": "event_action",
+      "type": "string",
+      "required": false,
+      "description": "Specific action within the category in snake_case, such as logon, process_create, ssh_login or firewall_block",
+      "justification": "Detection rules need the precise action (a failed logon versus a logoff) while event_category stays coarse enough for dashboards.",
+      "source_mapping": {
+        "windows_json": "channel + event_id mapping table",
+        "linux_text": "message pattern or audit_type mapping table",
+        "firewall": "action (ALLOW -> firewall_allow, BLOCK -> firewall_block)",
+        "suricata": "constant: ids_alert",
+        "pcap": "constant: flow_summary"
+      }
+    },
+    {
+      "name": "event_outcome",
+      "type": "string",
+      "required": false,
+      "description": "Whether the attempted action succeeded or failed, null when the source has no such notion",
+      "justification": "Brute-force and password-spray detections count failures, so outcome must be a first-class field rather than buried in a message.",
+      "source_mapping": {
+        "windows_json": "event_id (4625 failure, 4624 success) mapping table",
+        "linux_text": "parsed_fields.auth_result (Accepted/Failed) or auditd res=/success=",
+        "firewall": "action (ALLOW success, BLOCK failure)",
+        "suricata": null,
+        "pcap": null
+      }
+    },
+    {
+      "name": "action",
+      "type": "string",
+      "required": false,
+      "description": "Enforcement action exactly as reported by a network device, such as ALLOW or BLOCK from the firewall or allowed or blocked from Suricata",
+      "justification": "Firewall rule reviews and egress investigations need the device's own verdict verbatim, separate from the normalized outcome.",
+      "source_mapping": {
+        "windows_json": null,
+        "linux_text": null,
+        "firewall": "action",
+        "suricata": "alert.action",
+        "pcap": null
+      }
+    },
+    {
+      "name": "severity",
+      "type": "string",
+      "required": true,
+      "description": "Baseline severity of the raw event on the scale info, low, medium, high, critical",
+      "justification": "Tier 1 needs a uniform priority to sort the timeline before any detection logic runs.",
+      "source_mapping": {
+        "windows_json": "event_id mapping table",
+        "linux_text": "program/audit_type and outcome mapping table",
+        "firewall": "action (BLOCK low, ALLOW info)",
+        "suricata": "alert.severity (1 high, 2 medium, 3 low)",
+        "pcap": "constant: info"
+      }
+    },
+    {
+      "name": "event_id",
+      "type": "integer",
+      "required": false,
+      "description": "Native Windows or Sysmon event identifier such as 4625 or 1",
+      "justification": "Sigma rules and Microsoft documentation key on the native EventID, so 3x02 rules can be written without a translation table.",
+      "source_mapping": {
+        "windows_json": "event_id",
+        "linux_text": null,
+        "firewall": null,
+        "suricata": null,
+        "pcap": null
+      }
+    },
+    {
+      "name": "channel",
+      "type": "string",
+      "required": false,
+      "description": "Windows event log channel the event was written to, such as Security or Microsoft-Windows-Sysmon/Operational",
+      "justification": "Windows event IDs overlap across channels (Sysmon 1 versus Security 1), so the channel is needed to interpret event_id.",
+      "source_mapping": {
+        "windows_json": "channel",
+        "linux_text": null,
+        "firewall": null,
+        "suricata": null,
+        "pcap": null
+      }
+    },
+    {
+      "name": "audit_type",
+      "type": "string",
+      "required": false,
+      "description": "Linux auditd record type such as USER_AUTH, SYSCALL or SERVICE_START",
+      "justification": "auditd detections and the audit_type mapping table key on the record type, which no other field carries.",
+      "source_mapping": {
+        "windows_json": null,
+        "linux_text": "audit_type",
+        "firewall": null,
+        "suricata": null,
+        "pcap": null
+      }
+    },
+    {
+      "name": "user",
+      "type": "string",
+      "required": false,
+      "description": "Account that performed the action or whose logon or session the event records, without domain prefix",
+      "justification": "Answers who did it, which drives per-user baselines, account compromise hunts and triage.",
+      "source_mapping": {
+        "windows_json": "event_data.TargetUserName (logon events), event_data.SubjectUserName (account changes, 4672), event_data.User or SourceUser (Sysmon)",
+        "linux_text": "user",
+        "firewall": null,
+        "suricata": null,
+        "pcap": null
+      }
+    },
+    {
+      "name": "user_domain",
+      "type": "string",
+      "required": false,
+      "description": "Domain or authority of the user account, such as MEDDEFENSE or NT AUTHORITY",
+      "justification": "Separates domain accounts from local accounts with the same name, a key distinction when scoping a compromise.",
+      "source_mapping": {
+        "windows_json": "event_data.TargetDomainName / SubjectDomainName, or the DOMAIN\\ prefix of event_data.User",
+        "linux_text": null,
+        "firewall": null,
+        "suricata": null,
+        "pcap": null
+      }
+    },
+    {
+      "name": "target_user",
+      "type": "string",
+      "required": false,
+      "description": "Account acted upon when it differs from the actor, such as the account created, deleted or locked, or the sudo run-as user",
+      "justification": "Keeps actor and victim apart so 3x03 can tell who created an account from the account that was created.",
+      "source_mapping": {
+        "windows_json": "event_data.TargetUserName for account management events (4720, 4722, 4726, 4740)",
+        "linux_text": "parsed_fields.target_user (sudo USER=)",
+        "firewall": null,
+        "suricata": null,
+        "pcap": null
+      }
+    },
+    {
+      "name": "logon_type",
+      "type": "integer",
+      "required": false,
+      "description": "Windows logon type number, such as 2 interactive, 3 network or 10 remote interactive",
+      "justification": "Distinguishes RDP and network logons from console logons, which lateral movement and brute force detections depend on.",
+      "source_mapping": {
+        "windows_json": "event_data.LogonType",
+        "linux_text": null,
+        "firewall": null,
+        "suricata": null,
+        "pcap": null
+      }
+    },
+    {
+      "name": "process_name",
+      "type": "string",
+      "required": false,
+      "description": "Executable name of the process involved in the event, without directory, or the syslog program tag",
+      "justification": "Process-based detections such as LOLBin use and credential dumping match on the executable name.",
+      "source_mapping": {
+        "windows_json": "basename of event_data.Image / SourceImage (Sysmon 10) / NewProcessName",
+        "linux_text": "program (syslog), basename of parsed_fields.exe or comm (auditd), first word of parsed_fields.command (student telemetry)",
+        "firewall": null,
+        "suricata": null,
+        "pcap": null
+      }
+    },
+    {
+      "name": "process_id",
+      "type": "integer",
+      "required": false,
+      "description": "Operating system process identifier of the process involved",
+      "justification": "Correlates events produced by the same process instance, such as a process creation and its network connections.",
+      "source_mapping": {
+        "windows_json": "event_data.ProcessId / SourceProcessId (Sysmon 10) / NewProcessId",
+        "linux_text": "pid",
+        "firewall": null,
+        "suricata": null,
+        "pcap": null
+      }
+    },
+    {
+      "name": "parent_process_name",
+      "type": "string",
+      "required": false,
+      "description": "Executable name of the parent process, without directory",
+      "justification": "Abnormal parent-child pairs, such as Office spawning PowerShell, are among the highest-value endpoint detections.",
+      "source_mapping": {
+        "windows_json": "basename of event_data.ParentImage / ParentProcessName",
+        "linux_text": null,
+        "firewall": null,
+        "suricata": null,
+        "pcap": null
+      }
+    },
+    {
+      "name": "command_line",
+      "type": "string",
+      "required": false,
+      "description": "Full command line or script text executed, including PowerShell script blocks, sudo commands and cron jobs",
+      "justification": "Attacker intent is visible in arguments, so detections and analysts need the full command rather than only the binary name.",
+      "source_mapping": {
+        "windows_json": "event_data.CommandLine, event_data.ScriptBlockText (4104) or event_data.command_line (student telemetry)",
+        "linux_text": "parsed_fields.command (sudo COMMAND=, cron CMD, student telemetry)",
+        "firewall": null,
+        "suricata": null,
+        "pcap": null
+      }
+    },
+    {
+      "name": "file_path",
+      "type": "string",
+      "required": false,
+      "description": "Path of the file created, deleted, loaded or accessed by the event",
+      "justification": "File-based detections such as dropped payloads and loaded unsigned DLLs, and PHI access reviews, need the touched path.",
+      "source_mapping": {
+        "windows_json": "event_data.TargetFilename or event_data.ImageLoaded",
+        "linux_text": "parsed_fields.name (auditd PATH)",
+        "firewall": null,
+        "suricata": null,
+        "pcap": null
+      }
+    },
+    {
+      "name": "src_ip",
+      "type": "string",
+      "required": false,
+      "description": "IP address that initiated the connection or logon",
+      "justification": "Answers where activity came from, used for brute force sourcing, zone enrichment and blocking decisions.",
+      "source_mapping": {
+        "windows_json": "event_data.SourceIp (Sysmon 3) or event_data.IpAddress (logon events)",
+        "linux_text": "parsed_fields.src_ip (sshd, dovecot, postfix) / SRC (UFW) / addr (auditd)",
+        "firewall": "src_ip",
+        "suricata": "src_ip",
+        "pcap": "src_ip"
+      }
+    },
+    {
+      "name": "src_port",
+      "type": "integer",
+      "required": false,
+      "description": "Source TCP or UDP port of the connection",
+      "justification": "Together with the IPs it identifies a single connection for correlation across endpoint, firewall and IDS records.",
+      "source_mapping": {
+        "windows_json": "event_data.SourcePort or event_data.IpPort",
+        "linux_text": "parsed_fields.src_port (sshd) / SPT (UFW)",
+        "firewall": "src_port",
+        "suricata": "src_port",
+        "pcap": "src_port"
+      }
+    },
+    {
+      "name": "dst_ip",
+      "type": "string",
+      "required": false,
+      "description": "IP address the connection was sent to",
+      "justification": "Answers where data went, which egress, exfiltration and lateral movement detections depend on.",
+      "source_mapping": {
+        "windows_json": "event_data.DestinationIp (Sysmon 3)",
+        "linux_text": "DST (UFW)",
+        "firewall": "dst_ip",
+        "suricata": "dest_ip",
+        "pcap": "dst_ip"
+      }
+    },
+    {
+      "name": "dst_port",
+      "type": "integer",
+      "required": false,
+      "description": "Destination TCP or UDP port of the connection",
+      "justification": "Identifies the targeted service, such as 22, 445 or 3389, for scan and lateral movement detections.",
+      "source_mapping": {
+        "windows_json": "event_data.DestinationPort (Sysmon 3)",
+        "linux_text": "DPT (UFW)",
+        "firewall": "dst_port",
+        "suricata": "dest_port",
+        "pcap": "dst_port"
+      }
+    },
+    {
+      "name": "protocol",
+      "type": "string",
+      "required": false,
+      "description": "Transport protocol of the connection in lowercase, such as tcp or udp",
+      "justification": "Detections and firewall rule reviews differ by transport, so protocol is needed alongside the port.",
+      "source_mapping": {
+        "windows_json": "event_data.Protocol (Sysmon 3)",
+        "linux_text": "PROTO (UFW)",
+        "firewall": "protocol",
+        "suricata": "proto",
+        "pcap": "protocol"
+      }
+    },
+    {
+      "name": "bytes_in",
+      "type": "integer",
+      "required": false,
+      "description": "Bytes received by the connection initiator",
+      "justification": "Volume baselines need both directions to tell a large download from a large upload.",
+      "source_mapping": {
+        "windows_json": null,
+        "linux_text": null,
+        "firewall": "bytes_in",
+        "suricata": "flow.bytes_toclient",
+        "pcap": null
+      }
+    },
+    {
+      "name": "bytes_out",
+      "type": "integer",
+      "required": false,
+      "description": "Bytes sent by the connection initiator",
+      "justification": "Outbound volume is the primary signal for data exfiltration such as the medical device egress scenario.",
+      "source_mapping": {
+        "windows_json": null,
+        "linux_text": null,
+        "firewall": "bytes_out",
+        "suricata": "flow.bytes_toserver",
+        "pcap": null
+      }
+    },
+    {
+      "name": "bytes_total",
+      "type": "integer",
+      "required": false,
+      "description": "Total bytes transferred in both directions",
+      "justification": "PCAP summaries only report a combined volume, so a single comparable size field is needed across all network sources.",
+      "source_mapping": {
+        "windows_json": null,
+        "linux_text": null,
+        "firewall": "bytes_in + bytes_out",
+        "suricata": "flow.bytes_toserver + flow.bytes_toclient",
+        "pcap": "bytes_total"
+      }
+    },
+    {
+      "name": "duration_seconds",
+      "type": "float",
+      "required": false,
+      "description": "Length of the network session in seconds",
+      "justification": "Long-lived sessions such as beacons and tunnels are detected by duration, which only flow records provide.",
+      "source_mapping": {
+        "windows_json": null,
+        "linux_text": null,
+        "firewall": null,
+        "suricata": null,
+        "pcap": "duration_seconds"
+      }
+    },
+    {
+      "name": "rule_id",
+      "type": "string",
+      "required": false,
+      "description": "Identifier of the firewall rule or IDS signature that produced or matched the event",
+      "justification": "Lets analysts tune or suppress a specific noisy rule and tie alerts back to the rule set.",
+      "source_mapping": {
+        "windows_json": null,
+        "linux_text": null,
+        "firewall": "rule_id",
+        "suricata": "alert.signature_id",
+        "pcap": null
+      }
+    },
+    {
+      "name": "signature",
+      "type": "string",
+      "required": false,
+      "description": "Human-readable name of the matching IDS signature or Sysmon rule tag",
+      "justification": "Tier 1 triages from the signature name, so it must be readable without a lookup.",
+      "source_mapping": {
+        "windows_json": "event_data.RuleName (Sysmon, '-' becomes null)",
+        "linux_text": null,
+        "firewall": null,
+        "suricata": "alert.signature",
+        "pcap": null
+      }
+    },
+    {
+      "name": "asset",
+      "type": "object",
+      "required": false,
+      "description": "Asset inventory context for hostname with keys role, criticality, os, owner and zone, null when the host is not in the inventory",
+      "justification": "James Chen asked to see at a glance whether an event hit a critical system or a test box without joining back to the inventory.",
+      "source_mapping": null
+    },
+    {
+      "name": "src_zone",
+      "type": "string",
+      "required": false,
+      "description": "Network zone whose CIDR contains src_ip (most specific match), unknown when none matches, null when there is no src_ip",
+      "justification": "Policy violations such as MEDICAL_IOT to INTERNET traffic are defined by zone pairs, not raw IPs.",
+      "source_mapping": null
+    },
+    {
+      "name": "dst_zone",
+      "type": "string",
+      "required": false,
+      "description": "Network zone whose CIDR contains dst_ip (most specific match), unknown when none matches, null when there is no dst_ip",
+      "justification": "Completes the zone pair needed to evaluate inter-zone rules and egress detections.",
+      "source_mapping": null
+    },
+    {
+      "name": "tags",
+      "type": "array",
+      "required": true,
+      "description": "List of pipeline flags recording cleaning or enrichment applied to the record, empty when none",
+      "justification": "Analysts must be able to see that a record was corrected (for example a repaired timestamp or hostname) instead of trusting it blindly.",
+      "source_mapping": null
+    },
+    {
+      "name": "source_fields",
+      "type": "object",
+      "required": false,
+      "description": "Source-specific key-value pairs kept from the intermediate record that are not promoted to schema fields",
+      "justification": "Preserves detail the schema does not model so a later detection never needs to re-parse raw files.",
+      "source_mapping": {
+        "windows_json": "event_data (plus provider)",
+        "linux_text": "parsed_fields",
+        "firewall": "interface",
+        "suricata": "flow_id, in_iface, app_proto, alert.category, alert.gid, alert.rev, flow packet counts",
+        "pcap": "session_id, end_time (UTC), packets, flags"
+      }
+    },
+    {
+      "name": "raw_message",
+      "type": "string",
+      "required": true,
+      "description": "Original log line or message text exactly as produced by the source",
+      "justification": "Is the evidence of record that analysts quote in reports and fall back to when a parsed field is wrong.",
+      "source_mapping": {
+        "windows_json": "raw_message",
+        "linux_text": "raw_message",
+        "firewall": "the original CSV line",
+        "suricata": "the original JSON line",
+        "pcap": "the original JSON line"
+      }
+    }
+  ]
+}
