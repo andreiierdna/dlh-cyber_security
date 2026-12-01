@@ -1,0 +1,83 @@
+{
+  "generated_by": "15-baseline_validation.sh",
+  "self_check_total": 0,
+  "live_check_total": 15,
+  "signal_to_noise_ratio": 15.0,
+  "criteria": {
+    "self_check_total_below": 5,
+    "min_signal_to_noise_ratio": 3.0
+  },
+  "self_check": {
+    "window": {
+      "start": "2026-03-18T00:00:00Z",
+      "end": "2026-03-25T00:00:00Z",
+      "end_exclusive": true
+    },
+    "total": 0,
+    "per_type": {
+      "auth": {
+        "unknown_account": 0,
+        "failure_rate_burst": 0,
+        "offhours_login": 0,
+        "privilege_escalation_surge": 0,
+        "host_failure_burst": 0,
+        "unusual_logon_source": 0
+      },
+      "process": {
+        "unknown_process_for_host": 0,
+        "unknown_parent_child": 0,
+        "rare_process_spike": 0,
+        "high_risk_process": 0
+      },
+      "network": {
+        "unknown_destination_for_host": 0,
+        "unknown_port_for_host": 0,
+        "unexpected_zone_flow": 0,
+        "volume_burst": 0,
+        "external_destination_new": 0
+      }
+    },
+    "files": [
+      "self_check_auth.json",
+      "self_check_process.json",
+      "self_check_network.json"
+    ]
+  },
+  "live_check": {
+    "window": {
+      "start": "2026-03-25T00:00:00Z",
+      "end": "2026-03-26T00:00:00Z",
+      "end_exclusive": true
+    },
+    "total": 15,
+    "per_type": {
+      "auth": {
+        "unknown_account": 3,
+        "failure_rate_burst": 0,
+        "offhours_login": 0,
+        "privilege_escalation_surge": 0,
+        "host_failure_burst": 1,
+        "unusual_logon_source": 1
+      },
+      "process": {
+        "unknown_process_for_host": 2,
+        "unknown_parent_child": 2,
+        "rare_process_spike": 0,
+        "high_risk_process": 2
+      },
+      "network": {
+        "unknown_destination_for_host": 1,
+        "unknown_port_for_host": 1,
+        "unexpected_zone_flow": 1,
+        "volume_burst": 0,
+        "external_destination_new": 1
+      }
+    },
+    "files": [
+      "live_check_auth.json",
+      "live_check_process.json",
+      "live_check_network.json"
+    ]
+  },
+  "verdict": "pass"
+}
