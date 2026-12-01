@@ -1,0 +1,1587 @@
+{
+  "version": "1.0",
+  "evaluation": "rules are evaluated in ascending priority; the first matching rule sets canonical_label; records matching no rule are labeled unlabeled",
+  "rule_grammar": {
+    "source_type": "exact source_type, or * for any source",
+    "match": "field -> literal (equality) or condition object; all fields must match",
+    "operators": {
+      "in": "value in list",
+      "in_ci": "case-insensitive in",
+      "not_in": "value not in list",
+      "exists": "true if value is not null",
+      "regex": "case-insensitive regex search"
+    },
+    "fields": "dotted paths reach into objects, e.g. source_fields.pam_service"
+  },
+  "sensitive_path_prefixes": [
+    "/etc/shadow",
+    "/etc/gshadow",
+    "/etc/sudoers",
+    "/etc/ssh/",
+    "/etc/passwd",
+    "/etc/group",
+    "/var/log/audit/",
+    "C:\\Windows\\System32\\config\\",
+    "/opt/meddefense/",
+    "/etc/meddefense/",
+    "/var/lib/meddefense/",
+    "C:\\Program Files\\MedDefense\\",
+    "C:\\ProgramData\\MedDefense\\"
+  ],
+  "external_zones": [
+    "INTERNET",
+    "unknown"
+  ],
+  "dataset": {
+    "source": "data/enriched_events.json",
+    "records": 339924,
+    "first_event": "2026-03-18T00:00:00Z",
+    "last_event": "2026-03-26T01:57:33Z"
+  },
+  "required_labels": [
+    "login_success",
+    "login_failure",
+    "logout",
+    "account_lockout",
+    "privilege_escalation",
+    "process_start",
+    "process_stop",
+    "child_process_spawn",
+    "file_read_sensitive",
+    "file_write_sensitive",
+    "file_permission_change",
+    "network_connection_outbound",
+    "network_connection_inbound",
+    "network_alert",
+    "network_blocked"
+  ],
+  "labels": {
+    "login_success": {
+      "rules": [
+        {
+          "priority": 1,
+          "source_type": "windows_json",
+          "match": {
+            "event_id": 4624
+          },
+          "label": "login_success"
+        },
+        {
+          "priority": 8,
+          "source_type": "linux_text",
+          "match": {
+            "event_action": {
+              "in": [
+                "ssh_login",
+                "mail_login",
+                "user_login"
+              ]
+            },
+            "event_outcome": "success"
+          },
+          "label": "login_success"
+        }
+      ]
+    },
+    "login_failure": {
+      "rules": [
+        {
+          "priority": 2,
+          "source_type": "windows_json",
+          "match": {
+            "event_id": 4625
+          },
+          "label": "login_failure"
+        },
+        {
+          "priority": 9,
+          "source_type": "linux_text",
+          "match": {
+            "event_action": {
+              "in": [
+                "ssh_login",
+                "user_login",
+                "pam_authentication"
+              ]
+            },
+            "event_outcome": "failure"
+          },
+          "label": "login_failure"
+        }
+      ]
+    },
+    "logout": {
+      "rules": [
+        {
+          "priority": 3,
+          "source_type": "windows_json",
+          "match": {
+            "event_id": {
+              "in": [
+                4634,
+                4647
+              ]
+            }
+          },
+          "label": "logout"
+        },
+        {
+          "priority": 10,
+          "source_type": "linux_text",
+          "match": {
+            "event_action": {
+              "in": [
+                "session_closed",
+                "session_end",
+                "user_logout"
+              ]
+            }
+          },
+          "label": "logout"
+        }
+      ]
+    },
+    "account_lockout": {
+      "rules": [
+        {
+          "priority": 4,
+          "source_type": "windows_json",
+          "match": {
+            "event_id": 4740
+          },
+          "label": "account_lockout"
+        }
+      ]
+    },
+    "privilege_escalation": {
+      "rules": [
+        {
+          "priority": 5,
+          "source_type": "windows_json",
+          "match": {
+            "event_id": {
+              "in": [
+                4672,
+                4648
+              ]
+            }
+          },
+          "label": "privilege_escalation"
+        },
+        {
+          "priority": 11,
+          "source_type": "linux_text",
+          "match": {
+            "event_action": "sudo_command"
+          },
+          "label": "privilege_escalation"
+        },
+        {
+          "priority": 12,
+          "source_type": "linux_text",
+          "match": {
+            "event_action": "session_opened",
+            "source_fields.pam_service": {
+              "in": [
+                "su",
+                "sudo"
+              ]
+            }
+          },
+          "label": "privilege_escalation"
+        }
+      ]
+    },
+    "account_change": {
+      "rules": [
+        {
+          "priority": 6,
+          "source_type": "windows_json",
+          "match": {
+            "event_id": {
+              "in": [
+                4720,
+                4722,
+                4724,
+                4725,
+                4726,
+                4728,
+                4732,
+                4756
+              ]
+            }
+          },
+          "label": "account_change"
+        },
+        {
+          "priority": 35,
+          "source_type": "linux_text",
+          "match": {
+            "event_action": {
+              "in": [
+                "user_creation",
+                "user_created",
+                "user_deleted",
+                "group_created"
+              ]
+            }
+          },
+          "label": "account_change"
+        }
+      ]
+    },
+    "audit_log_cleared": {
+      "rules": [
+        {
+          "priority": 7,
+          "source_type": "windows_json",
+          "match": {
+            "event_id": 1102
+          },
+          "label": "audit_log_cleared"
+        }
+      ]
+    },
+    "session_start": {
+      "rules": [
+        {
+          "priority": 13,
+          "source_type": "linux_text",
+          "match": {
+            "event_action": {
+              "in": [
+                "session_opened",
+                "session_created",
+                "session_start"
+              ]
+            }
+          },
+          "label": "session_start"
+        }
+      ]
+    },
+    "file_permission_change": {
+      "rules": [
+        {
+          "priority": 14,
+          "source_type": "*",
+          "match": {
+            "command_line": {
+              "regex": "^\\s*(?:sudo\\s+(?:-\\S+\\s+)*)?(?:\\S*[\\\\/])?(?:chmod|chown|chgrp|setfacl|chattr|icacls|takeown|attrib)(?:\\.exe)?\\b.*(?:/etc/shadow|/etc/gshadow|/etc/sudoers|/etc/ssh/|/etc/passwd|/etc/group|/var/log/audit/|C:\\\\Windows\\\\System32\\\\config\\\\|/opt/meddefense/|/etc/meddefense/|/var/lib/meddefense/|C:\\\\Program\\ Files\\\\MedDefense\\\\|C:\\\\ProgramData\\\\MedDefense\\\\)"
+            }
+          },
+          "label": "file_permission_change"
+        }
+      ]
+    },
+    "file_write_sensitive": {
+      "rules": [
+        {
+          "priority": 15,
+          "source_type": "*",
+          "match": {
+            "command_line": {
+              "regex": "^\\s*(?:sudo\\s+(?:-\\S+\\s+)*)?(?:\\S*[\\\\/])?(?:cp|mv|rsync|scp|install|copy|copy-item|move-item|xcopy|robocopy)(?:\\.exe)?\\b.*\\s['\\\"]?(?:/etc/shadow|/etc/gshadow|/etc/sudoers|/etc/ssh/|/etc/passwd|/etc/group|/var/log/audit/|C:\\\\Windows\\\\System32\\\\config\\\\|/opt/meddefense/|/etc/meddefense/|/var/lib/meddefense/|C:\\\\Program\\ Files\\\\MedDefense\\\\|C:\\\\ProgramData\\\\MedDefense\\\\)\\S*\\s*$"
+            }
+          },
+          "label": "file_write_sensitive"
+        },
+        {
+          "priority": 16,
+          "source_type": "*",
+          "match": {
+            "command_line": {
+              "regex": "(?:^\\s*(?:sudo\\s+(?:-\\S+\\s+)*)?(?:\\S*[\\\\/])?(?:vi|vim|nano|emacs|tee|truncate|rm|visudo|sed\\s+-i|set-content|add-content|out-file|remove-item|del|echo|printf)(?:\\.exe)?\\b.*(?:/etc/shadow|/etc/gshadow|/etc/sudoers|/etc/ssh/|/etc/passwd|/etc/group|/var/log/audit/|C:\\\\Windows\\\\System32\\\\config\\\\|/opt/meddefense/|/etc/meddefense/|/var/lib/meddefense/|C:\\\\Program\\ Files\\\\MedDefense\\\\|C:\\\\ProgramData\\\\MedDefense\\\\))|>>?\\s*['\\\"]?(?:/etc/shadow|/etc/gshadow|/etc/sudoers|/etc/ssh/|/etc/passwd|/etc/group|/var/log/audit/|C:\\\\Windows\\\\System32\\\\config\\\\|/opt/meddefense/|/etc/meddefense/|/var/lib/meddefense/|C:\\\\Program\\ Files\\\\MedDefense\\\\|C:\\\\ProgramData\\\\MedDefense\\\\)"
+            }
+          },
+          "label": "file_write_sensitive"
+        },
+        {
+          "priority": 18,
+          "source_type": "windows_json",
+          "match": {
+            "channel": {
+              "regex": "sysmon"
+            },
+            "event_id": {
+              "in": [
+                2,
+                11,
+                15,
+                23
+              ]
+            },
+            "file_path": {
+              "regex": "^(?:/etc/shadow|/etc/gshadow|/etc/sudoers|/etc/ssh/|/etc/passwd|/etc/group|/var/log/audit/|C:\\\\Windows\\\\System32\\\\config\\\\|/opt/meddefense/|/etc/meddefense/|/var/lib/meddefense/|C:\\\\Program\\ Files\\\\MedDefense\\\\|C:\\\\ProgramData\\\\MedDefense\\\\)"
+            }
+          },
+          "label": "file_write_sensitive"
+        }
+      ]
+    },
+    "file_read_sensitive": {
+      "rules": [
+        {
+          "priority": 17,
+          "source_type": "*",
+          "match": {
+            "command_line": {
+              "regex": "^\\s*(?:sudo\\s+(?:-\\S+\\s+)*)?(?:\\S*[\\\\/])?(?:cat|less|more|head|tail|grep|egrep|zgrep|strings|base64|xxd|od|md5sum|sha1sum|sha256sum|tar|zip|scp|rsync|cp|mv|get-content|gc|type|copy-item|copy|findstr)(?:\\.exe)?\\b.*(?:/etc/shadow|/etc/gshadow|/etc/sudoers|/etc/ssh/|/etc/passwd|/etc/group|/var/log/audit/|C:\\\\Windows\\\\System32\\\\config\\\\|/opt/meddefense/|/etc/meddefense/|/var/lib/meddefense/|C:\\\\Program\\ Files\\\\MedDefense\\\\|C:\\\\ProgramData\\\\MedDefense\\\\)"
+            }
+          },
+          "label": "file_read_sensitive"
+        },
+        {
+          "priority": 19,
+          "source_type": "linux_text",
+          "match": {
+            "audit_type": "PATH",
+            "file_path": {
+              "regex": "^(?:/etc/shadow|/etc/gshadow|/etc/sudoers|/etc/ssh/|/etc/passwd|/etc/group|/var/log/audit/|C:\\\\Windows\\\\System32\\\\config\\\\|/opt/meddefense/|/etc/meddefense/|/var/lib/meddefense/|C:\\\\Program\\ Files\\\\MedDefense\\\\|C:\\\\ProgramData\\\\MedDefense\\\\)"
+            }
+          },
+          "label": "file_read_sensitive"
+        }
+      ]
+    },
+    "child_process_spawn": {
+      "rules": [
+        {
+          "priority": 20,
+          "source_type": "windows_json",
+          "match": {
+            "channel": {
+              "regex": "sysmon"
+            },
+            "event_id": 1,
+            "parent_process_name": {
+              "in_ci": [
+                "cmd.exe",
+                "powershell.exe",
+                "pwsh.exe",
+                "wscript.exe",
+                "cscript.exe",
+                "mshta.exe",
+                "rundll32.exe",
+                "regsvr32.exe",
+                "winword.exe",
+                "excel.exe",
+                "outlook.exe",
+                "bash",
+                "sh",
+                "python",
+                "python3",
+                "perl"
+              ]
+            }
+          },
+          "label": "child_process_spawn"
+        }
+      ]
+    },
+    "process_start": {
+      "rules": [
+        {
+          "priority": 21,
+          "source_type": "windows_json",
+          "match": {
+            "channel": {
+              "regex": "sysmon"
+            },
+            "event_id": 1
+          },
+          "label": "process_start"
+        },
+        {
+          "priority": 22,
+          "source_type": "windows_json",
+          "match": {
+            "event_id": 4688
+          },
+          "label": "process_start"
+        }
+      ]
+    },
+    "process_stop": {
+      "rules": [
+        {
+          "priority": 23,
+          "source_type": "windows_json",
+          "match": {
+            "channel": {
+              "regex": "sysmon"
+            },
+            "event_id": 5
+          },
+          "label": "process_stop"
+        },
+        {
+          "priority": 24,
+          "source_type": "windows_json",
+          "match": {
+            "event_id": 4689
+          },
+          "label": "process_stop"
+        }
+      ]
+    },
+    "process_access": {
+      "rules": [
+        {
+          "priority": 25,
+          "source_type": "windows_json",
+          "match": {
+            "channel": {
+              "regex": "sysmon"
+            },
+            "event_id": {
+              "in": [
+                8,
+                10
+              ]
+            }
+          },
+          "label": "process_access"
+        }
+      ]
+    },
+    "image_load": {
+      "rules": [
+        {
+          "priority": 26,
+          "source_type": "windows_json",
+          "match": {
+            "channel": {
+              "regex": "sysmon"
+            },
+            "event_id": 7
+          },
+          "label": "image_load"
+        }
+      ]
+    },
+    "registry_change": {
+      "rules": [
+        {
+          "priority": 27,
+          "source_type": "windows_json",
+          "match": {
+            "channel": {
+              "regex": "sysmon"
+            },
+            "event_id": {
+              "in": [
+                12,
+                13,
+                14
+              ]
+            }
+          },
+          "label": "registry_change"
+        }
+      ]
+    },
+    "dns_query": {
+      "rules": [
+        {
+          "priority": 28,
+          "source_type": "windows_json",
+          "match": {
+            "channel": {
+              "regex": "sysmon"
+            },
+            "event_id": 22
+          },
+          "label": "dns_query"
+        }
+      ]
+    },
+    "file_activity": {
+      "rules": [
+        {
+          "priority": 29,
+          "source_type": "windows_json",
+          "match": {
+            "channel": {
+              "regex": "sysmon"
+            },
+            "event_id": {
+              "in": [
+                2,
+                11,
+                15,
+                23
+              ]
+            }
+          },
+          "label": "file_activity"
+        },
+        {
+          "priority": 39,
+          "source_type": "linux_text",
+          "match": {
+            "event_category": "file"
+          },
+          "label": "file_activity"
+        }
+      ]
+    },
+    "script_execution": {
+      "rules": [
+        {
+          "priority": 30,
+          "source_type": "windows_json",
+          "match": {
+            "event_id": 4104
+          },
+          "label": "script_execution"
+        }
+      ]
+    },
+    "scheduled_task_change": {
+      "rules": [
+        {
+          "priority": 31,
+          "source_type": "windows_json",
+          "match": {
+            "event_id": {
+              "in": [
+                4698,
+                4699,
+                4702
+              ]
+            }
+          },
+          "label": "scheduled_task_change"
+        }
+      ]
+    },
+    "service_install": {
+      "rules": [
+        {
+          "priority": 32,
+          "source_type": "windows_json",
+          "match": {
+            "event_id": {
+              "in": [
+                7045,
+                4697
+              ]
+            }
+          },
+          "label": "service_install"
+        }
+      ]
+    },
+    "share_access": {
+      "rules": [
+        {
+          "priority": 33,
+          "source_type": "windows_json",
+          "match": {
+            "event_id": {
+              "in": [
+                5140,
+                5145
+              ]
+            }
+          },
+          "label": "share_access"
+        }
+      ]
+    },
+    "scheduled_job_run": {
+      "rules": [
+        {
+          "priority": 34,
+          "source_type": "linux_text",
+          "match": {
+            "event_action": {
+              "in": [
+                "cron_job_run",
+                "cron_test"
+              ]
+            }
+          },
+          "label": "scheduled_job_run"
+        }
+      ]
+    },
+    "service_change": {
+      "rules": [
+        {
+          "priority": 36,
+          "source_type": "linux_text",
+          "match": {
+            "event_category": "service"
+          },
+          "label": "service_change"
+        }
+      ]
+    },
+    "network_check": {
+      "rules": [
+        {
+          "priority": 37,
+          "source_type": "linux_text",
+          "match": {
+            "event_action": "network_test"
+          },
+          "label": "network_check"
+        }
+      ]
+    },
+    "audit_query": {
+      "rules": [
+        {
+          "priority": 38,
+          "source_type": "linux_text",
+          "match": {
+            "event_action": "auditd_test"
+          },
+          "label": "audit_query"
+        }
+      ]
+    },
+    "access_denied": {
+      "rules": [
+        {
+          "priority": 40,
+          "source_type": "linux_text",
+          "match": {
+            "audit_type": "AVC"
+          },
+          "label": "access_denied"
+        }
+      ]
+    },
+    "auth_check": {
+      "rules": [
+        {
+          "priority": 41,
+          "source_type": "linux_text",
+          "match": {
+            "event_category": "authentication"
+          },
+          "label": "auth_check"
+        }
+      ]
+    },
+    "syscall_audit": {
+      "rules": [
+        {
+          "priority": 42,
+          "source_type": "linux_text",
+          "match": {
+            "audit_type": {
+              "in": [
+                "SYSCALL",
+                "EXECVE",
+                "PROCTITLE"
+              ]
+            }
+          },
+          "label": "syscall_audit"
+        }
+      ]
+    },
+    "network_blocked": {
+      "rules": [
+        {
+          "priority": 43,
+          "source_type": "*",
+          "match": {
+            "event_action": {
+              "in": [
+                "firewall_block",
+                "connection_blocked"
+              ]
+            }
+          },
+          "label": "network_blocked"
+        }
+      ]
+    },
+    "network_alert": {
+      "rules": [
+        {
+          "priority": 44,
+          "source_type": "suricata",
+          "match": {
+            "event_category": "network_alert"
+          },
+          "label": "network_alert"
+        }
+      ]
+    },
+    "network_connection_outbound": {
+      "rules": [
+        {
+          "priority": 45,
+          "source_type": "*",
+          "match": {
+            "event_category": {
+              "in": [
+                "network",
+                "network_flow"
+              ]
+            },
+            "src_zone": {
+              "exists": true,
+              "not_in": [
+                "INTERNET",
+                "unknown"
+              ]
+            },
+            "dst_zone": {
+              "in": [
+                "INTERNET",
+                "unknown"
+              ]
+            }
+          },
+          "label": "network_connection_outbound"
+        }
+      ]
+    },
+    "network_connection_inbound": {
+      "rules": [
+        {
+          "priority": 46,
+          "source_type": "*",
+          "match": {
+            "event_category": {
+              "in": [
+                "network",
+                "network_flow"
+              ]
+            },
+            "src_zone": {
+              "in": [
+                "INTERNET",
+                "unknown"
+              ]
+            },
+            "dst_zone": {
+              "exists": true,
+              "not_in": [
+                "INTERNET",
+                "unknown"
+              ]
+            }
+          },
+          "label": "network_connection_inbound"
+        },
+        {
+          "priority": 49,
+          "source_type": "linux_text",
+          "match": {
+            "event_action": {
+              "in": [
+                "smtp_connect",
+                "smtp_disconnect"
+              ]
+            }
+          },
+          "label": "network_connection_inbound"
+        }
+      ]
+    },
+    "network_connection_internal": {
+      "rules": [
+        {
+          "priority": 47,
+          "source_type": "*",
+          "match": {
+            "event_category": {
+              "in": [
+                "network",
+                "network_flow"
+              ]
+            },
+            "src_zone": {
+              "exists": true,
+              "not_in": [
+                "INTERNET",
+                "unknown"
+              ]
+            },
+            "dst_zone": {
+              "exists": true,
+              "not_in": [
+                "INTERNET",
+                "unknown"
+              ]
+            }
+          },
+          "label": "network_connection_internal"
+        }
+      ]
+    },
+    "network_transit": {
+      "rules": [
+        {
+          "priority": 48,
+          "source_type": "*",
+          "match": {
+            "event_category": {
+              "in": [
+                "network",
+                "network_flow"
+              ]
+            },
+            "src_zone": {
+              "in": [
+                "INTERNET",
+                "unknown"
+              ]
+            },
+            "dst_zone": {
+              "in": [
+                "INTERNET",
+                "unknown"
+              ]
+            }
+          },
+          "label": "network_transit"
+        }
+      ]
+    },
+    "network_connection_unclassified": {
+      "rules": [
+        {
+          "priority": 50,
+          "source_type": "*",
+          "match": {
+            "event_category": {
+              "in": [
+                "network",
+                "network_flow"
+              ]
+            }
+          },
+          "label": "network_connection_unclassified"
+        }
+      ]
+    },
+    "system_log": {
+      "rules": [
+        {
+          "priority": 51,
+          "source_type": "linux_text",
+          "match": {
+            "event_category": "system"
+          },
+          "label": "system_log"
+        }
+      ]
+    }
+  },
+  "rules": [
+    {
+      "priority": 1,
+      "source_type": "windows_json",
+      "match": {
+        "event_id": 4624
+      },
+      "label": "login_success"
+    },
+    {
+      "priority": 2,
+      "source_type": "windows_json",
+      "match": {
+        "event_id": 4625
+      },
+      "label": "login_failure"
+    },
+    {
+      "priority": 3,
+      "source_type": "windows_json",
+      "match": {
+        "event_id": {
+          "in": [
+            4634,
+            4647
+          ]
+        }
+      },
+      "label": "logout"
+    },
+    {
+      "priority": 4,
+      "source_type": "windows_json",
+      "match": {
+        "event_id": 4740
+      },
+      "label": "account_lockout"
+    },
+    {
+      "priority": 5,
+      "source_type": "windows_json",
+      "match": {
+        "event_id": {
+          "in": [
+            4672,
+            4648
+          ]
+        }
+      },
+      "label": "privilege_escalation"
+    },
+    {
+      "priority": 6,
+      "source_type": "windows_json",
+      "match": {
+        "event_id": {
+          "in": [
+            4720,
+            4722,
+            4724,
+            4725,
+            4726,
+            4728,
+            4732,
+            4756
+          ]
+        }
+      },
+      "label": "account_change"
+    },
+    {
+      "priority": 7,
+      "source_type": "windows_json",
+      "match": {
+        "event_id": 1102
+      },
+      "label": "audit_log_cleared"
+    },
+    {
+      "priority": 8,
+      "source_type": "linux_text",
+      "match": {
+        "event_action": {
+          "in": [
+            "ssh_login",
+            "mail_login",
+            "user_login"
+          ]
+        },
+        "event_outcome": "success"
+      },
+      "label": "login_success"
+    },
+    {
+      "priority": 9,
+      "source_type": "linux_text",
+      "match": {
+        "event_action": {
+          "in": [
+            "ssh_login",
+            "user_login",
+            "pam_authentication"
+          ]
+        },
+        "event_outcome": "failure"
+      },
+      "label": "login_failure"
+    },
+    {
+      "priority": 10,
+      "source_type": "linux_text",
+      "match": {
+        "event_action": {
+          "in": [
+            "session_closed",
+            "session_end",
+            "user_logout"
+          ]
+        }
+      },
+      "label": "logout"
+    },
+    {
+      "priority": 11,
+      "source_type": "linux_text",
+      "match": {
+        "event_action": "sudo_command"
+      },
+      "label": "privilege_escalation"
+    },
+    {
+      "priority": 12,
+      "source_type": "linux_text",
+      "match": {
+        "event_action": "session_opened",
+        "source_fields.pam_service": {
+          "in": [
+            "su",
+            "sudo"
+          ]
+        }
+      },
+      "label": "privilege_escalation"
+    },
+    {
+      "priority": 13,
+      "source_type": "linux_text",
+      "match": {
+        "event_action": {
+          "in": [
+            "session_opened",
+            "session_created",
+            "session_start"
+          ]
+        }
+      },
+      "label": "session_start"
+    },
+    {
+      "priority": 14,
+      "source_type": "*",
+      "match": {
+        "command_line": {
+          "regex": "^\\s*(?:sudo\\s+(?:-\\S+\\s+)*)?(?:\\S*[\\\\/])?(?:chmod|chown|chgrp|setfacl|chattr|icacls|takeown|attrib)(?:\\.exe)?\\b.*(?:/etc/shadow|/etc/gshadow|/etc/sudoers|/etc/ssh/|/etc/passwd|/etc/group|/var/log/audit/|C:\\\\Windows\\\\System32\\\\config\\\\|/opt/meddefense/|/etc/meddefense/|/var/lib/meddefense/|C:\\\\Program\\ Files\\\\MedDefense\\\\|C:\\\\ProgramData\\\\MedDefense\\\\)"
+        }
+      },
+      "label": "file_permission_change"
+    },
+    {
+      "priority": 15,
+      "source_type": "*",
+      "match": {
+        "command_line": {
+          "regex": "^\\s*(?:sudo\\s+(?:-\\S+\\s+)*)?(?:\\S*[\\\\/])?(?:cp|mv|rsync|scp|install|copy|copy-item|move-item|xcopy|robocopy)(?:\\.exe)?\\b.*\\s['\\\"]?(?:/etc/shadow|/etc/gshadow|/etc/sudoers|/etc/ssh/|/etc/passwd|/etc/group|/var/log/audit/|C:\\\\Windows\\\\System32\\\\config\\\\|/opt/meddefense/|/etc/meddefense/|/var/lib/meddefense/|C:\\\\Program\\ Files\\\\MedDefense\\\\|C:\\\\ProgramData\\\\MedDefense\\\\)\\S*\\s*$"
+        }
+      },
+      "label": "file_write_sensitive"
+    },
+    {
+      "priority": 16,
+      "source_type": "*",
+      "match": {
+        "command_line": {
+          "regex": "(?:^\\s*(?:sudo\\s+(?:-\\S+\\s+)*)?(?:\\S*[\\\\/])?(?:vi|vim|nano|emacs|tee|truncate|rm|visudo|sed\\s+-i|set-content|add-content|out-file|remove-item|del|echo|printf)(?:\\.exe)?\\b.*(?:/etc/shadow|/etc/gshadow|/etc/sudoers|/etc/ssh/|/etc/passwd|/etc/group|/var/log/audit/|C:\\\\Windows\\\\System32\\\\config\\\\|/opt/meddefense/|/etc/meddefense/|/var/lib/meddefense/|C:\\\\Program\\ Files\\\\MedDefense\\\\|C:\\\\ProgramData\\\\MedDefense\\\\))|>>?\\s*['\\\"]?(?:/etc/shadow|/etc/gshadow|/etc/sudoers|/etc/ssh/|/etc/passwd|/etc/group|/var/log/audit/|C:\\\\Windows\\\\System32\\\\config\\\\|/opt/meddefense/|/etc/meddefense/|/var/lib/meddefense/|C:\\\\Program\\ Files\\\\MedDefense\\\\|C:\\\\ProgramData\\\\MedDefense\\\\)"
+        }
+      },
+      "label": "file_write_sensitive"
+    },
+    {
+      "priority": 17,
+      "source_type": "*",
+      "match": {
+        "command_line": {
+          "regex": "^\\s*(?:sudo\\s+(?:-\\S+\\s+)*)?(?:\\S*[\\\\/])?(?:cat|less|more|head|tail|grep|egrep|zgrep|strings|base64|xxd|od|md5sum|sha1sum|sha256sum|tar|zip|scp|rsync|cp|mv|get-content|gc|type|copy-item|copy|findstr)(?:\\.exe)?\\b.*(?:/etc/shadow|/etc/gshadow|/etc/sudoers|/etc/ssh/|/etc/passwd|/etc/group|/var/log/audit/|C:\\\\Windows\\\\System32\\\\config\\\\|/opt/meddefense/|/etc/meddefense/|/var/lib/meddefense/|C:\\\\Program\\ Files\\\\MedDefense\\\\|C:\\\\ProgramData\\\\MedDefense\\\\)"
+        }
+      },
+      "label": "file_read_sensitive"
+    },
+    {
+      "priority": 18,
+      "source_type": "windows_json",
+      "match": {
+        "channel": {
+          "regex": "sysmon"
+        },
+        "event_id": {
+          "in": [
+            2,
+            11,
+            15,
+            23
+          ]
+        },
+        "file_path": {
+          "regex": "^(?:/etc/shadow|/etc/gshadow|/etc/sudoers|/etc/ssh/|/etc/passwd|/etc/group|/var/log/audit/|C:\\\\Windows\\\\System32\\\\config\\\\|/opt/meddefense/|/etc/meddefense/|/var/lib/meddefense/|C:\\\\Program\\ Files\\\\MedDefense\\\\|C:\\\\ProgramData\\\\MedDefense\\\\)"
+        }
+      },
+      "label": "file_write_sensitive"
+    },
+    {
+      "priority": 19,
+      "source_type": "linux_text",
+      "match": {
+        "audit_type": "PATH",
+        "file_path": {
+          "regex": "^(?:/etc/shadow|/etc/gshadow|/etc/sudoers|/etc/ssh/|/etc/passwd|/etc/group|/var/log/audit/|C:\\\\Windows\\\\System32\\\\config\\\\|/opt/meddefense/|/etc/meddefense/|/var/lib/meddefense/|C:\\\\Program\\ Files\\\\MedDefense\\\\|C:\\\\ProgramData\\\\MedDefense\\\\)"
+        }
+      },
+      "label": "file_read_sensitive"
+    },
+    {
+      "priority": 20,
+      "source_type": "windows_json",
+      "match": {
+        "channel": {
+          "regex": "sysmon"
+        },
+        "event_id": 1,
+        "parent_process_name": {
+          "in_ci": [
+            "cmd.exe",
+            "powershell.exe",
+            "pwsh.exe",
+            "wscript.exe",
+            "cscript.exe",
+            "mshta.exe",
+            "rundll32.exe",
+            "regsvr32.exe",
+            "winword.exe",
+            "excel.exe",
+            "outlook.exe",
+            "bash",
+            "sh",
+            "python",
+            "python3",
+            "perl"
+          ]
+        }
+      },
+      "label": "child_process_spawn"
+    },
+    {
+      "priority": 21,
+      "source_type": "windows_json",
+      "match": {
+        "channel": {
+          "regex": "sysmon"
+        },
+        "event_id": 1
+      },
+      "label": "process_start"
+    },
+    {
+      "priority": 22,
+      "source_type": "windows_json",
+      "match": {
+        "event_id": 4688
+      },
+      "label": "process_start"
+    },
+    {
+      "priority": 23,
+      "source_type": "windows_json",
+      "match": {
+        "channel": {
+          "regex": "sysmon"
+        },
+        "event_id": 5
+      },
+      "label": "process_stop"
+    },
+    {
+      "priority": 24,
+      "source_type": "windows_json",
+      "match": {
+        "event_id": 4689
+      },
+      "label": "process_stop"
+    },
+    {
+      "priority": 25,
+      "source_type": "windows_json",
+      "match": {
+        "channel": {
+          "regex": "sysmon"
+        },
+        "event_id": {
+          "in": [
+            8,
+            10
+          ]
+        }
+      },
+      "label": "process_access"
+    },
+    {
+      "priority": 26,
+      "source_type": "windows_json",
+      "match": {
+        "channel": {
+          "regex": "sysmon"
+        },
+        "event_id": 7
+      },
+      "label": "image_load"
+    },
+    {
+      "priority": 27,
+      "source_type": "windows_json",
+      "match": {
+        "channel": {
+          "regex": "sysmon"
+        },
+        "event_id": {
+          "in": [
+            12,
+            13,
+            14
+          ]
+        }
+      },
+      "label": "registry_change"
+    },
+    {
+      "priority": 28,
+      "source_type": "windows_json",
+      "match": {
+        "channel": {
+          "regex": "sysmon"
+        },
+        "event_id": 22
+      },
+      "label": "dns_query"
+    },
+    {
+      "priority": 29,
+      "source_type": "windows_json",
+      "match": {
+        "channel": {
+          "regex": "sysmon"
+        },
+        "event_id": {
+          "in": [
+            2,
+            11,
+            15,
+            23
+          ]
+        }
+      },
+      "label": "file_activity"
+    },
+    {
+      "priority": 30,
+      "source_type": "windows_json",
+      "match": {
+        "event_id": 4104
+      },
+      "label": "script_execution"
+    },
+    {
+      "priority": 31,
+      "source_type": "windows_json",
+      "match": {
+        "event_id": {
+          "in": [
+            4698,
+            4699,
+            4702
+          ]
+        }
+      },
+      "label": "scheduled_task_change"
+    },
+    {
+      "priority": 32,
+      "source_type": "windows_json",
+      "match": {
+        "event_id": {
+          "in": [
+            7045,
+            4697
+          ]
+        }
+      },
+      "label": "service_install"
+    },
+    {
+      "priority": 33,
+      "source_type": "windows_json",
+      "match": {
+        "event_id": {
+          "in": [
+            5140,
+            5145
+          ]
+        }
+      },
+      "label": "share_access"
+    },
+    {
+      "priority": 34,
+      "source_type": "linux_text",
+      "match": {
+        "event_action": {
+          "in": [
+            "cron_job_run",
+            "cron_test"
+          ]
+        }
+      },
+      "label": "scheduled_job_run"
+    },
+    {
+      "priority": 35,
+      "source_type": "linux_text",
+      "match": {
+        "event_action": {
+          "in": [
+            "user_creation",
+            "user_created",
+            "user_deleted",
+            "group_created"
+          ]
+        }
+      },
+      "label": "account_change"
+    },
+    {
+      "priority": 36,
+      "source_type": "linux_text",
+      "match": {
+        "event_category": "service"
+      },
+      "label": "service_change"
+    },
+    {
+      "priority": 37,
+      "source_type": "linux_text",
+      "match": {
+        "event_action": "network_test"
+      },
+      "label": "network_check"
+    },
+    {
+      "priority": 38,
+      "source_type": "linux_text",
+      "match": {
+        "event_action": "auditd_test"
+      },
+      "label": "audit_query"
+    },
+    {
+      "priority": 39,
+      "source_type": "linux_text",
+      "match": {
+        "event_category": "file"
+      },
+      "label": "file_activity"
+    },
+    {
+      "priority": 40,
+      "source_type": "linux_text",
+      "match": {
+        "audit_type": "AVC"
+      },
+      "label": "access_denied"
+    },
+    {
+      "priority": 41,
+      "source_type": "linux_text",
+      "match": {
+        "event_category": "authentication"
+      },
+      "label": "auth_check"
+    },
+    {
+      "priority": 42,
+      "source_type": "linux_text",
+      "match": {
+        "audit_type": {
+          "in": [
+            "SYSCALL",
+            "EXECVE",
+            "PROCTITLE"
+          ]
+        }
+      },
+      "label": "syscall_audit"
+    },
+    {
+      "priority": 43,
+      "source_type": "*",
+      "match": {
+        "event_action": {
+          "in": [
+            "firewall_block",
+            "connection_blocked"
+          ]
+        }
+      },
+      "label": "network_blocked"
+    },
+    {
+      "priority": 44,
+      "source_type": "suricata",
+      "match": {
+        "event_category": "network_alert"
+      },
+      "label": "network_alert"
+    },
+    {
+      "priority": 45,
+      "source_type": "*",
+      "match": {
+        "event_category": {
+          "in": [
+            "network",
+            "network_flow"
+          ]
+        },
+        "src_zone": {
+          "exists": true,
+          "not_in": [
+            "INTERNET",
+            "unknown"
+          ]
+        },
+        "dst_zone": {
+          "in": [
+            "INTERNET",
+            "unknown"
+          ]
+        }
+      },
+      "label": "network_connection_outbound"
+    },
+    {
+      "priority": 46,
+      "source_type": "*",
+      "match": {
+        "event_category": {
+          "in": [
+            "network",
+            "network_flow"
+          ]
+        },
+        "src_zone": {
+          "in": [
+            "INTERNET",
+            "unknown"
+          ]
+        },
+        "dst_zone": {
+          "exists": true,
+          "not_in": [
+            "INTERNET",
+            "unknown"
+          ]
+        }
+      },
+      "label": "network_connection_inbound"
+    },
+    {
+      "priority": 47,
+      "source_type": "*",
+      "match": {
+        "event_category": {
+          "in": [
+            "network",
+            "network_flow"
+          ]
+        },
+        "src_zone": {
+          "exists": true,
+          "not_in": [
+            "INTERNET",
+            "unknown"
+          ]
+        },
+        "dst_zone": {
+          "exists": true,
+          "not_in": [
+            "INTERNET",
+            "unknown"
+          ]
+        }
+      },
+      "label": "network_connection_internal"
+    },
+    {
+      "priority": 48,
+      "source_type": "*",
+      "match": {
+        "event_category": {
+          "in": [
+            "network",
+            "network_flow"
+          ]
+        },
+        "src_zone": {
+          "in": [
+            "INTERNET",
+            "unknown"
+          ]
+        },
+        "dst_zone": {
+          "in": [
+            "INTERNET",
+            "unknown"
+          ]
+        }
+      },
+      "label": "network_transit"
+    },
+    {
+      "priority": 49,
+      "source_type": "linux_text",
+      "match": {
+        "event_action": {
+          "in": [
+            "smtp_connect",
+            "smtp_disconnect"
+          ]
+        }
+      },
+      "label": "network_connection_inbound"
+    },
+    {
+      "priority": 50,
+      "source_type": "*",
+      "match": {
+        "event_category": {
+          "in": [
+            "network",
+            "network_flow"
+          ]
+        }
+      },
+      "label": "network_connection_unclassified"
+    },
+    {
+      "priority": 51,
+      "source_type": "linux_text",
+      "match": {
+        "event_category": "system"
+      },
+      "label": "system_log"
+    }
+  ],
+  "label_counts": {
+    "network_connection_internal": 35624,
+    "process_start": 34022,
+    "network_connection_outbound": 33506,
+    "system_log": 24913,
+    "login_success": 22883,
+    "logout": 20789,
+    "session_start": 16503,
+    "network_blocked": 15650,
+    "syscall_audit": 15529,
+    "auth_check": 14171,
+    "service_change": 10977,
+    "image_load": 10921,
+    "network_connection_inbound": 10423,
+    "network_alert": 9977,
+    "file_activity": 9752,
+    "script_execution": 9647,
+    "privilege_escalation": 9228,
+    "login_failure": 6522,
+    "access_denied": 5126,
+    "scheduled_job_run": 4686,
+    "registry_change": 4317,
+    "network_transit": 2858,
+    "scheduled_task_change": 2758,
+    "dns_query": 2144,
+    "network_connection_unclassified": 1624,
+    "account_change": 1416,
+    "share_access": 1275,
+    "process_stop": 1228,
+    "service_install": 404,
+    "audit_query": 376,
+    "file_read_sensitive": 311,
+    "account_lockout": 192,
+    "network_check": 170,
+    "child_process_spawn": 1,
+    "process_access": 1
+  }
+}
