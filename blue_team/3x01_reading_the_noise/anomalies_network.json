@@ -1,0 +1,202 @@
+{
+  "generated_by": "12-anomalies_network.sh",
+  "category": "network",
+  "evaluation_window": {
+    "start": "2026-03-25T00:00:00Z",
+    "end": "2026-03-26T00:00:00Z",
+    "end_exclusive": true
+  },
+  "baseline_version": "1.0",
+  "thresholds_used": {
+    "volume_burst_multiplier": 2,
+    "unknown_destination_penalty": 8,
+    "unknown_port_penalty": 9
+  },
+  "severity_rubric": {
+    "unknown_destination_for_host": "low",
+    "unknown_port_for_host": "medium",
+    "unexpected_zone_flow": "high",
+    "volume_burst": "medium",
+    "external_destination_new": "medium"
+  },
+  "counts": {
+    "unknown_destination_for_host": 1,
+    "unknown_port_for_host": 1,
+    "unexpected_zone_flow": 1,
+    "volume_burst": 0,
+    "external_destination_new": 1
+  },
+  "total": 4,
+  "anomalies": [
+    {
+      "anomaly_id": "NET-176372ede7",
+      "timestamp": "2026-03-25T11:44:00Z",
+      "last_timestamp": "2026-03-25T12:32:00Z",
+      "host": "med-mri-02",
+      "src_ip": "10.2.3.2",
+      "dst_ip": "198.51.100.73",
+      "dst_port": 443,
+      "src_zone": "MEDICAL_IOT",
+      "dst_zone": "INTERNET",
+      "anomaly_type": "unexpected_zone_flow",
+      "baseline_value": "pair absent from 55 baseline zone flows",
+      "observed_value": "MEDICAL_IOT -> INTERNET",
+      "severity": "critical",
+      "asset_criticality": "CRITICAL",
+      "event_count": 6,
+      "event_refs": [
+        "816c38a86b15b581d16184d23be29acf",
+        "b360cf9a991badafac70376c0fef41ff",
+        "61e510ae60fc16d0507f7c531d71727f",
+        "db54512f84c54bf27a9fba71dc5a1d99",
+        "6f39b61fea814e4b71d4d2c901b4a74e",
+        "cde6d11fed19030068dd4b13bcf86888"
+      ],
+      "details": {
+        "labels": {
+          "network_connection_outbound": 5,
+          "network_alert": 1
+        },
+        "signatures": [
+          "ET POLICY Possible External IP Lookup from Medical Device Segment"
+        ],
+        "bytes_out": 105810,
+        "policy_violation": {
+          "from": "MEDICAL_IOT",
+          "to": "INTERNET",
+          "action": "BLOCK",
+          "severity": "CRITICAL",
+          "notes": "Medical devices must never reach the internet directly"
+        }
+      }
+    },
+    {
+      "anomaly_id": "NET-2d89e27901",
+      "timestamp": "2026-03-25T11:44:00Z",
+      "last_timestamp": "2026-03-25T12:32:00Z",
+      "host": "med-mri-02",
+      "src_ip": "10.2.3.2",
+      "dst_ip": "198.51.100.73",
+      "dst_port": 443,
+      "src_zone": "MEDICAL_IOT",
+      "dst_zone": "INTERNET",
+      "anomaly_type": "external_destination_new",
+      "baseline_value": "absent from 9 known_external_ips",
+      "observed_value": "198.51.100.73",
+      "severity": "critical",
+      "asset_criticality": "CRITICAL",
+      "event_count": 6,
+      "event_refs": [
+        "816c38a86b15b581d16184d23be29acf",
+        "b360cf9a991badafac70376c0fef41ff",
+        "61e510ae60fc16d0507f7c531d71727f",
+        "db54512f84c54bf27a9fba71dc5a1d99",
+        "6f39b61fea814e4b71d4d2c901b4a74e",
+        "cde6d11fed19030068dd4b13bcf86888"
+      ],
+      "details": {
+        "labels": {
+          "network_connection_outbound": 5,
+          "network_alert": 1
+        },
+        "signatures": [
+          "ET POLICY Possible External IP Lookup from Medical Device Segment"
+        ],
+        "bytes_out": 105810,
+        "policy_violation": {
+          "from": "MEDICAL_IOT",
+          "to": "INTERNET",
+          "action": "BLOCK",
+          "severity": "CRITICAL",
+          "notes": "Medical devices must never reach the internet directly"
+        }
+      }
+    },
+    {
+      "anomaly_id": "NET-e99f0e0817",
+      "timestamp": "2026-03-25T11:44:00Z",
+      "last_timestamp": "2026-03-25T12:32:00Z",
+      "host": "med-mri-02",
+      "src_ip": "10.2.3.2",
+      "dst_ip": "198.51.100.73",
+      "dst_port": 443,
+      "src_zone": "MEDICAL_IOT",
+      "dst_zone": "INTERNET",
+      "anomaly_type": "unknown_destination_for_host",
+      "baseline_value": "0 known destinations",
+      "observed_value": "198.51.100.73",
+      "severity": "critical",
+      "asset_criticality": "CRITICAL",
+      "event_count": 6,
+      "event_refs": [
+        "816c38a86b15b581d16184d23be29acf",
+        "b360cf9a991badafac70376c0fef41ff",
+        "61e510ae60fc16d0507f7c531d71727f",
+        "db54512f84c54bf27a9fba71dc5a1d99",
+        "6f39b61fea814e4b71d4d2c901b4a74e",
+        "cde6d11fed19030068dd4b13bcf86888"
+      ],
+      "details": {
+        "labels": {
+          "network_connection_outbound": 5,
+          "network_alert": 1
+        },
+        "signatures": [
+          "ET POLICY Possible External IP Lookup from Medical Device Segment"
+        ],
+        "bytes_out": 105810,
+        "penalty": 8,
+        "policy_violation": {
+          "from": "MEDICAL_IOT",
+          "to": "INTERNET",
+          "action": "BLOCK",
+          "severity": "CRITICAL",
+          "notes": "Medical devices must never reach the internet directly"
+        }
+      }
+    },
+    {
+      "anomaly_id": "NET-eb4fbf458b",
+      "timestamp": "2026-03-25T11:44:00Z",
+      "last_timestamp": "2026-03-25T12:32:00Z",
+      "host": "med-mri-02",
+      "src_ip": "10.2.3.2",
+      "dst_ip": "198.51.100.73",
+      "dst_port": 443,
+      "src_zone": "MEDICAL_IOT",
+      "dst_zone": "INTERNET",
+      "anomaly_type": "unknown_port_for_host",
+      "baseline_value": "0 known ports",
+      "observed_value": 443,
+      "severity": "critical",
+      "asset_criticality": "CRITICAL",
+      "event_count": 6,
+      "event_refs": [
+        "816c38a86b15b581d16184d23be29acf",
+        "b360cf9a991badafac70376c0fef41ff",
+        "61e510ae60fc16d0507f7c531d71727f",
+        "db54512f84c54bf27a9fba71dc5a1d99",
+        "6f39b61fea814e4b71d4d2c901b4a74e",
+        "cde6d11fed19030068dd4b13bcf86888"
+      ],
+      "details": {
+        "labels": {
+          "network_connection_outbound": 5,
+          "network_alert": 1
+        },
+        "signatures": [
+          "ET POLICY Possible External IP Lookup from Medical Device Segment"
+        ],
+        "bytes_out": 105810,
+        "penalty": 9,
+        "policy_violation": {
+          "from": "MEDICAL_IOT",
+          "to": "INTERNET",
+          "action": "BLOCK",
+          "severity": "CRITICAL",
+          "notes": "Medical devices must never reach the internet directly"
+        }
+      }
+    }
+  ]
+}
