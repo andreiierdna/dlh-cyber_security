@@ -1,0 +1,199 @@
+{
+  "generated_by": "11-anomalies_process.sh",
+  "category": "process",
+  "evaluation_window": {
+    "start": "2026-03-25T00:00:00Z",
+    "end": "2026-03-26T00:00:00Z",
+    "end_exclusive": true
+  },
+  "baseline_version": "1.0",
+  "thresholds_used": {
+    "unknown_process_penalty": 10,
+    "rare_process_max_baseline_runs": 5,
+    "rare_process_spike_min_eval_runs": 10
+  },
+  "severity_rubric": {
+    "unknown_process_for_host": "low",
+    "unknown_parent_child": "medium",
+    "rare_process_spike": "medium",
+    "high_risk_process": "high"
+  },
+  "high_risk_watchlist": [
+    "bash",
+    "bitsadmin.exe",
+    "certutil.exe",
+    "cmd.exe",
+    "cscript.exe",
+    "curl",
+    "mshta.exe",
+    "nc",
+    "ncat",
+    "netcat",
+    "nmap",
+    "perl",
+    "powershell.exe",
+    "procdump.exe",
+    "psexec.exe",
+    "pwsh.exe",
+    "python",
+    "python3",
+    "regsvr32.exe",
+    "rundll32.exe",
+    "sh",
+    "socat",
+    "wget",
+    "wmic.exe",
+    "wscript.exe"
+  ],
+  "counts": {
+    "unknown_process_for_host": 2,
+    "unknown_parent_child": 2,
+    "rare_process_spike": 0,
+    "high_risk_process": 2
+  },
+  "total": 6,
+  "anomalies": [
+    {
+      "anomaly_id": "PROC-0a35b180b3",
+      "timestamp": "2026-03-25T02:20:00Z",
+      "last_timestamp": "2026-03-25T02:20:00Z",
+      "host": "clin-ws-07",
+      "user": "p.morales",
+      "process_name": "powershell.exe",
+      "parent_process_name": "explorer.exe",
+      "anomaly_type": "high_risk_process",
+      "baseline_value": "not run on host in baseline",
+      "observed_value": 1,
+      "severity": "high",
+      "asset_criticality": "MEDIUM",
+      "event_count": 1,
+      "event_refs": [
+        "16fcd5ddc0ece251ec47fedafbab7d23"
+      ],
+      "details": {
+        "watchlist_match": "powershell.exe",
+        "sample_commands": [
+          "powershell.exe -ExecutionPolicy Bypass -File C:\\Temp\\export_records.ps1"
+        ]
+      }
+    },
+    {
+      "anomaly_id": "PROC-1094d465b0",
+      "timestamp": "2026-03-25T14:22:08Z",
+      "last_timestamp": "2026-03-25T14:22:08Z",
+      "host": "clin-ws-12",
+      "user": "j.martinez",
+      "process_name": "rundll32.exe",
+      "parent_process_name": "cmd.exe",
+      "anomaly_type": "high_risk_process",
+      "baseline_value": "not run on host in baseline",
+      "observed_value": 1,
+      "severity": "high",
+      "asset_criticality": "MEDIUM",
+      "event_count": 1,
+      "event_refs": [
+        "5cf675e22f6a8015d5e66492d1219580"
+      ],
+      "details": {
+        "watchlist_match": "rundll32.exe",
+        "sample_commands": [
+          "C:\\Windows\\System32\\rundll32.exe C:\\Windows\\System32\\comsvcs.dll, MiniDump 672 C:\\Temp\\debug.dmp full"
+        ]
+      }
+    },
+    {
+      "anomaly_id": "PROC-59695e97e0",
+      "timestamp": "2026-03-25T02:20:00Z",
+      "last_timestamp": "2026-03-25T02:20:00Z",
+      "host": "clin-ws-07",
+      "user": "p.morales",
+      "process_name": "powershell.exe",
+      "parent_process_name": "explorer.exe",
+      "anomaly_type": "unknown_parent_child",
+      "baseline_value": "14 known pairs on host",
+      "observed_value": "explorer.exe -> powershell.exe",
+      "severity": "medium",
+      "asset_criticality": "MEDIUM",
+      "event_count": 1,
+      "event_refs": [
+        "16fcd5ddc0ece251ec47fedafbab7d23"
+      ],
+      "details": {
+        "sample_commands": [
+          "powershell.exe -ExecutionPolicy Bypass -File C:\\Temp\\export_records.ps1"
+        ]
+      }
+    },
+    {
+      "anomaly_id": "PROC-aa97a01d10",
+      "timestamp": "2026-03-25T14:22:08Z",
+      "last_timestamp": "2026-03-25T14:22:08Z",
+      "host": "clin-ws-12",
+      "user": "j.martinez",
+      "process_name": "rundll32.exe",
+      "parent_process_name": "cmd.exe",
+      "anomaly_type": "unknown_parent_child",
+      "baseline_value": "14 known pairs on host",
+      "observed_value": "cmd.exe -> rundll32.exe",
+      "severity": "medium",
+      "asset_criticality": "MEDIUM",
+      "event_count": 1,
+      "event_refs": [
+        "5cf675e22f6a8015d5e66492d1219580"
+      ],
+      "details": {
+        "sample_commands": [
+          "C:\\Windows\\System32\\rundll32.exe C:\\Windows\\System32\\comsvcs.dll, MiniDump 672 C:\\Temp\\debug.dmp full"
+        ]
+      }
+    },
+    {
+      "anomaly_id": "PROC-32ebfaf0b9",
+      "timestamp": "2026-03-25T02:20:00Z",
+      "last_timestamp": "2026-03-25T02:20:00Z",
+      "host": "clin-ws-07",
+      "user": "p.morales",
+      "process_name": "powershell.exe",
+      "parent_process_name": "explorer.exe",
+      "anomaly_type": "unknown_process_for_host",
+      "baseline_value": "14 known processes on host",
+      "observed_value": 1,
+      "severity": "low",
+      "asset_criticality": "MEDIUM",
+      "event_count": 1,
+      "event_refs": [
+        "16fcd5ddc0ece251ec47fedafbab7d23"
+      ],
+      "details": {
+        "penalty": 10,
+        "sample_commands": [
+          "powershell.exe -ExecutionPolicy Bypass -File C:\\Temp\\export_records.ps1"
+        ]
+      }
+    },
+    {
+      "anomaly_id": "PROC-7eca4c4a2f",
+      "timestamp": "2026-03-25T14:22:08Z",
+      "last_timestamp": "2026-03-25T14:22:08Z",
+      "host": "clin-ws-12",
+      "user": "j.martinez",
+      "process_name": "rundll32.exe",
+      "parent_process_name": "cmd.exe",
+      "anomaly_type": "unknown_process_for_host",
+      "baseline_value": "14 known processes on host",
+      "observed_value": 1,
+      "severity": "low",
+      "asset_criticality": "MEDIUM",
+      "event_count": 1,
+      "event_refs": [
+        "5cf675e22f6a8015d5e66492d1219580"
+      ],
+      "details": {
+        "penalty": 10,
+        "sample_commands": [
+          "C:\\Windows\\System32\\rundll32.exe C:\\Windows\\System32\\comsvcs.dll, MiniDump 672 C:\\Temp\\debug.dmp full"
+        ]
+      }
+    }
+  ]
+}
