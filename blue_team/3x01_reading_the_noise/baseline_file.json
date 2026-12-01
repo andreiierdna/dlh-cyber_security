@@ -1,0 +1,59 @@
+{
+  "window": {
+    "start": "2026-03-18T00:00:00Z",
+    "end": "2026-03-25T00:00:00Z",
+    "days": 7,
+    "end_exclusive": true
+  },
+  "sensitive_path_prefixes": [
+    "/etc/shadow",
+    "/etc/gshadow",
+    "/etc/sudoers",
+    "/etc/ssh/",
+    "/etc/passwd",
+    "/etc/group",
+    "/var/log/audit/",
+    "C:\\Windows\\System32\\config\\",
+    "/opt/meddefense/",
+    "/etc/meddefense/",
+    "/var/lib/meddefense/",
+    "C:\\Program Files\\MedDefense\\",
+    "C:\\ProgramData\\MedDefense\\"
+  ],
+  "total_accesses": 265,
+  "labeled_without_resolvable_path": 0,
+  "sensitive_paths": [
+    "/etc/passwd"
+  ],
+  "per_path_access": {
+    "/etc/passwd": {
+      "count": 265,
+      "processes": {
+        "cp": 265
+      },
+      "users": {
+        "sarah.park": 138,
+        "james.chen": 127
+      },
+      "access_types": {
+        "file_read_sensitive": 265
+      },
+      "hosts": {
+        "srv-log-01": 136,
+        "srv-web-01": 129
+      }
+    }
+  },
+  "per_host_paths": {
+    "srv-log-01": [
+      "/etc/passwd"
+    ],
+    "srv-web-01": [
+      "/etc/passwd"
+    ]
+  },
+  "rare_accesses": [],
+  "rare_definition": {
+    "max_accesses": 3
+  }
+}
