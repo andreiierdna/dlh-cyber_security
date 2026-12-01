@@ -1,0 +1,710 @@
+{
+  "window": {
+    "start": "2026-03-18T00:00:00Z",
+    "end": "2026-03-25T00:00:00Z",
+    "days": 7,
+    "end_exclusive": true
+  },
+  "business_hours": {
+    "start_hour": 6,
+    "end_hour": 18,
+    "timezone": "UTC"
+  },
+  "per_host": {
+    "admin-ws-01": {
+      "login_success": 998,
+      "login_failure": 0,
+      "logout": 696,
+      "account_lockout": 0,
+      "privilege_escalation": 269
+    },
+    "admin-ws-02": {
+      "login_success": 1026,
+      "login_failure": 0,
+      "logout": 722,
+      "account_lockout": 0,
+      "privilege_escalation": 289
+    },
+    "bill-db-01": {
+      "login_success": 974,
+      "login_failure": 342,
+      "logout": 587,
+      "account_lockout": 0,
+      "privilege_escalation": 493
+    },
+    "bill-ws-09": {
+      "login_success": 962,
+      "login_failure": 0,
+      "logout": 695,
+      "account_lockout": 0,
+      "privilege_escalation": 295
+    },
+    "clin-ws-01": {
+      "login_success": 970,
+      "login_failure": 0,
+      "logout": 738,
+      "account_lockout": 0,
+      "privilege_escalation": 277
+    },
+    "clin-ws-03": {
+      "login_success": 1001,
+      "login_failure": 0,
+      "logout": 651,
+      "account_lockout": 0,
+      "privilege_escalation": 301
+    },
+    "clin-ws-05": {
+      "login_success": 964,
+      "login_failure": 0,
+      "logout": 729,
+      "account_lockout": 0,
+      "privilege_escalation": 293
+    },
+    "clin-ws-07": {
+      "login_success": 936,
+      "login_failure": 0,
+      "logout": 697,
+      "account_lockout": 0,
+      "privilege_escalation": 259
+    },
+    "clin-ws-12": {
+      "login_success": 978,
+      "login_failure": 0,
+      "logout": 726,
+      "account_lockout": 0,
+      "privilege_escalation": 301
+    },
+    "db-patient-01": {
+      "login_success": 881,
+      "login_failure": 354,
+      "logout": 587,
+      "account_lockout": 0,
+      "privilege_escalation": 517
+    },
+    "db-patient-02": {
+      "login_success": 900,
+      "login_failure": 324,
+      "logout": 635,
+      "account_lockout": 0,
+      "privilege_escalation": 514
+    },
+    "ids-01": {
+      "login_success": 872,
+      "login_failure": 272,
+      "logout": 619,
+      "account_lockout": 0,
+      "privilege_escalation": 586
+    },
+    "pharm-app-01": {
+      "login_success": 996,
+      "login_failure": 0,
+      "logout": 673,
+      "account_lockout": 0,
+      "privilege_escalation": 265
+    },
+    "rad-srv-01": {
+      "login_success": 896,
+      "login_failure": 338,
+      "logout": 574,
+      "account_lockout": 0,
+      "privilege_escalation": 535
+    },
+    "rad-srv-02": {
+      "login_success": 898,
+      "login_failure": 347,
+      "logout": 607,
+      "account_lockout": 0,
+      "privilege_escalation": 527
+    },
+    "srv-dc-01": {
+      "login_success": 925,
+      "login_failure": 1354,
+      "logout": 704,
+      "account_lockout": 166,
+      "privilege_escalation": 262
+    },
+    "srv-dc-02": {
+      "login_success": 1023,
+      "login_failure": 1333,
+      "logout": 705,
+      "account_lockout": 0,
+      "privilege_escalation": 248
+    },
+    "srv-ehr-01": {
+      "login_success": 1003,
+      "login_failure": 0,
+      "logout": 706,
+      "account_lockout": 0,
+      "privilege_escalation": 281
+    },
+    "srv-log-01": {
+      "login_success": 968,
+      "login_failure": 328,
+      "logout": 588,
+      "account_lockout": 0,
+      "privilege_escalation": 495
+    },
+    "srv-mail-01": {
+      "login_success": 922,
+      "login_failure": 344,
+      "logout": 595,
+      "account_lockout": 0,
+      "privilege_escalation": 501
+    },
+    "srv-web-01": {
+      "login_success": 893,
+      "login_failure": 323,
+      "logout": 553,
+      "account_lockout": 0,
+      "privilege_escalation": 551
+    },
+    "unattributed": {
+      "login_success": 0,
+      "login_failure": 0,
+      "logout": 4465,
+      "account_lockout": 0,
+      "privilege_escalation": 0
+    }
+  },
+  "per_user": [
+    {
+      "user": "a.thompson",
+      "login_success": 1662,
+      "login_failure": 382,
+      "logout": 688,
+      "account_lockout": 0,
+      "privilege_escalation": 309,
+      "business_hours_logins": 885,
+      "offhours_logins": 777
+    },
+    {
+      "user": "admin",
+      "login_success": 0,
+      "login_failure": 118,
+      "logout": 0,
+      "account_lockout": 0,
+      "privilege_escalation": 0,
+      "business_hours_logins": 0,
+      "offhours_logins": 0
+    },
+    {
+      "user": "administrator",
+      "login_success": 0,
+      "login_failure": 129,
+      "logout": 0,
+      "account_lockout": 0,
+      "privilege_escalation": 0,
+      "business_hours_logins": 0,
+      "offhours_logins": 0
+    },
+    {
+      "user": "b.martin",
+      "login_success": 478,
+      "login_failure": 132,
+      "logout": 340,
+      "account_lockout": 0,
+      "privilege_escalation": 0,
+      "business_hours_logins": 236,
+      "offhours_logins": 242
+    },
+    {
+      "user": "c.taylor",
+      "login_success": 542,
+      "login_failure": 145,
+      "logout": 690,
+      "account_lockout": 0,
+      "privilege_escalation": 300,
+      "business_hours_logins": 277,
+      "offhours_logins": 265
+    },
+    {
+      "user": "d.wilson",
+      "login_success": 859,
+      "login_failure": 375,
+      "logout": 690,
+      "account_lockout": 0,
+      "privilege_escalation": 345,
+      "business_hours_logins": 427,
+      "offhours_logins": 432
+    },
+    {
+      "user": "e.thomas",
+      "login_success": 492,
+      "login_failure": 129,
+      "logout": 319,
+      "account_lockout": 0,
+      "privilege_escalation": 0,
+      "business_hours_logins": 243,
+      "offhours_logins": 249
+    },
+    {
+      "user": "f.lee",
+      "login_success": 485,
+      "login_failure": 119,
+      "logout": 344,
+      "account_lockout": 0,
+      "privilege_escalation": 0,
+      "business_hours_logins": 243,
+      "offhours_logins": 242
+    },
+    {
+      "user": "g.clark",
+      "login_success": 416,
+      "login_failure": 109,
+      "logout": 351,
+      "account_lockout": 0,
+      "privilege_escalation": 0,
+      "business_hours_logins": 200,
+      "offhours_logins": 216
+    },
+    {
+      "user": "h.jackson",
+      "login_success": 477,
+      "login_failure": 116,
+      "logout": 318,
+      "account_lockout": 0,
+      "privilege_escalation": 0,
+      "business_hours_logins": 235,
+      "offhours_logins": 242
+    },
+    {
+      "user": "j.martinez",
+      "login_success": 1648,
+      "login_failure": 361,
+      "logout": 719,
+      "account_lockout": 0,
+      "privilege_escalation": 337,
+      "business_hours_logins": 838,
+      "offhours_logins": 810
+    },
+    {
+      "user": "james.chen",
+      "login_success": 578,
+      "login_failure": 39,
+      "logout": 698,
+      "account_lockout": 0,
+      "privilege_escalation": 812,
+      "business_hours_logins": 291,
+      "offhours_logins": 287
+    },
+    {
+      "user": "k.brown",
+      "login_success": 886,
+      "login_failure": 389,
+      "logout": 691,
+      "account_lockout": 0,
+      "privilege_escalation": 321,
+      "business_hours_logins": 446,
+      "offhours_logins": 440
+    },
+    {
+      "user": "l.nguyen",
+      "login_success": 1588,
+      "login_failure": 407,
+      "logout": 699,
+      "account_lockout": 0,
+      "privilege_escalation": 311,
+      "business_hours_logins": 790,
+      "offhours_logins": 798
+    },
+    {
+      "user": "m.johnson",
+      "login_success": 1612,
+      "login_failure": 402,
+      "logout": 700,
+      "account_lockout": 0,
+      "privilege_escalation": 320,
+      "business_hours_logins": 842,
+      "offhours_logins": 770
+    },
+    {
+      "user": "mike.torres",
+      "login_success": 450,
+      "login_failure": 0,
+      "logout": 352,
+      "account_lockout": 0,
+      "privilege_escalation": 472,
+      "business_hours_logins": 233,
+      "offhours_logins": 217
+    },
+    {
+      "user": "n.white",
+      "login_success": 495,
+      "login_failure": 141,
+      "logout": 316,
+      "account_lockout": 0,
+      "privilege_escalation": 0,
+      "business_hours_logins": 238,
+      "offhours_logins": 257
+    },
+    {
+      "user": "p.harris",
+      "login_success": 458,
+      "login_failure": 99,
+      "logout": 311,
+      "account_lockout": 0,
+      "privilege_escalation": 0,
+      "business_hours_logins": 234,
+      "offhours_logins": 224
+    },
+    {
+      "user": "p.morales",
+      "login_success": 440,
+      "login_failure": 0,
+      "logout": 343,
+      "account_lockout": 0,
+      "privilege_escalation": 462,
+      "business_hours_logins": 216,
+      "offhours_logins": 224
+    },
+    {
+      "user": "r.garcia",
+      "login_success": 868,
+      "login_failure": 391,
+      "logout": 692,
+      "account_lockout": 0,
+      "privilege_escalation": 339,
+      "business_hours_logins": 434,
+      "offhours_logins": 434
+    },
+    {
+      "user": "robert.kim",
+      "login_success": 465,
+      "login_failure": 0,
+      "logout": 329,
+      "account_lockout": 0,
+      "privilege_escalation": 452,
+      "business_hours_logins": 230,
+      "offhours_logins": 235
+    },
+    {
+      "user": "s.patel",
+      "login_success": 1612,
+      "login_failure": 404,
+      "logout": 686,
+      "account_lockout": 0,
+      "privilege_escalation": 315,
+      "business_hours_logins": 813,
+      "offhours_logins": 799
+    },
+    {
+      "user": "sarah.park",
+      "login_success": 578,
+      "login_failure": 37,
+      "logout": 703,
+      "account_lockout": 0,
+      "privilege_escalation": 804,
+      "business_hours_logins": 302,
+      "offhours_logins": 276
+    },
+    {
+      "user": "svc_backup",
+      "login_success": 393,
+      "login_failure": 317,
+      "logout": 356,
+      "account_lockout": 0,
+      "privilege_escalation": 793,
+      "business_hours_logins": 219,
+      "offhours_logins": 174
+    },
+    {
+      "user": "svc_billing_sync",
+      "login_success": 83,
+      "login_failure": 51,
+      "logout": 376,
+      "account_lockout": 0,
+      "privilege_escalation": 326,
+      "business_hours_logins": 42,
+      "offhours_logins": 41
+    },
+    {
+      "user": "svc_ehr",
+      "login_success": 402,
+      "login_failure": 258,
+      "logout": 369,
+      "account_lockout": 0,
+      "privilege_escalation": 724,
+      "business_hours_logins": 215,
+      "offhours_logins": 187
+    },
+    {
+      "user": "t.anderson",
+      "login_success": 573,
+      "login_failure": 133,
+      "logout": 675,
+      "account_lockout": 0,
+      "privilege_escalation": 317,
+      "business_hours_logins": 306,
+      "offhours_logins": 267
+    },
+    {
+      "user": "test",
+      "login_success": 0,
+      "login_failure": 111,
+      "logout": 0,
+      "account_lockout": 0,
+      "privilege_escalation": 0,
+      "business_hours_logins": 0,
+      "offhours_logins": 0
+    },
+    {
+      "user": "v.lewis",
+      "login_success": 483,
+      "login_failure": 114,
+      "logout": 327,
+      "account_lockout": 0,
+      "privilege_escalation": 0,
+      "business_hours_logins": 246,
+      "offhours_logins": 237
+    },
+    {
+      "user": "w.robinson",
+      "login_success": 519,
+      "login_failure": 125,
+      "logout": 347,
+      "account_lockout": 0,
+      "privilege_escalation": 0,
+      "business_hours_logins": 269,
+      "offhours_logins": 250
+    },
+    {
+      "user": "y.walker",
+      "login_success": 444,
+      "login_failure": 126,
+      "logout": 358,
+      "account_lockout": 0,
+      "privilege_escalation": 0,
+      "business_hours_logins": 225,
+      "offhours_logins": 219
+    }
+  ],
+  "known_accounts": [
+    "a.thompson",
+    "admin",
+    "administrator",
+    "b.martin",
+    "c.taylor",
+    "d.wilson",
+    "e.thomas",
+    "f.lee",
+    "g.clark",
+    "h.jackson",
+    "j.martinez",
+    "james.chen",
+    "k.brown",
+    "l.nguyen",
+    "m.johnson",
+    "mike.torres",
+    "n.white",
+    "p.harris",
+    "p.morales",
+    "r.garcia",
+    "robert.kim",
+    "root",
+    "s.patel",
+    "sarah.park",
+    "svc_backup",
+    "svc_billing_sync",
+    "svc_ehr",
+    "t.anderson",
+    "test",
+    "v.lewis",
+    "w.robinson",
+    "y.walker"
+  ],
+  "business_hours_avg": {
+    "success_per_hour": 121.131,
+    "failure_per_hour": 32.452
+  },
+  "offhours_avg": {
+    "success_per_hour": 116.798,
+    "failure_per_hour": 34.917
+  },
+  "max_failures_1h_window": {
+    "value": 10,
+    "src_ip": "140.82.112.22",
+    "window_start": "2026-03-19T00:32:10Z"
+  },
+  "src_ip_failure_peaks_1h": {
+    "140.82.112.22": 10,
+    "151.101.65.140": 9,
+    "10.1.2.20": 8,
+    "104.16.51.111": 8,
+    "13.107.42.14": 8,
+    "192.0.2.100": 8,
+    "192.0.2.200": 8,
+    "198.51.100.10": 8,
+    "52.168.112.45": 8,
+    "10.1.1.40": 7,
+    "10.1.2.10": 7,
+    "10.2.1.11": 7,
+    "52.168.112.78": 7,
+    "10.0.0.10": 6,
+    "10.1.1.30": 6,
+    "10.1.1.50": 6,
+    "10.1.2.11": 6,
+    "10.2.1.10": 6
+  },
+  "per_host_max_failures_1h": {
+    "bill-db-01": 9,
+    "db-patient-01": 7,
+    "db-patient-02": 11,
+    "ids-01": 7,
+    "rad-srv-01": 8,
+    "rad-srv-02": 7,
+    "srv-dc-01": 19,
+    "srv-dc-02": 21,
+    "srv-log-01": 9,
+    "srv-mail-01": 7,
+    "srv-web-01": 8
+  },
+  "per_host_logon_source_zones": {
+    "admin-ws-01": {
+      "ADMIN": 163,
+      "BILLING": 74,
+      "CLINICAL": 409,
+      "DATA": 182,
+      "SERVERS": 170
+    },
+    "admin-ws-02": {
+      "ADMIN": 155,
+      "BILLING": 81,
+      "CLINICAL": 418,
+      "DATA": 186,
+      "SERVERS": 186
+    },
+    "bill-db-01": {
+      "DATA": 312,
+      "DMZ": 85,
+      "INTERNET": 105,
+      "RADIOLOGY": 188,
+      "SERVERS": 284
+    },
+    "bill-ws-09": {
+      "ADMIN": 154,
+      "BILLING": 69,
+      "CLINICAL": 417,
+      "DATA": 138,
+      "SERVERS": 184
+    },
+    "clin-ws-01": {
+      "ADMIN": 178,
+      "BILLING": 86,
+      "CLINICAL": 382,
+      "DATA": 164,
+      "SERVERS": 160
+    },
+    "clin-ws-03": {
+      "ADMIN": 162,
+      "BILLING": 98,
+      "CLINICAL": 414,
+      "DATA": 169,
+      "SERVERS": 158
+    },
+    "clin-ws-05": {
+      "ADMIN": 154,
+      "BILLING": 92,
+      "CLINICAL": 407,
+      "DATA": 170,
+      "SERVERS": 141
+    },
+    "clin-ws-07": {
+      "ADMIN": 146,
+      "BILLING": 77,
+      "CLINICAL": 391,
+      "DATA": 157,
+      "SERVERS": 165
+    },
+    "clin-ws-12": {
+      "ADMIN": 169,
+      "BILLING": 81,
+      "CLINICAL": 388,
+      "DATA": 173,
+      "SERVERS": 167
+    },
+    "db-patient-01": {
+      "DATA": 281,
+      "DMZ": 96,
+      "INTERNET": 78,
+      "RADIOLOGY": 197,
+      "SERVERS": 229
+    },
+    "db-patient-02": {
+      "DATA": 287,
+      "DMZ": 82,
+      "INTERNET": 95,
+      "RADIOLOGY": 181,
+      "SERVERS": 255
+    },
+    "ids-01": {
+      "DATA": 255,
+      "DMZ": 104,
+      "INTERNET": 105,
+      "RADIOLOGY": 147,
+      "SERVERS": 261
+    },
+    "pharm-app-01": {
+      "ADMIN": 192,
+      "BILLING": 95,
+      "CLINICAL": 398,
+      "DATA": 163,
+      "SERVERS": 148
+    },
+    "rad-srv-01": {
+      "DATA": 236,
+      "DMZ": 90,
+      "INTERNET": 105,
+      "RADIOLOGY": 168,
+      "SERVERS": 297
+    },
+    "rad-srv-02": {
+      "DATA": 271,
+      "DMZ": 84,
+      "INTERNET": 100,
+      "RADIOLOGY": 170,
+      "SERVERS": 273
+    },
+    "srv-dc-01": {
+      "ADMIN": 174,
+      "BILLING": 70,
+      "CLINICAL": 380,
+      "DATA": 159,
+      "SERVERS": 142
+    },
+    "srv-dc-02": {
+      "ADMIN": 158,
+      "BILLING": 81,
+      "CLINICAL": 450,
+      "DATA": 180,
+      "SERVERS": 154
+    },
+    "srv-ehr-01": {
+      "ADMIN": 161,
+      "BILLING": 74,
+      "CLINICAL": 425,
+      "DATA": 167,
+      "SERVERS": 176
+    },
+    "srv-log-01": {
+      "DATA": 286,
+      "DMZ": 109,
+      "INTERNET": 109,
+      "RADIOLOGY": 189,
+      "SERVERS": 275
+    },
+    "srv-mail-01": {
+      "DATA": 262,
+      "DMZ": 97,
+      "INTERNET": 105,
+      "RADIOLOGY": 191,
+      "SERVERS": 267
+    },
+    "srv-web-01": {
+      "DATA": 259,
+      "DMZ": 81,
+      "INTERNET": 98,
+      "RADIOLOGY": 186,
+      "SERVERS": 269
+    }
+  }
+}
