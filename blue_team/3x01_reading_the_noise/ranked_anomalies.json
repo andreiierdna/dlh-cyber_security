@@ -1,0 +1,1398 @@
+{
+  "generated_by": "14-rank_anomalies.sh",
+  "scoring": {
+    "base_severity": {
+      "low": 1,
+      "medium": 3,
+      "high": 5,
+      "critical": 8
+    },
+    "asset_criticality_multiplier": {
+      "LOW": 1,
+      "MEDIUM": 2,
+      "HIGH": 3,
+      "CRITICAL": 4
+    },
+    "correlation_bonus": "+2 per source beyond the first",
+    "offhours_bonus": "+1 outside 06:00-18:00 UTC",
+    "high_risk_category_bonus": {
+      "types": [
+        "external_destination_new",
+        "high_risk_process",
+        "privilege_escalation_surge"
+      ],
+      "value": 2
+    },
+    "formula": "base x multiplier + correlation + offhours + high_risk"
+  },
+  "total": 19,
+  "ranked": [
+    {
+      "rank": 1,
+      "priority_score": 34,
+      "item_kind": "correlated_finding",
+      "source": "correlation",
+      "id": "COR-ce46ad541b",
+      "host": "med-mri-02",
+      "anomaly_type": "correlated(external_destination_new+unexpected_zone_flow+unknown_destination_for_host+unknown_port_for_host)",
+      "timestamp": "2026-03-25T11:44:00Z",
+      "score_breakdown": {
+        "base_severity": {
+          "severity": "critical",
+          "value": 8
+        },
+        "asset_criticality_multiplier": {
+          "criticality": "CRITICAL",
+          "value": 4
+        },
+        "correlation_bonus": {
+          "sources": 1,
+          "via": "COR-ce46ad541b",
+          "value": 0
+        },
+        "offhours_bonus": {
+          "hour_utc": 11,
+          "value": 0
+        },
+        "high_risk_category_bonus": {
+          "matched": [
+            "external_destination_new"
+          ],
+          "value": 2
+        },
+        "formula": "8 x 4 + 0 + 0 + 2 = 34"
+      },
+      "record": {
+        "correlation_id": "COR-ce46ad541b",
+        "scope": "single_host",
+        "host": "med-mri-02",
+        "hosts": [
+          "med-mri-02"
+        ],
+        "window_start": "2026-03-25T11:44:00Z",
+        "window_end": "2026-03-25T11:44:00Z",
+        "sources_involved": [
+          "network"
+        ],
+        "anomaly_types": [
+          "external_destination_new",
+          "unexpected_zone_flow",
+          "unknown_destination_for_host",
+          "unknown_port_for_host"
+        ],
+        "max_severity": "critical",
+        "asset_criticality": "CRITICAL",
+        "member_refs": [
+          {
+            "source": "network",
+            "file": "anomalies_network.json",
+            "anomaly_id": "NET-176372ede7",
+            "anomaly_type": "unexpected_zone_flow",
+            "host": "med-mri-02",
+            "timestamp": "2026-03-25T11:44:00Z",
+            "severity": "critical"
+          },
+          {
+            "source": "network",
+            "file": "anomalies_network.json",
+            "anomaly_id": "NET-2d89e27901",
+            "anomaly_type": "external_destination_new",
+            "host": "med-mri-02",
+            "timestamp": "2026-03-25T11:44:00Z",
+            "severity": "critical"
+          },
+          {
+            "source": "network",
+            "file": "anomalies_network.json",
+            "anomaly_id": "NET-e99f0e0817",
+            "anomaly_type": "unknown_destination_for_host",
+            "host": "med-mri-02",
+            "timestamp": "2026-03-25T11:44:00Z",
+            "severity": "critical"
+          },
+          {
+            "source": "network",
+            "file": "anomalies_network.json",
+            "anomaly_id": "NET-eb4fbf458b",
+            "anomaly_type": "unknown_port_for_host",
+            "host": "med-mri-02",
+            "timestamp": "2026-03-25T11:44:00Z",
+            "severity": "critical"
+          }
+        ],
+        "score": 20,
+        "score_formula": "(1 sources + 4 anomaly types) x criticality weight 4"
+      }
+    },
+    {
+      "rank": 2,
+      "priority_score": 34,
+      "item_kind": "anomaly",
+      "source": "network",
+      "id": "NET-2d89e27901",
+      "host": "med-mri-02",
+      "anomaly_type": "external_destination_new",
+      "timestamp": "2026-03-25T11:44:00Z",
+      "score_breakdown": {
+        "base_severity": {
+          "severity": "critical",
+          "value": 8
+        },
+        "asset_criticality_multiplier": {
+          "criticality": "CRITICAL",
+          "value": 4
+        },
+        "correlation_bonus": {
+          "sources": 1,
+          "via": "COR-ce46ad541b",
+          "value": 0
+        },
+        "offhours_bonus": {
+          "hour_utc": 11,
+          "value": 0
+        },
+        "high_risk_category_bonus": {
+          "matched": [
+            "external_destination_new"
+          ],
+          "value": 2
+        },
+        "formula": "8 x 4 + 0 + 0 + 2 = 34"
+      },
+      "record": {
+        "anomaly_id": "NET-2d89e27901",
+        "timestamp": "2026-03-25T11:44:00Z",
+        "last_timestamp": "2026-03-25T12:32:00Z",
+        "host": "med-mri-02",
+        "src_ip": "10.2.3.2",
+        "dst_ip": "198.51.100.73",
+        "dst_port": 443,
+        "src_zone": "MEDICAL_IOT",
+        "dst_zone": "INTERNET",
+        "anomaly_type": "external_destination_new",
+        "baseline_value": "absent from 9 known_external_ips",
+        "observed_value": "198.51.100.73",
+        "severity": "critical",
+        "asset_criticality": "CRITICAL",
+        "event_count": 6,
+        "event_refs": [
+          "816c38a86b15b581d16184d23be29acf",
+          "b360cf9a991badafac70376c0fef41ff",
+          "61e510ae60fc16d0507f7c531d71727f",
+          "db54512f84c54bf27a9fba71dc5a1d99",
+          "6f39b61fea814e4b71d4d2c901b4a74e",
+          "cde6d11fed19030068dd4b13bcf86888"
+        ],
+        "details": {
+          "labels": {
+            "network_connection_outbound": 5,
+            "network_alert": 1
+          },
+          "signatures": [
+            "ET POLICY Possible External IP Lookup from Medical Device Segment"
+          ],
+          "bytes_out": 105810,
+          "policy_violation": {
+            "from": "MEDICAL_IOT",
+            "to": "INTERNET",
+            "action": "BLOCK",
+            "severity": "CRITICAL",
+            "notes": "Medical devices must never reach the internet directly"
+          }
+        }
+      }
+    },
+    {
+      "rank": 3,
+      "priority_score": 33,
+      "item_kind": "anomaly",
+      "source": "auth",
+      "id": "AUTH-42b7f5049e",
+      "host": "db-patient-01",
+      "anomaly_type": "host_failure_burst",
+      "timestamp": "2026-03-25T01:16:07Z",
+      "score_breakdown": {
+        "base_severity": {
+          "severity": "critical",
+          "value": 8
+        },
+        "asset_criticality_multiplier": {
+          "criticality": "CRITICAL",
+          "value": 4
+        },
+        "correlation_bonus": {
+          "sources": 1,
+          "via": "COR-86a02b2a98",
+          "value": 0
+        },
+        "offhours_bonus": {
+          "hour_utc": 1,
+          "value": 1
+        },
+        "high_risk_category_bonus": {
+          "matched": [],
+          "value": 0
+        },
+        "formula": "8 x 4 + 0 + 1 + 0 = 33"
+      },
+      "record": {
+        "anomaly_id": "AUTH-42b7f5049e",
+        "timestamp": "2026-03-25T01:16:07Z",
+        "last_timestamp": "2026-03-25T02:10:39Z",
+        "host": "db-patient-01",
+        "user": "admin",
+        "src_ip": "203.0.113.42",
+        "anomaly_type": "host_failure_burst",
+        "baseline_value": 21,
+        "observed_value": 53,
+        "severity": "critical",
+        "asset_criticality": "CRITICAL",
+        "event_count": 53,
+        "event_refs": [
+          "b6123fff0425ae375255f6faa0627d7f",
+          "d120aef64e318bfd4362018944312925",
+          "9805b9a8368592f1c2f1ebde33907904",
+          "f53cf6ba587ddb86dca29c6488ea7b40",
+          "d9e645ac5f16ef1c0c93706f1f861f60",
+          "0a83c3bfed3b2c06a3fe68c851c56782",
+          "63dab44dbaa89dc6993e328bf0f575ed",
+          "0c22598e191d3eab42c9a7ff6eb3344c",
+          "67f70727e22bd3378c3a88ad498594e1",
+          "ff178658b025f877c5140db7e72f622a",
+          "21beb73b29dfd47d98d92c1887f47323",
+          "361e393383d5c0b46abdf8e95f50fa78",
+          "80b7c5bdad22da499761db05d0f9a013",
+          "53c83b9ab6ed83db2f4aa6468038b0de",
+          "3dbfcf0d08449bd862603b276dabf59a",
+          "076bc0734c77fc24aef64a0a25ba688b",
+          "c782fe4e0205af341848cba7209fed2d",
+          "651058cfdd50cd8569b10a8bc00d0dd5",
+          "b246a65f442372da2ae2444b8304fd66",
+          "eeb23401f439e85e347f0a4b07cbb315",
+          "78a12611a1c1a2b572cd475478438f58",
+          "3103a9a97e58f0cb5b22b7b4c544e514",
+          "9f538d3f9ef2a02e710061c80a12de99",
+          "9cc94b76dcb9936edf11ce4251e83b73",
+          "47afb60437f36a18b8bba7f0ab8a8465"
+        ],
+        "details": {
+          "baseline_host_peak_1h": 7,
+          "distinct_src_ips": 9,
+          "src_ips": [
+            "10.1.1.30",
+            "10.1.1.50",
+            "10.1.2.11",
+            "192.0.2.200",
+            "203.0.113.41",
+            "203.0.113.42",
+            "203.0.113.43",
+            "203.0.113.44",
+            "52.168.112.45"
+          ],
+          "window_start": "2026-03-25T01:16:07Z",
+          "window_end": "2026-03-25T02:10:39Z"
+        }
+      }
+    },
+    {
+      "rank": 4,
+      "priority_score": 33,
+      "item_kind": "correlated_finding",
+      "source": "correlation",
+      "id": "COR-86a02b2a98",
+      "host": "db-patient-01",
+      "anomaly_type": "correlated(host_failure_burst+unknown_account)",
+      "timestamp": "2026-03-25T01:16:07Z",
+      "score_breakdown": {
+        "base_severity": {
+          "severity": "critical",
+          "value": 8
+        },
+        "asset_criticality_multiplier": {
+          "criticality": "CRITICAL",
+          "value": 4
+        },
+        "correlation_bonus": {
+          "sources": 1,
+          "via": "COR-86a02b2a98",
+          "value": 0
+        },
+        "offhours_bonus": {
+          "hour_utc": 1,
+          "value": 1
+        },
+        "high_risk_category_bonus": {
+          "matched": [],
+          "value": 0
+        },
+        "formula": "8 x 4 + 0 + 1 + 0 = 33"
+      },
+      "record": {
+        "correlation_id": "COR-86a02b2a98",
+        "scope": "single_host",
+        "host": "db-patient-01",
+        "hosts": [
+          "db-patient-01"
+        ],
+        "window_start": "2026-03-25T01:16:07Z",
+        "window_end": "2026-03-25T01:18:07Z",
+        "sources_involved": [
+          "auth"
+        ],
+        "anomaly_types": [
+          "host_failure_burst",
+          "unknown_account"
+        ],
+        "max_severity": "critical",
+        "asset_criticality": "CRITICAL",
+        "member_refs": [
+          {
+            "source": "auth",
+            "file": "anomalies_auth.json",
+            "anomaly_id": "AUTH-42b7f5049e",
+            "anomaly_type": "host_failure_burst",
+            "host": "db-patient-01",
+            "timestamp": "2026-03-25T01:16:07Z",
+            "severity": "critical"
+          },
+          {
+            "source": "auth",
+            "file": "anomalies_auth.json",
+            "anomaly_id": "AUTH-c919b1a73b",
+            "anomaly_type": "unknown_account",
+            "host": "db-patient-01",
+            "timestamp": "2026-03-25T01:17:39Z",
+            "severity": "high"
+          },
+          {
+            "source": "auth",
+            "file": "anomalies_auth.json",
+            "anomaly_id": "AUTH-c6c40fde58",
+            "anomaly_type": "unknown_account",
+            "host": "db-patient-01",
+            "timestamp": "2026-03-25T01:18:07Z",
+            "severity": "high"
+          }
+        ],
+        "score": 12,
+        "score_formula": "(1 sources + 2 anomaly types) x criticality weight 4"
+      }
+    },
+    {
+      "rank": 5,
+      "priority_score": 32,
+      "item_kind": "anomaly",
+      "source": "network",
+      "id": "NET-176372ede7",
+      "host": "med-mri-02",
+      "anomaly_type": "unexpected_zone_flow",
+      "timestamp": "2026-03-25T11:44:00Z",
+      "score_breakdown": {
+        "base_severity": {
+          "severity": "critical",
+          "value": 8
+        },
+        "asset_criticality_multiplier": {
+          "criticality": "CRITICAL",
+          "value": 4
+        },
+        "correlation_bonus": {
+          "sources": 1,
+          "via": "COR-ce46ad541b",
+          "value": 0
+        },
+        "offhours_bonus": {
+          "hour_utc": 11,
+          "value": 0
+        },
+        "high_risk_category_bonus": {
+          "matched": [],
+          "value": 0
+        },
+        "formula": "8 x 4 + 0 + 0 + 0 = 32"
+      },
+      "record": {
+        "anomaly_id": "NET-176372ede7",
+        "timestamp": "2026-03-25T11:44:00Z",
+        "last_timestamp": "2026-03-25T12:32:00Z",
+        "host": "med-mri-02",
+        "src_ip": "10.2.3.2",
+        "dst_ip": "198.51.100.73",
+        "dst_port": 443,
+        "src_zone": "MEDICAL_IOT",
+        "dst_zone": "INTERNET",
+        "anomaly_type": "unexpected_zone_flow",
+        "baseline_value": "pair absent from 55 baseline zone flows",
+        "observed_value": "MEDICAL_IOT -> INTERNET",
+        "severity": "critical",
+        "asset_criticality": "CRITICAL",
+        "event_count": 6,
+        "event_refs": [
+          "816c38a86b15b581d16184d23be29acf",
+          "b360cf9a991badafac70376c0fef41ff",
+          "61e510ae60fc16d0507f7c531d71727f",
+          "db54512f84c54bf27a9fba71dc5a1d99",
+          "6f39b61fea814e4b71d4d2c901b4a74e",
+          "cde6d11fed19030068dd4b13bcf86888"
+        ],
+        "details": {
+          "labels": {
+            "network_connection_outbound": 5,
+            "network_alert": 1
+          },
+          "signatures": [
+            "ET POLICY Possible External IP Lookup from Medical Device Segment"
+          ],
+          "bytes_out": 105810,
+          "policy_violation": {
+            "from": "MEDICAL_IOT",
+            "to": "INTERNET",
+            "action": "BLOCK",
+            "severity": "CRITICAL",
+            "notes": "Medical devices must never reach the internet directly"
+          }
+        }
+      }
+    },
+    {
+      "rank": 6,
+      "priority_score": 32,
+      "item_kind": "anomaly",
+      "source": "network",
+      "id": "NET-e99f0e0817",
+      "host": "med-mri-02",
+      "anomaly_type": "unknown_destination_for_host",
+      "timestamp": "2026-03-25T11:44:00Z",
+      "score_breakdown": {
+        "base_severity": {
+          "severity": "critical",
+          "value": 8
+        },
+        "asset_criticality_multiplier": {
+          "criticality": "CRITICAL",
+          "value": 4
+        },
+        "correlation_bonus": {
+          "sources": 1,
+          "via": "COR-ce46ad541b",
+          "value": 0
+        },
+        "offhours_bonus": {
+          "hour_utc": 11,
+          "value": 0
+        },
+        "high_risk_category_bonus": {
+          "matched": [],
+          "value": 0
+        },
+        "formula": "8 x 4 + 0 + 0 + 0 = 32"
+      },
+      "record": {
+        "anomaly_id": "NET-e99f0e0817",
+        "timestamp": "2026-03-25T11:44:00Z",
+        "last_timestamp": "2026-03-25T12:32:00Z",
+        "host": "med-mri-02",
+        "src_ip": "10.2.3.2",
+        "dst_ip": "198.51.100.73",
+        "dst_port": 443,
+        "src_zone": "MEDICAL_IOT",
+        "dst_zone": "INTERNET",
+        "anomaly_type": "unknown_destination_for_host",
+        "baseline_value": "0 known destinations",
+        "observed_value": "198.51.100.73",
+        "severity": "critical",
+        "asset_criticality": "CRITICAL",
+        "event_count": 6,
+        "event_refs": [
+          "816c38a86b15b581d16184d23be29acf",
+          "b360cf9a991badafac70376c0fef41ff",
+          "61e510ae60fc16d0507f7c531d71727f",
+          "db54512f84c54bf27a9fba71dc5a1d99",
+          "6f39b61fea814e4b71d4d2c901b4a74e",
+          "cde6d11fed19030068dd4b13bcf86888"
+        ],
+        "details": {
+          "labels": {
+            "network_connection_outbound": 5,
+            "network_alert": 1
+          },
+          "signatures": [
+            "ET POLICY Possible External IP Lookup from Medical Device Segment"
+          ],
+          "bytes_out": 105810,
+          "penalty": 8,
+          "policy_violation": {
+            "from": "MEDICAL_IOT",
+            "to": "INTERNET",
+            "action": "BLOCK",
+            "severity": "CRITICAL",
+            "notes": "Medical devices must never reach the internet directly"
+          }
+        }
+      }
+    },
+    {
+      "rank": 7,
+      "priority_score": 32,
+      "item_kind": "anomaly",
+      "source": "network",
+      "id": "NET-eb4fbf458b",
+      "host": "med-mri-02",
+      "anomaly_type": "unknown_port_for_host",
+      "timestamp": "2026-03-25T11:44:00Z",
+      "score_breakdown": {
+        "base_severity": {
+          "severity": "critical",
+          "value": 8
+        },
+        "asset_criticality_multiplier": {
+          "criticality": "CRITICAL",
+          "value": 4
+        },
+        "correlation_bonus": {
+          "sources": 1,
+          "via": "COR-ce46ad541b",
+          "value": 0
+        },
+        "offhours_bonus": {
+          "hour_utc": 11,
+          "value": 0
+        },
+        "high_risk_category_bonus": {
+          "matched": [],
+          "value": 0
+        },
+        "formula": "8 x 4 + 0 + 0 + 0 = 32"
+      },
+      "record": {
+        "anomaly_id": "NET-eb4fbf458b",
+        "timestamp": "2026-03-25T11:44:00Z",
+        "last_timestamp": "2026-03-25T12:32:00Z",
+        "host": "med-mri-02",
+        "src_ip": "10.2.3.2",
+        "dst_ip": "198.51.100.73",
+        "dst_port": 443,
+        "src_zone": "MEDICAL_IOT",
+        "dst_zone": "INTERNET",
+        "anomaly_type": "unknown_port_for_host",
+        "baseline_value": "0 known ports",
+        "observed_value": 443,
+        "severity": "critical",
+        "asset_criticality": "CRITICAL",
+        "event_count": 6,
+        "event_refs": [
+          "816c38a86b15b581d16184d23be29acf",
+          "b360cf9a991badafac70376c0fef41ff",
+          "61e510ae60fc16d0507f7c531d71727f",
+          "db54512f84c54bf27a9fba71dc5a1d99",
+          "6f39b61fea814e4b71d4d2c901b4a74e",
+          "cde6d11fed19030068dd4b13bcf86888"
+        ],
+        "details": {
+          "labels": {
+            "network_connection_outbound": 5,
+            "network_alert": 1
+          },
+          "signatures": [
+            "ET POLICY Possible External IP Lookup from Medical Device Segment"
+          ],
+          "bytes_out": 105810,
+          "penalty": 9,
+          "policy_violation": {
+            "from": "MEDICAL_IOT",
+            "to": "INTERNET",
+            "action": "BLOCK",
+            "severity": "CRITICAL",
+            "notes": "Medical devices must never reach the internet directly"
+          }
+        }
+      }
+    },
+    {
+      "rank": 8,
+      "priority_score": 21,
+      "item_kind": "anomaly",
+      "source": "auth",
+      "id": "AUTH-c919b1a73b",
+      "host": "db-patient-01",
+      "anomaly_type": "unknown_account",
+      "timestamp": "2026-03-25T01:17:39Z",
+      "score_breakdown": {
+        "base_severity": {
+          "severity": "high",
+          "value": 5
+        },
+        "asset_criticality_multiplier": {
+          "criticality": "CRITICAL",
+          "value": 4
+        },
+        "correlation_bonus": {
+          "sources": 1,
+          "via": "COR-86a02b2a98",
+          "value": 0
+        },
+        "offhours_bonus": {
+          "hour_utc": 1,
+          "value": 1
+        },
+        "high_risk_category_bonus": {
+          "matched": [],
+          "value": 0
+        },
+        "formula": "5 x 4 + 0 + 1 + 0 = 21"
+      },
+      "record": {
+        "anomaly_id": "AUTH-c919b1a73b",
+        "timestamp": "2026-03-25T01:17:39Z",
+        "last_timestamp": "2026-03-25T01:40:47Z",
+        "host": "db-patient-01",
+        "user": "backup",
+        "src_ip": "203.0.113.42",
+        "anomaly_type": "unknown_account",
+        "baseline_value": "absent from 32 baseline known_accounts",
+        "observed_value": 8,
+        "severity": "high",
+        "asset_criticality": "CRITICAL",
+        "event_count": 8,
+        "event_refs": [
+          "9805b9a8368592f1c2f1ebde33907904",
+          "361e393383d5c0b46abdf8e95f50fa78",
+          "3103a9a97e58f0cb5b22b7b4c544e514",
+          "9cc94b76dcb9936edf11ce4251e83b73",
+          "3aba38da1ba523d29159ba488228bc79",
+          "07de456a1be01993aedd3d7e0c275d41",
+          "b98ac9045ac184acfac1ea7bdbca6fc0",
+          "dc7a4d49b26e5b235c21b948d130b1ff"
+        ],
+        "details": {
+          "labels": {
+            "login_failure": 8
+          },
+          "login_succeeded": false
+        }
+      }
+    },
+    {
+      "rank": 9,
+      "priority_score": 21,
+      "item_kind": "anomaly",
+      "source": "auth",
+      "id": "AUTH-c6c40fde58",
+      "host": "db-patient-01",
+      "anomaly_type": "unknown_account",
+      "timestamp": "2026-03-25T01:18:07Z",
+      "score_breakdown": {
+        "base_severity": {
+          "severity": "high",
+          "value": 5
+        },
+        "asset_criticality_multiplier": {
+          "criticality": "CRITICAL",
+          "value": 4
+        },
+        "correlation_bonus": {
+          "sources": 1,
+          "via": "COR-86a02b2a98",
+          "value": 0
+        },
+        "offhours_bonus": {
+          "hour_utc": 1,
+          "value": 1
+        },
+        "high_risk_category_bonus": {
+          "matched": [],
+          "value": 0
+        },
+        "formula": "5 x 4 + 0 + 1 + 0 = 21"
+      },
+      "record": {
+        "anomaly_id": "AUTH-c6c40fde58",
+        "timestamp": "2026-03-25T01:18:07Z",
+        "last_timestamp": "2026-03-25T01:37:45Z",
+        "host": "db-patient-01",
+        "user": "ubuntu",
+        "src_ip": "203.0.113.42",
+        "anomaly_type": "unknown_account",
+        "baseline_value": "absent from 32 baseline known_accounts",
+        "observed_value": 5,
+        "severity": "high",
+        "asset_criticality": "CRITICAL",
+        "event_count": 5,
+        "event_refs": [
+          "f53cf6ba587ddb86dca29c6488ea7b40",
+          "53c83b9ab6ed83db2f4aa6468038b0de",
+          "78a12611a1c1a2b572cd475478438f58",
+          "70c59ea0b36085bedc4007d1f0ad5564",
+          "34ee5be3b653446c60364d0c9b49b89f"
+        ],
+        "details": {
+          "labels": {
+            "login_failure": 5
+          },
+          "login_succeeded": false
+        }
+      }
+    },
+    {
+      "rank": 10,
+      "priority_score": 21,
+      "item_kind": "anomaly",
+      "source": "auth",
+      "id": "AUTH-f212f82a24",
+      "host": "db-patient-01",
+      "anomaly_type": "unknown_account",
+      "timestamp": "2026-03-25T01:25:59Z",
+      "score_breakdown": {
+        "base_severity": {
+          "severity": "high",
+          "value": 5
+        },
+        "asset_criticality_multiplier": {
+          "criticality": "CRITICAL",
+          "value": 4
+        },
+        "correlation_bonus": {
+          "sources": 1,
+          "via": null,
+          "value": 0
+        },
+        "offhours_bonus": {
+          "hour_utc": 1,
+          "value": 1
+        },
+        "high_risk_category_bonus": {
+          "matched": [],
+          "value": 0
+        },
+        "formula": "5 x 4 + 0 + 1 + 0 = 21"
+      },
+      "record": {
+        "anomaly_id": "AUTH-f212f82a24",
+        "timestamp": "2026-03-25T01:25:59Z",
+        "last_timestamp": "2026-03-25T01:44:34Z",
+        "host": "db-patient-01",
+        "user": "postgres",
+        "src_ip": "203.0.113.41",
+        "anomaly_type": "unknown_account",
+        "baseline_value": "absent from 32 baseline known_accounts",
+        "observed_value": 10,
+        "severity": "high",
+        "asset_criticality": "CRITICAL",
+        "event_count": 10,
+        "event_refs": [
+          "c782fe4e0205af341848cba7209fed2d",
+          "651058cfdd50cd8569b10a8bc00d0dd5",
+          "620f2beff76bec08fd2a6f2c0ce96445",
+          "23cf026720cedc79d1355c400e58d8d4",
+          "dc6e776be35d2d0d48754c6f8286b1cd",
+          "e55f68f1ee3f0f35bcfb26eac5dcee9f",
+          "a4d01674eac4824aaa2b8b58a344bc13",
+          "1348a76e669ba1b91df5df5e15ec6dd9",
+          "bec8541d6ad92cc65782213b13832834",
+          "8bc835878061ec697d0be9b42dd8986d"
+        ],
+        "details": {
+          "labels": {
+            "login_failure": 10
+          },
+          "login_succeeded": false
+        }
+      }
+    },
+    {
+      "rank": 11,
+      "priority_score": 15,
+      "item_kind": "correlated_finding",
+      "source": "correlation",
+      "id": "COR-56771ad75e",
+      "host": "clin-ws-07",
+      "anomaly_type": "correlated(high_risk_process+unknown_parent_child+unknown_process_for_host+unusual_logon_source)",
+      "timestamp": "2026-03-25T02:17:00Z",
+      "score_breakdown": {
+        "base_severity": {
+          "severity": "high",
+          "value": 5
+        },
+        "asset_criticality_multiplier": {
+          "criticality": "MEDIUM",
+          "value": 2
+        },
+        "correlation_bonus": {
+          "sources": 2,
+          "via": "COR-56771ad75e",
+          "value": 2
+        },
+        "offhours_bonus": {
+          "hour_utc": 2,
+          "value": 1
+        },
+        "high_risk_category_bonus": {
+          "matched": [
+            "high_risk_process"
+          ],
+          "value": 2
+        },
+        "formula": "5 x 2 + 2 + 1 + 2 = 15"
+      },
+      "record": {
+        "correlation_id": "COR-56771ad75e",
+        "scope": "single_host",
+        "host": "clin-ws-07",
+        "hosts": [
+          "clin-ws-07"
+        ],
+        "window_start": "2026-03-25T02:17:00Z",
+        "window_end": "2026-03-25T02:20:00Z",
+        "sources_involved": [
+          "auth",
+          "process"
+        ],
+        "anomaly_types": [
+          "high_risk_process",
+          "unknown_parent_child",
+          "unknown_process_for_host",
+          "unusual_logon_source"
+        ],
+        "max_severity": "high",
+        "asset_criticality": "MEDIUM",
+        "member_refs": [
+          {
+            "source": "auth",
+            "file": "anomalies_auth.json",
+            "anomaly_id": "AUTH-10083e9848",
+            "anomaly_type": "unusual_logon_source",
+            "host": "clin-ws-07",
+            "timestamp": "2026-03-25T02:17:00Z",
+            "severity": "medium"
+          },
+          {
+            "source": "process",
+            "file": "anomalies_process.json",
+            "anomaly_id": "PROC-0a35b180b3",
+            "anomaly_type": "high_risk_process",
+            "host": "clin-ws-07",
+            "timestamp": "2026-03-25T02:20:00Z",
+            "severity": "high"
+          },
+          {
+            "source": "process",
+            "file": "anomalies_process.json",
+            "anomaly_id": "PROC-32ebfaf0b9",
+            "anomaly_type": "unknown_process_for_host",
+            "host": "clin-ws-07",
+            "timestamp": "2026-03-25T02:20:00Z",
+            "severity": "low"
+          },
+          {
+            "source": "process",
+            "file": "anomalies_process.json",
+            "anomaly_id": "PROC-59695e97e0",
+            "anomaly_type": "unknown_parent_child",
+            "host": "clin-ws-07",
+            "timestamp": "2026-03-25T02:20:00Z",
+            "severity": "medium"
+          }
+        ],
+        "score": 12,
+        "score_formula": "(2 sources + 4 anomaly types) x criticality weight 2"
+      }
+    },
+    {
+      "rank": 12,
+      "priority_score": 15,
+      "item_kind": "anomaly",
+      "source": "process",
+      "id": "PROC-0a35b180b3",
+      "host": "clin-ws-07",
+      "anomaly_type": "high_risk_process",
+      "timestamp": "2026-03-25T02:20:00Z",
+      "score_breakdown": {
+        "base_severity": {
+          "severity": "high",
+          "value": 5
+        },
+        "asset_criticality_multiplier": {
+          "criticality": "MEDIUM",
+          "value": 2
+        },
+        "correlation_bonus": {
+          "sources": 2,
+          "via": "COR-56771ad75e",
+          "value": 2
+        },
+        "offhours_bonus": {
+          "hour_utc": 2,
+          "value": 1
+        },
+        "high_risk_category_bonus": {
+          "matched": [
+            "high_risk_process"
+          ],
+          "value": 2
+        },
+        "formula": "5 x 2 + 2 + 1 + 2 = 15"
+      },
+      "record": {
+        "anomaly_id": "PROC-0a35b180b3",
+        "timestamp": "2026-03-25T02:20:00Z",
+        "last_timestamp": "2026-03-25T02:20:00Z",
+        "host": "clin-ws-07",
+        "user": "p.morales",
+        "process_name": "powershell.exe",
+        "parent_process_name": "explorer.exe",
+        "anomaly_type": "high_risk_process",
+        "baseline_value": "not run on host in baseline",
+        "observed_value": 1,
+        "severity": "high",
+        "asset_criticality": "MEDIUM",
+        "event_count": 1,
+        "event_refs": [
+          "16fcd5ddc0ece251ec47fedafbab7d23"
+        ],
+        "details": {
+          "watchlist_match": "powershell.exe",
+          "sample_commands": [
+            "powershell.exe -ExecutionPolicy Bypass -File C:\\Temp\\export_records.ps1"
+          ]
+        }
+      }
+    },
+    {
+      "rank": 13,
+      "priority_score": 12,
+      "item_kind": "correlated_finding",
+      "source": "correlation",
+      "id": "COR-eea181e4da",
+      "host": "clin-ws-12",
+      "anomaly_type": "correlated(high_risk_process+unknown_parent_child+unknown_process_for_host)",
+      "timestamp": "2026-03-25T14:22:08Z",
+      "score_breakdown": {
+        "base_severity": {
+          "severity": "high",
+          "value": 5
+        },
+        "asset_criticality_multiplier": {
+          "criticality": "MEDIUM",
+          "value": 2
+        },
+        "correlation_bonus": {
+          "sources": 1,
+          "via": "COR-eea181e4da",
+          "value": 0
+        },
+        "offhours_bonus": {
+          "hour_utc": 14,
+          "value": 0
+        },
+        "high_risk_category_bonus": {
+          "matched": [
+            "high_risk_process"
+          ],
+          "value": 2
+        },
+        "formula": "5 x 2 + 0 + 0 + 2 = 12"
+      },
+      "record": {
+        "correlation_id": "COR-eea181e4da",
+        "scope": "single_host",
+        "host": "clin-ws-12",
+        "hosts": [
+          "clin-ws-12"
+        ],
+        "window_start": "2026-03-25T14:22:08Z",
+        "window_end": "2026-03-25T14:22:08Z",
+        "sources_involved": [
+          "process"
+        ],
+        "anomaly_types": [
+          "high_risk_process",
+          "unknown_parent_child",
+          "unknown_process_for_host"
+        ],
+        "max_severity": "high",
+        "asset_criticality": "MEDIUM",
+        "member_refs": [
+          {
+            "source": "process",
+            "file": "anomalies_process.json",
+            "anomaly_id": "PROC-1094d465b0",
+            "anomaly_type": "high_risk_process",
+            "host": "clin-ws-12",
+            "timestamp": "2026-03-25T14:22:08Z",
+            "severity": "high"
+          },
+          {
+            "source": "process",
+            "file": "anomalies_process.json",
+            "anomaly_id": "PROC-7eca4c4a2f",
+            "anomaly_type": "unknown_process_for_host",
+            "host": "clin-ws-12",
+            "timestamp": "2026-03-25T14:22:08Z",
+            "severity": "low"
+          },
+          {
+            "source": "process",
+            "file": "anomalies_process.json",
+            "anomaly_id": "PROC-aa97a01d10",
+            "anomaly_type": "unknown_parent_child",
+            "host": "clin-ws-12",
+            "timestamp": "2026-03-25T14:22:08Z",
+            "severity": "medium"
+          }
+        ],
+        "score": 8,
+        "score_formula": "(1 sources + 3 anomaly types) x criticality weight 2"
+      }
+    },
+    {
+      "rank": 14,
+      "priority_score": 12,
+      "item_kind": "anomaly",
+      "source": "process",
+      "id": "PROC-1094d465b0",
+      "host": "clin-ws-12",
+      "anomaly_type": "high_risk_process",
+      "timestamp": "2026-03-25T14:22:08Z",
+      "score_breakdown": {
+        "base_severity": {
+          "severity": "high",
+          "value": 5
+        },
+        "asset_criticality_multiplier": {
+          "criticality": "MEDIUM",
+          "value": 2
+        },
+        "correlation_bonus": {
+          "sources": 1,
+          "via": "COR-eea181e4da",
+          "value": 0
+        },
+        "offhours_bonus": {
+          "hour_utc": 14,
+          "value": 0
+        },
+        "high_risk_category_bonus": {
+          "matched": [
+            "high_risk_process"
+          ],
+          "value": 2
+        },
+        "formula": "5 x 2 + 0 + 0 + 2 = 12"
+      },
+      "record": {
+        "anomaly_id": "PROC-1094d465b0",
+        "timestamp": "2026-03-25T14:22:08Z",
+        "last_timestamp": "2026-03-25T14:22:08Z",
+        "host": "clin-ws-12",
+        "user": "j.martinez",
+        "process_name": "rundll32.exe",
+        "parent_process_name": "cmd.exe",
+        "anomaly_type": "high_risk_process",
+        "baseline_value": "not run on host in baseline",
+        "observed_value": 1,
+        "severity": "high",
+        "asset_criticality": "MEDIUM",
+        "event_count": 1,
+        "event_refs": [
+          "5cf675e22f6a8015d5e66492d1219580"
+        ],
+        "details": {
+          "watchlist_match": "rundll32.exe",
+          "sample_commands": [
+            "C:\\Windows\\System32\\rundll32.exe C:\\Windows\\System32\\comsvcs.dll, MiniDump 672 C:\\Temp\\debug.dmp full"
+          ]
+        }
+      }
+    },
+    {
+      "rank": 15,
+      "priority_score": 9,
+      "item_kind": "anomaly",
+      "source": "auth",
+      "id": "AUTH-10083e9848",
+      "host": "clin-ws-07",
+      "anomaly_type": "unusual_logon_source",
+      "timestamp": "2026-03-25T02:17:00Z",
+      "score_breakdown": {
+        "base_severity": {
+          "severity": "medium",
+          "value": 3
+        },
+        "asset_criticality_multiplier": {
+          "criticality": "MEDIUM",
+          "value": 2
+        },
+        "correlation_bonus": {
+          "sources": 2,
+          "via": "COR-56771ad75e",
+          "value": 2
+        },
+        "offhours_bonus": {
+          "hour_utc": 2,
+          "value": 1
+        },
+        "high_risk_category_bonus": {
+          "matched": [],
+          "value": 0
+        },
+        "formula": "3 x 2 + 2 + 1 + 0 = 9"
+      },
+      "record": {
+        "anomaly_id": "AUTH-10083e9848",
+        "timestamp": "2026-03-25T02:17:00Z",
+        "last_timestamp": "2026-03-25T02:17:00Z",
+        "host": "clin-ws-07",
+        "user": "p.morales",
+        "src_ip": "10.0.1.1",
+        "anomaly_type": "unusual_logon_source",
+        "baseline_value": [
+          "ADMIN",
+          "BILLING",
+          "CLINICAL",
+          "DATA",
+          "SERVERS"
+        ],
+        "observed_value": "DMZ",
+        "severity": "medium",
+        "asset_criticality": "MEDIUM",
+        "event_count": 1,
+        "event_refs": [
+          "82a7d1586c76f7319e81756c4bebf17a"
+        ],
+        "details": {
+          "src_zone": "DMZ"
+        }
+      }
+    },
+    {
+      "rank": 16,
+      "priority_score": 9,
+      "item_kind": "anomaly",
+      "source": "process",
+      "id": "PROC-59695e97e0",
+      "host": "clin-ws-07",
+      "anomaly_type": "unknown_parent_child",
+      "timestamp": "2026-03-25T02:20:00Z",
+      "score_breakdown": {
+        "base_severity": {
+          "severity": "medium",
+          "value": 3
+        },
+        "asset_criticality_multiplier": {
+          "criticality": "MEDIUM",
+          "value": 2
+        },
+        "correlation_bonus": {
+          "sources": 2,
+          "via": "COR-56771ad75e",
+          "value": 2
+        },
+        "offhours_bonus": {
+          "hour_utc": 2,
+          "value": 1
+        },
+        "high_risk_category_bonus": {
+          "matched": [],
+          "value": 0
+        },
+        "formula": "3 x 2 + 2 + 1 + 0 = 9"
+      },
+      "record": {
+        "anomaly_id": "PROC-59695e97e0",
+        "timestamp": "2026-03-25T02:20:00Z",
+        "last_timestamp": "2026-03-25T02:20:00Z",
+        "host": "clin-ws-07",
+        "user": "p.morales",
+        "process_name": "powershell.exe",
+        "parent_process_name": "explorer.exe",
+        "anomaly_type": "unknown_parent_child",
+        "baseline_value": "14 known pairs on host",
+        "observed_value": "explorer.exe -> powershell.exe",
+        "severity": "medium",
+        "asset_criticality": "MEDIUM",
+        "event_count": 1,
+        "event_refs": [
+          "16fcd5ddc0ece251ec47fedafbab7d23"
+        ],
+        "details": {
+          "sample_commands": [
+            "powershell.exe -ExecutionPolicy Bypass -File C:\\Temp\\export_records.ps1"
+          ]
+        }
+      }
+    },
+    {
+      "rank": 17,
+      "priority_score": 6,
+      "item_kind": "anomaly",
+      "source": "process",
+      "id": "PROC-aa97a01d10",
+      "host": "clin-ws-12",
+      "anomaly_type": "unknown_parent_child",
+      "timestamp": "2026-03-25T14:22:08Z",
+      "score_breakdown": {
+        "base_severity": {
+          "severity": "medium",
+          "value": 3
+        },
+        "asset_criticality_multiplier": {
+          "criticality": "MEDIUM",
+          "value": 2
+        },
+        "correlation_bonus": {
+          "sources": 1,
+          "via": "COR-eea181e4da",
+          "value": 0
+        },
+        "offhours_bonus": {
+          "hour_utc": 14,
+          "value": 0
+        },
+        "high_risk_category_bonus": {
+          "matched": [],
+          "value": 0
+        },
+        "formula": "3 x 2 + 0 + 0 + 0 = 6"
+      },
+      "record": {
+        "anomaly_id": "PROC-aa97a01d10",
+        "timestamp": "2026-03-25T14:22:08Z",
+        "last_timestamp": "2026-03-25T14:22:08Z",
+        "host": "clin-ws-12",
+        "user": "j.martinez",
+        "process_name": "rundll32.exe",
+        "parent_process_name": "cmd.exe",
+        "anomaly_type": "unknown_parent_child",
+        "baseline_value": "14 known pairs on host",
+        "observed_value": "cmd.exe -> rundll32.exe",
+        "severity": "medium",
+        "asset_criticality": "MEDIUM",
+        "event_count": 1,
+        "event_refs": [
+          "5cf675e22f6a8015d5e66492d1219580"
+        ],
+        "details": {
+          "sample_commands": [
+            "C:\\Windows\\System32\\rundll32.exe C:\\Windows\\System32\\comsvcs.dll, MiniDump 672 C:\\Temp\\debug.dmp full"
+          ]
+        }
+      }
+    },
+    {
+      "rank": 18,
+      "priority_score": 5,
+      "item_kind": "anomaly",
+      "source": "process",
+      "id": "PROC-32ebfaf0b9",
+      "host": "clin-ws-07",
+      "anomaly_type": "unknown_process_for_host",
+      "timestamp": "2026-03-25T02:20:00Z",
+      "score_breakdown": {
+        "base_severity": {
+          "severity": "low",
+          "value": 1
+        },
+        "asset_criticality_multiplier": {
+          "criticality": "MEDIUM",
+          "value": 2
+        },
+        "correlation_bonus": {
+          "sources": 2,
+          "via": "COR-56771ad75e",
+          "value": 2
+        },
+        "offhours_bonus": {
+          "hour_utc": 2,
+          "value": 1
+        },
+        "high_risk_category_bonus": {
+          "matched": [],
+          "value": 0
+        },
+        "formula": "1 x 2 + 2 + 1 + 0 = 5"
+      },
+      "record": {
+        "anomaly_id": "PROC-32ebfaf0b9",
+        "timestamp": "2026-03-25T02:20:00Z",
+        "last_timestamp": "2026-03-25T02:20:00Z",
+        "host": "clin-ws-07",
+        "user": "p.morales",
+        "process_name": "powershell.exe",
+        "parent_process_name": "explorer.exe",
+        "anomaly_type": "unknown_process_for_host",
+        "baseline_value": "14 known processes on host",
+        "observed_value": 1,
+        "severity": "low",
+        "asset_criticality": "MEDIUM",
+        "event_count": 1,
+        "event_refs": [
+          "16fcd5ddc0ece251ec47fedafbab7d23"
+        ],
+        "details": {
+          "penalty": 10,
+          "sample_commands": [
+            "powershell.exe -ExecutionPolicy Bypass -File C:\\Temp\\export_records.ps1"
+          ]
+        }
+      }
+    },
+    {
+      "rank": 19,
+      "priority_score": 2,
+      "item_kind": "anomaly",
+      "source": "process",
+      "id": "PROC-7eca4c4a2f",
+      "host": "clin-ws-12",
+      "anomaly_type": "unknown_process_for_host",
+      "timestamp": "2026-03-25T14:22:08Z",
+      "score_breakdown": {
+        "base_severity": {
+          "severity": "low",
+          "value": 1
+        },
+        "asset_criticality_multiplier": {
+          "criticality": "MEDIUM",
+          "value": 2
+        },
+        "correlation_bonus": {
+          "sources": 1,
+          "via": "COR-eea181e4da",
+          "value": 0
+        },
+        "offhours_bonus": {
+          "hour_utc": 14,
+          "value": 0
+        },
+        "high_risk_category_bonus": {
+          "matched": [],
+          "value": 0
+        },
+        "formula": "1 x 2 + 0 + 0 + 0 = 2"
+      },
+      "record": {
+        "anomaly_id": "PROC-7eca4c4a2f",
+        "timestamp": "2026-03-25T14:22:08Z",
+        "last_timestamp": "2026-03-25T14:22:08Z",
+        "host": "clin-ws-12",
+        "user": "j.martinez",
+        "process_name": "rundll32.exe",
+        "parent_process_name": "cmd.exe",
+        "anomaly_type": "unknown_process_for_host",
+        "baseline_value": "14 known processes on host",
+        "observed_value": 1,
+        "severity": "low",
+        "asset_criticality": "MEDIUM",
+        "event_count": 1,
+        "event_refs": [
+          "5cf675e22f6a8015d5e66492d1219580"
+        ],
+        "details": {
+          "penalty": 10,
+          "sample_commands": [
+            "C:\\Windows\\System32\\rundll32.exe C:\\Windows\\System32\\comsvcs.dll, MiniDump 672 C:\\Temp\\debug.dmp full"
+          ]
+        }
+      }
+    }
+  ]
+}
