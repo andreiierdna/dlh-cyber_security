@@ -1,0 +1,212 @@
+{
+  "generated_by": "10-anomalies_auth.sh",
+  "category": "auth",
+  "evaluation_window": {
+    "start": "2026-03-25T00:00:00Z",
+    "end": "2026-03-26T00:00:00Z",
+    "end_exclusive": true
+  },
+  "baseline_version": "1.0",
+  "thresholds_used": {
+    "max_failures_1h_window": 10,
+    "failure_rate_multiplier": 3,
+    "host_failure_default_peak": 8,
+    "privilege_escalation_surge_min": 3,
+    "business_hours": [
+      6,
+      18
+    ]
+  },
+  "severity_rubric": {
+    "unknown_account": "medium",
+    "failure_rate_burst": "high",
+    "host_failure_burst": "high",
+    "offhours_login": "medium",
+    "unusual_logon_source": "medium",
+    "privilege_escalation_surge": "high"
+  },
+  "counts": {
+    "unknown_account": 3,
+    "failure_rate_burst": 0,
+    "offhours_login": 0,
+    "privilege_escalation_surge": 0,
+    "host_failure_burst": 1,
+    "unusual_logon_source": 1
+  },
+  "total": 5,
+  "anomalies": [
+    {
+      "anomaly_id": "AUTH-42b7f5049e",
+      "timestamp": "2026-03-25T01:16:07Z",
+      "last_timestamp": "2026-03-25T02:10:39Z",
+      "host": "db-patient-01",
+      "user": "admin",
+      "src_ip": "203.0.113.42",
+      "anomaly_type": "host_failure_burst",
+      "baseline_value": 21,
+      "observed_value": 53,
+      "severity": "critical",
+      "asset_criticality": "CRITICAL",
+      "event_count": 53,
+      "event_refs": [
+        "b6123fff0425ae375255f6faa0627d7f",
+        "d120aef64e318bfd4362018944312925",
+        "9805b9a8368592f1c2f1ebde33907904",
+        "f53cf6ba587ddb86dca29c6488ea7b40",
+        "d9e645ac5f16ef1c0c93706f1f861f60",
+        "0a83c3bfed3b2c06a3fe68c851c56782",
+        "63dab44dbaa89dc6993e328bf0f575ed",
+        "0c22598e191d3eab42c9a7ff6eb3344c",
+        "67f70727e22bd3378c3a88ad498594e1",
+        "ff178658b025f877c5140db7e72f622a",
+        "21beb73b29dfd47d98d92c1887f47323",
+        "361e393383d5c0b46abdf8e95f50fa78",
+        "80b7c5bdad22da499761db05d0f9a013",
+        "53c83b9ab6ed83db2f4aa6468038b0de",
+        "3dbfcf0d08449bd862603b276dabf59a",
+        "076bc0734c77fc24aef64a0a25ba688b",
+        "c782fe4e0205af341848cba7209fed2d",
+        "651058cfdd50cd8569b10a8bc00d0dd5",
+        "b246a65f442372da2ae2444b8304fd66",
+        "eeb23401f439e85e347f0a4b07cbb315",
+        "78a12611a1c1a2b572cd475478438f58",
+        "3103a9a97e58f0cb5b22b7b4c544e514",
+        "9f538d3f9ef2a02e710061c80a12de99",
+        "9cc94b76dcb9936edf11ce4251e83b73",
+        "47afb60437f36a18b8bba7f0ab8a8465"
+      ],
+      "details": {
+        "baseline_host_peak_1h": 7,
+        "distinct_src_ips": 9,
+        "src_ips": [
+          "10.1.1.30",
+          "10.1.1.50",
+          "10.1.2.11",
+          "192.0.2.200",
+          "203.0.113.41",
+          "203.0.113.42",
+          "203.0.113.43",
+          "203.0.113.44",
+          "52.168.112.45"
+        ],
+        "window_start": "2026-03-25T01:16:07Z",
+        "window_end": "2026-03-25T02:10:39Z"
+      }
+    },
+    {
+      "anomaly_id": "AUTH-f212f82a24",
+      "timestamp": "2026-03-25T01:25:59Z",
+      "last_timestamp": "2026-03-25T01:44:34Z",
+      "host": "db-patient-01",
+      "user": "postgres",
+      "src_ip": "203.0.113.41",
+      "anomaly_type": "unknown_account",
+      "baseline_value": "absent from 32 baseline known_accounts",
+      "observed_value": 10,
+      "severity": "high",
+      "asset_criticality": "CRITICAL",
+      "event_count": 10,
+      "event_refs": [
+        "c782fe4e0205af341848cba7209fed2d",
+        "651058cfdd50cd8569b10a8bc00d0dd5",
+        "620f2beff76bec08fd2a6f2c0ce96445",
+        "23cf026720cedc79d1355c400e58d8d4",
+        "dc6e776be35d2d0d48754c6f8286b1cd",
+        "e55f68f1ee3f0f35bcfb26eac5dcee9f",
+        "a4d01674eac4824aaa2b8b58a344bc13",
+        "1348a76e669ba1b91df5df5e15ec6dd9",
+        "bec8541d6ad92cc65782213b13832834",
+        "8bc835878061ec697d0be9b42dd8986d"
+      ],
+      "details": {
+        "labels": {
+          "login_failure": 10
+        },
+        "login_succeeded": false
+      }
+    },
+    {
+      "anomaly_id": "AUTH-c919b1a73b",
+      "timestamp": "2026-03-25T01:17:39Z",
+      "last_timestamp": "2026-03-25T01:40:47Z",
+      "host": "db-patient-01",
+      "user": "backup",
+      "src_ip": "203.0.113.42",
+      "anomaly_type": "unknown_account",
+      "baseline_value": "absent from 32 baseline known_accounts",
+      "observed_value": 8,
+      "severity": "high",
+      "asset_criticality": "CRITICAL",
+      "event_count": 8,
+      "event_refs": [
+        "9805b9a8368592f1c2f1ebde33907904",
+        "361e393383d5c0b46abdf8e95f50fa78",
+        "3103a9a97e58f0cb5b22b7b4c544e514",
+        "9cc94b76dcb9936edf11ce4251e83b73",
+        "3aba38da1ba523d29159ba488228bc79",
+        "07de456a1be01993aedd3d7e0c275d41",
+        "b98ac9045ac184acfac1ea7bdbca6fc0",
+        "dc7a4d49b26e5b235c21b948d130b1ff"
+      ],
+      "details": {
+        "labels": {
+          "login_failure": 8
+        },
+        "login_succeeded": false
+      }
+    },
+    {
+      "anomaly_id": "AUTH-c6c40fde58",
+      "timestamp": "2026-03-25T01:18:07Z",
+      "last_timestamp": "2026-03-25T01:37:45Z",
+      "host": "db-patient-01",
+      "user": "ubuntu",
+      "src_ip": "203.0.113.42",
+      "anomaly_type": "unknown_account",
+      "baseline_value": "absent from 32 baseline known_accounts",
+      "observed_value": 5,
+      "severity": "high",
+      "asset_criticality": "CRITICAL",
+      "event_count": 5,
+      "event_refs": [
+        "f53cf6ba587ddb86dca29c6488ea7b40",
+        "53c83b9ab6ed83db2f4aa6468038b0de",
+        "78a12611a1c1a2b572cd475478438f58",
+        "70c59ea0b36085bedc4007d1f0ad5564",
+        "34ee5be3b653446c60364d0c9b49b89f"
+      ],
+      "details": {
+        "labels": {
+          "login_failure": 5
+        },
+        "login_succeeded": false
+      }
+    },
+    {
+      "anomaly_id": "AUTH-10083e9848",
+      "timestamp": "2026-03-25T02:17:00Z",
+      "last_timestamp": "2026-03-25T02:17:00Z",
+      "host": "clin-ws-07",
+      "user": "p.morales",
+      "src_ip": "10.0.1.1",
+      "anomaly_type": "unusual_logon_source",
+      "baseline_value": [
+        "ADMIN",
+        "BILLING",
+        "CLINICAL",
+        "DATA",
+        "SERVERS"
+      ],
+      "observed_value": "DMZ",
+      "severity": "medium",
+      "asset_criticality": "MEDIUM",
+      "event_count": 1,
+      "event_refs": [
+        "82a7d1586c76f7319e81756c4bebf17a"
+      ],
+      "details": {
+        "src_zone": "DMZ"
+      }
+    }
+  ]
+}
