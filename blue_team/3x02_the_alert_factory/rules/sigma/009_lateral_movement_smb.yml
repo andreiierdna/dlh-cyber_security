@@ -1,0 +1,36 @@
+title: Network Logons by One Account to Three or More Hosts in Five Minutes
+id: 5f096f8b-cb91-484a-a7b6-239ca0d264fa
+status: experimental
+description: >-
+  Detects one account performing network logons (event 4624, LogonType 3) on three or more distinct
+  hosts within five minutes. A person works on one or two machines at a time; touching three hosts in
+  five minutes over SMB or WinRM is the canonical signature of an operator or tool moving laterally
+  with stolen credentials (T1021.002). Service accounts that do this by design are excluded through
+  lateral_movement_allowlist, which 3-sigma_runner.sh fills from $ASSETS_DIR/risk_register.json.
+  Response: list the hosts touched, reset the account and hunt for credential dumping on the first host.
+author: Andrei
+date: 2026-12-14
+tags:
+  - attack.lateral_movement
+  - attack.t1021.002
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4624
+    LogonType: '3'
+  filter_allowlist:
+    lateral_movement_allowlist: true
+  timeframe: 5m
+  condition: selection and not filter_allowlist | count(distinct Computer) by TargetUserName > 2
+fields:
+  - TargetUserName
+  - hostname
+  - src_ip
+falsepositives:
+  - Domain administrators applying GPO fixes on several servers during a change window
+  - Inventory or vulnerability scanners authenticating to many hosts with a non-allowlisted account
+level: high
+tuning_fields:
+  - user
