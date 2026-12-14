@@ -1,0 +1,120 @@
+{
+  "generated_by": "11-tune_rules.sh",
+  "tune_threshold": 10,
+  "candidate_fields": [
+    "source_origin",
+    "event_id",
+    "logon_type",
+    "canonical_label",
+    "user",
+    "src_zone",
+    "dst_zone",
+    "process_name",
+    "parent_process_name",
+    "dst_port"
+  ],
+  "max_values": 12,
+  "rules": [
+    {
+      "original_rule_id": "603aab0c-eade-4fdb-a00b-aed89056501f",
+      "tuned_rule_id": "3bac997f-39ab-43d1-982f-87132593cad2",
+      "rule_number": "002",
+      "rule_name": "windows_offhours_privileged_logon",
+      "tuned_rule_file": "tuned/002_windows_offhours_privileged_logon.yml",
+      "fp_before": 4586,
+      "fp_before_recount": 4586,
+      "fp_after": 0,
+      "tp_before": 1,
+      "tp_after": 1,
+      "exclusions_added": [
+        {
+          "field": "event_id",
+          "value": 4672,
+          "fp_removed": 1647
+        },
+        {
+          "field": "logon_type",
+          "value": 3,
+          "fp_removed": 1444
+        },
+        {
+          "field": "src_zone",
+          "value": "CLINICAL",
+          "fp_removed": 619
+        },
+        {
+          "field": "src_zone",
+          "value": "SERVERS",
+          "fp_removed": 258
+        },
+        {
+          "field": "src_zone",
+          "value": "DATA",
+          "fp_removed": 256
+        },
+        {
+          "field": "src_zone",
+          "value": "ADMIN",
+          "fp_removed": 241
+        },
+        {
+          "field": "src_zone",
+          "value": "BILLING",
+          "fp_removed": 121
+        }
+      ],
+      "tuning_justification": "Excluded the values covering most baseline false positives: event_id=4672 removes 1647 baseline FP; logon_type=3 removes 1444 baseline FP; src_zone='CLINICAL' removes 619 baseline FP; src_zone='SERVERS' removes 258 baseline FP; src_zone='DATA' removes 256 baseline FP; src_zone='ADMIN' removes 241 baseline FP; src_zone='BILLING' removes 121 baseline FP. Values seen in the 1 evaluation-window true positive(s) were protected.",
+      "acceptance": "fp_after < 0.5 x fp_before and tp_after >= tp_before",
+      "accepted": true
+    },
+    {
+      "original_rule_id": "00e530c2-280b-4c5b-aae8-bbd575af5fdf",
+      "tuned_rule_id": "6626e98c-f417-4418-a791-61576d8a649c",
+      "rule_number": "005",
+      "rule_name": "scheduled_task_creation",
+      "tuned_rule_file": null,
+      "fp_before": 1315,
+      "fp_before_recount": 1315,
+      "fp_after": 1044,
+      "tp_before": 0,
+      "tp_after": 0,
+      "exclusions_added": [
+        {
+          "field": "source_origin",
+          "value": "student_telemetry",
+          "fp_removed": 271
+        }
+      ],
+      "tuning_justification": "Excluded the values covering most baseline false positives: source_origin='student_telemetry' removes 271 baseline FP. Values seen in the 0 evaluation-window true positive(s) were protected.",
+      "acceptance": "fp_after < 0.5 x fp_before and tp_after >= tp_before",
+      "accepted": false
+    },
+    {
+      "original_rule_id": "5f096f8b-cb91-484a-a7b6-239ca0d264fa",
+      "tuned_rule_id": "16f4c150-b961-46b7-bb66-3b16c9bb5e0a",
+      "rule_number": "009",
+      "rule_name": "lateral_movement_smb",
+      "tuned_rule_file": "tuned/009_lateral_movement_smb.yml",
+      "fp_before": 13,
+      "fp_before_recount": 13,
+      "fp_after": 6,
+      "tp_before": 0,
+      "tp_after": 0,
+      "exclusions_added": [
+        {
+          "field": "user",
+          "value": "robert.kim",
+          "fp_removed": 4
+        },
+        {
+          "field": "user",
+          "value": "n.white",
+          "fp_removed": 3
+        }
+      ],
+      "tuning_justification": "Excluded the values covering most baseline false positives: user='robert.kim' removes 4 baseline FP; user='n.white' removes 3 baseline FP. Values seen in the 0 evaluation-window true positive(s) were protected.",
+      "acceptance": "fp_after < 0.5 x fp_before and tp_after >= tp_before",
+      "accepted": true
+    }
+  ]
+}
