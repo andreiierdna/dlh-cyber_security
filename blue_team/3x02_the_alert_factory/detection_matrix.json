@@ -1,0 +1,519 @@
+{
+  "generated_by": "0-detection_matrix.sh",
+  "baseline_window": {
+    "start": "2026-03-18T00:00:00Z",
+    "end": "2026-03-25T00:00:00Z",
+    "duration_days": 7,
+    "end_exclusive": true
+  },
+  "criteria": {
+    "stable_field_min_pct": 95.0,
+    "high_cardinality_ratio": 0.5,
+    "signature": {
+      "fields": [
+        "event_id",
+        "signature",
+        "audit_type",
+        "process_name",
+        "command_line"
+      ],
+      "min_pct": 50.0
+    },
+    "anomaly": {
+      "fields": [
+        "hostname",
+        "src_ip",
+        "dst_ip"
+      ],
+      "min_pct": 50.0,
+      "requires": "covers_baseline_window"
+    },
+    "behavioral": {
+      "fields": [
+        "user",
+        "process_name"
+      ],
+      "min_pct": 40.0,
+      "requires": "covers_baseline_window"
+    },
+    "correlation": {
+      "fields": [
+        "hostname",
+        "src_ip",
+        "dst_ip"
+      ],
+      "min_pct": 50.0
+    },
+    "tactics_by_event_category": {
+      "authentication": [
+        "TA0001",
+        "TA0006"
+      ],
+      "session": [
+        "TA0001",
+        "TA0008"
+      ],
+      "account_management": [
+        "TA0003",
+        "TA0004"
+      ],
+      "process": [
+        "TA0002",
+        "TA0007"
+      ],
+      "script": [
+        "TA0002",
+        "TA0005"
+      ],
+      "scheduled_task": [
+        "TA0002",
+        "TA0003"
+      ],
+      "service": [
+        "TA0003",
+        "TA0004"
+      ],
+      "file": [
+        "TA0009",
+        "TA0010"
+      ],
+      "registry": [
+        "TA0003",
+        "TA0005"
+      ],
+      "dns": [
+        "TA0011"
+      ],
+      "network": [
+        "TA0008",
+        "TA0010",
+        "TA0011"
+      ],
+      "network_alert": [
+        "TA0001",
+        "TA0007",
+        "TA0011"
+      ],
+      "network_flow": [
+        "TA0010",
+        "TA0011"
+      ],
+      "audit": [
+        "TA0004",
+        "TA0005"
+      ],
+      "system": [
+        "TA0005"
+      ]
+    }
+  },
+  "source_count": 5,
+  "sources": [
+    {
+      "source_type": "linux_text",
+      "record_count": 135862,
+      "first_event": "2026-03-18T00:00:00Z",
+      "last_event": "2026-03-25T23:59:55Z",
+      "stable_fields": [
+        "event_action",
+        "event_category",
+        "process_id",
+        "raw_message",
+        "record_id",
+        "severity",
+        "source_fields",
+        "source_file",
+        "source_origin",
+        "source_type",
+        "timestamp",
+        "timestamp_raw"
+      ],
+      "high_cardinality_fields": [
+        "raw_message",
+        "record_id",
+        "source_fields",
+        "timestamp",
+        "timestamp_raw"
+      ],
+      "supported_detection_types": [
+        "signature",
+        "anomaly",
+        "behavioral",
+        "correlation"
+      ],
+      "unsupported_detection_types": [],
+      "rationale": {
+        "signature": {
+          "criterion": "discriminator_present_pct>=50",
+          "evidence": {
+            "process_name": 77.24
+          }
+        },
+        "anomaly": {
+          "criterion": "covers_baseline_window and entity_present_pct>=50",
+          "evidence": {
+            "first_event": "2026-03-18T00:00:00Z",
+            "last_event": "2026-03-25T23:59:55Z",
+            "hostname": 65.61
+          }
+        },
+        "behavioral": {
+          "criterion": "covers_baseline_window and actor_present_pct>=40",
+          "evidence": {
+            "process_name": 77.24,
+            "user": 41.13
+          }
+        },
+        "correlation": {
+          "criterion": "join_key_present_pct>=50",
+          "evidence": {
+            "hostname": 65.61
+          }
+        }
+      },
+      "event_categories": {
+        "session": 29464,
+        "authentication": 27025,
+        "system": 24913,
+        "process": 19112,
+        "service": 10977,
+        "network": 8510,
+        "audit": 5502,
+        "file": 5421,
+        "scheduled_task": 4686,
+        "account_management": 252
+      },
+      "recommended_attack_tactics": [
+        "TA0001",
+        "TA0002",
+        "TA0003",
+        "TA0004",
+        "TA0005",
+        "TA0006",
+        "TA0007",
+        "TA0008",
+        "TA0009",
+        "TA0010",
+        "TA0011"
+      ]
+    },
+    {
+      "source_type": "windows_json",
+      "record_count": 122569,
+      "first_event": "2026-03-18T00:00:03Z",
+      "last_event": "2026-03-26T01:57:33Z",
+      "stable_fields": [
+        "asset",
+        "channel",
+        "event_action",
+        "event_category",
+        "event_id",
+        "hostname",
+        "raw_message",
+        "record_id",
+        "severity",
+        "source_fields",
+        "source_file",
+        "source_origin",
+        "source_type",
+        "timestamp",
+        "timestamp_raw"
+      ],
+      "high_cardinality_fields": [
+        "record_id",
+        "source_fields",
+        "timestamp",
+        "timestamp_raw"
+      ],
+      "supported_detection_types": [
+        "signature",
+        "anomaly",
+        "behavioral",
+        "correlation"
+      ],
+      "unsupported_detection_types": [],
+      "rationale": {
+        "signature": {
+          "criterion": "discriminator_present_pct>=50",
+          "evidence": {
+            "event_id": 100.0,
+            "process_name": 50.49
+          }
+        },
+        "anomaly": {
+          "criterion": "covers_baseline_window and entity_present_pct>=50",
+          "evidence": {
+            "first_event": "2026-03-18T00:00:03Z",
+            "last_event": "2026-03-26T01:57:33Z",
+            "hostname": 100.0
+          }
+        },
+        "behavioral": {
+          "criterion": "covers_baseline_window and actor_present_pct>=40",
+          "evidence": {
+            "user": 67.9,
+            "process_name": 50.49
+          }
+        },
+        "correlation": {
+          "criterion": "join_key_present_pct>=50",
+          "evidence": {
+            "hostname": 100.0
+          }
+        }
+      },
+      "event_categories": {
+        "process": 46173,
+        "authentication": 20401,
+        "network": 19829,
+        "script": 9647,
+        "session": 9623,
+        "file": 5917,
+        "registry": 4317,
+        "scheduled_task": 2758,
+        "dns": 2144,
+        "account_management": 1356,
+        "service": 404
+      },
+      "recommended_attack_tactics": [
+        "TA0001",
+        "TA0002",
+        "TA0003",
+        "TA0004",
+        "TA0005",
+        "TA0006",
+        "TA0007",
+        "TA0008",
+        "TA0009",
+        "TA0010",
+        "TA0011"
+      ]
+    },
+    {
+      "source_type": "firewall",
+      "record_count": 67420,
+      "first_event": "2026-03-18T00:00:02Z",
+      "last_event": "2026-03-25T23:59:31Z",
+      "stable_fields": [
+        "action",
+        "bytes_in",
+        "bytes_out",
+        "bytes_total",
+        "dst_ip",
+        "dst_port",
+        "dst_zone",
+        "event_action",
+        "event_category",
+        "event_outcome",
+        "protocol",
+        "raw_message",
+        "record_id",
+        "rule_id",
+        "severity",
+        "source_fields",
+        "source_file",
+        "source_origin",
+        "source_type",
+        "src_ip",
+        "src_port",
+        "src_zone",
+        "timestamp",
+        "timestamp_raw"
+      ],
+      "high_cardinality_fields": [
+        "raw_message",
+        "record_id",
+        "timestamp",
+        "timestamp_raw"
+      ],
+      "supported_detection_types": [
+        "anomaly",
+        "correlation"
+      ],
+      "unsupported_detection_types": [
+        "signature",
+        "behavioral"
+      ],
+      "rationale": {
+        "anomaly": {
+          "criterion": "covers_baseline_window and entity_present_pct>=50",
+          "evidence": {
+            "first_event": "2026-03-18T00:00:02Z",
+            "last_event": "2026-03-25T23:59:31Z",
+            "src_ip": 100.0,
+            "dst_ip": 100.0
+          }
+        },
+        "correlation": {
+          "criterion": "join_key_present_pct>=50",
+          "evidence": {
+            "src_ip": 100.0,
+            "dst_ip": 100.0
+          }
+        }
+      },
+      "event_categories": {
+        "network": 67420
+      },
+      "recommended_attack_tactics": [
+        "TA0008",
+        "TA0010",
+        "TA0011"
+      ]
+    },
+    {
+      "source_type": "suricata",
+      "record_count": 9977,
+      "first_event": "2026-03-18T00:00:31Z",
+      "last_event": "2026-03-25T23:59:00Z",
+      "stable_fields": [
+        "action",
+        "bytes_in",
+        "bytes_out",
+        "bytes_total",
+        "dst_ip",
+        "dst_port",
+        "dst_zone",
+        "event_action",
+        "event_category",
+        "protocol",
+        "raw_message",
+        "record_id",
+        "rule_id",
+        "severity",
+        "signature",
+        "source_fields",
+        "source_file",
+        "source_origin",
+        "source_type",
+        "src_ip",
+        "src_port",
+        "src_zone",
+        "timestamp",
+        "timestamp_raw"
+      ],
+      "high_cardinality_fields": [
+        "bytes_in",
+        "bytes_out",
+        "bytes_total",
+        "raw_message",
+        "record_id",
+        "source_fields",
+        "src_port",
+        "timestamp",
+        "timestamp_raw"
+      ],
+      "supported_detection_types": [
+        "signature",
+        "anomaly",
+        "correlation"
+      ],
+      "unsupported_detection_types": [
+        "behavioral"
+      ],
+      "rationale": {
+        "signature": {
+          "criterion": "discriminator_present_pct>=50",
+          "evidence": {
+            "signature": 100.0
+          }
+        },
+        "anomaly": {
+          "criterion": "covers_baseline_window and entity_present_pct>=50",
+          "evidence": {
+            "first_event": "2026-03-18T00:00:31Z",
+            "last_event": "2026-03-25T23:59:00Z",
+            "src_ip": 100.0,
+            "dst_ip": 100.0
+          }
+        },
+        "correlation": {
+          "criterion": "join_key_present_pct>=50",
+          "evidence": {
+            "src_ip": 100.0,
+            "dst_ip": 100.0
+          }
+        }
+      },
+      "event_categories": {
+        "network_alert": 9977
+      },
+      "recommended_attack_tactics": [
+        "TA0001",
+        "TA0007",
+        "TA0011"
+      ]
+    },
+    {
+      "source_type": "pcap",
+      "record_count": 4096,
+      "first_event": "2026-03-18T00:02:45Z",
+      "last_event": "2026-03-25T23:56:35Z",
+      "stable_fields": [
+        "bytes_total",
+        "dst_ip",
+        "dst_port",
+        "dst_zone",
+        "duration_seconds",
+        "event_action",
+        "event_category",
+        "protocol",
+        "raw_message",
+        "record_id",
+        "severity",
+        "source_fields",
+        "source_file",
+        "source_origin",
+        "source_type",
+        "src_ip",
+        "src_port",
+        "src_zone",
+        "timestamp",
+        "timestamp_raw"
+      ],
+      "high_cardinality_fields": [
+        "bytes_total",
+        "duration_seconds",
+        "raw_message",
+        "record_id",
+        "source_fields",
+        "src_port",
+        "timestamp",
+        "timestamp_raw"
+      ],
+      "supported_detection_types": [
+        "anomaly",
+        "correlation"
+      ],
+      "unsupported_detection_types": [
+        "signature",
+        "behavioral"
+      ],
+      "rationale": {
+        "anomaly": {
+          "criterion": "covers_baseline_window and entity_present_pct>=50",
+          "evidence": {
+            "first_event": "2026-03-18T00:02:45Z",
+            "last_event": "2026-03-25T23:56:35Z",
+            "src_ip": 100.0,
+            "dst_ip": 100.0
+          }
+        },
+        "correlation": {
+          "criterion": "join_key_present_pct>=50",
+          "evidence": {
+            "src_ip": 100.0,
+            "dst_ip": 100.0
+          }
+        }
+      },
+      "event_categories": {
+        "network_flow": 4096
+      },
+      "recommended_attack_tactics": [
+        "TA0010",
+        "TA0011"
+      ]
+    }
+  ]
+}
