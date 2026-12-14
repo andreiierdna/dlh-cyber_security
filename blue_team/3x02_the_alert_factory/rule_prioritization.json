@@ -1,0 +1,461 @@
+{
+  "generated_by": "14-rule_prioritization.sh",
+  "scale": {
+    "low": 1,
+    "medium": 2,
+    "high": 3,
+    "critical": 4
+  },
+  "formula": {
+    "risk_score": "sum(likelihood x impact) of intersecting scenarios",
+    "priority_score": "risk_score x f1, floor risk_score x 0.1 when f1 = 0"
+  },
+  "rules": [
+    {
+      "rule_id": "ab2971f0-7418-4e90-aa42-7a8f340fbe65",
+      "rule_file": "007_unknown_outbound_destination.yml",
+      "rule_number": "007",
+      "rule_name": "unknown_outbound_destination",
+      "rule_title": "Outbound Connection to Destination Unknown for Host",
+      "tuned": false,
+      "level": "medium",
+      "techniques": [
+        "T1071"
+      ],
+      "risk_score": 6,
+      "f1": 1.0,
+      "priority_score": 6.0,
+      "f1_floor_applied": false,
+      "covering_scenarios": [
+        {
+          "scenario_id": "RR-04",
+          "title": "Medical IoT segment egress to C2",
+          "likelihood": "medium",
+          "impact": "high",
+          "likelihood_x_impact": 6,
+          "matched_techniques": [
+            "T1071"
+          ]
+        }
+      ],
+      "orphan": false,
+      "rank": 1
+    },
+    {
+      "rule_id": "3562834a-1fb4-4e3a-9cda-10b282bc12a8",
+      "rule_file": "012_medical_segment_egress.yml",
+      "rule_number": "012",
+      "rule_name": "medical_segment_egress",
+      "rule_title": "Medical Device Segment Egress",
+      "tuned": false,
+      "level": "critical",
+      "techniques": [
+        "T1071.001"
+      ],
+      "risk_score": 6,
+      "f1": 1.0,
+      "priority_score": 6.0,
+      "f1_floor_applied": false,
+      "covering_scenarios": [
+        {
+          "scenario_id": "RR-04",
+          "title": "Medical IoT segment egress to C2",
+          "likelihood": "medium",
+          "impact": "high",
+          "likelihood_x_impact": 6,
+          "matched_techniques": [
+            "T1071.001"
+          ]
+        }
+      ],
+      "orphan": false,
+      "rank": 2
+    },
+    {
+      "rule_id": "d3d40e4b-24a1-434f-b1ba-f2ce0de7d525",
+      "rule_file": "003_interpreter_abuse.yml",
+      "rule_number": "003",
+      "rule_name": "interpreter_abuse",
+      "rule_title": "Command Interpreter Spawned by Unusual Parent Process",
+      "tuned": false,
+      "level": "high",
+      "techniques": [
+        "T1059.001",
+        "T1059.003"
+      ],
+      "risk_score": 8,
+      "f1": 0.6667,
+      "priority_score": 5.334,
+      "f1_floor_applied": false,
+      "covering_scenarios": [
+        {
+          "scenario_id": "RR-02",
+          "title": "Off-hours privileged access to PHI workstation",
+          "likelihood": "medium",
+          "impact": "critical",
+          "likelihood_x_impact": 8,
+          "matched_techniques": [
+            "T1059.001"
+          ]
+        }
+      ],
+      "orphan": false,
+      "rank": 3
+    },
+    {
+      "rule_id": "2ea0102e-a013-4cb4-b3d2-f309ffe43517",
+      "rule_file": "010_credential_theft_chain.yml",
+      "rule_number": "010",
+      "rule_name": "credential_theft_chain",
+      "rule_title": "Credential Compromise Chain - Failures, Foreign Success, Privilege Use",
+      "tuned": false,
+      "level": "critical",
+      "techniques": [
+        "T1110",
+        "T1078"
+      ],
+      "risk_score": 20,
+      "f1": 0.0,
+      "priority_score": 2.0,
+      "f1_floor_applied": true,
+      "covering_scenarios": [
+        {
+          "scenario_id": "RR-01",
+          "title": "External SSH brute force against patient DB",
+          "likelihood": "high",
+          "impact": "critical",
+          "likelihood_x_impact": 12,
+          "matched_techniques": [
+            "T1078",
+            "T1110"
+          ]
+        },
+        {
+          "scenario_id": "RR-02",
+          "title": "Off-hours privileged access to PHI workstation",
+          "likelihood": "medium",
+          "impact": "critical",
+          "likelihood_x_impact": 8,
+          "matched_techniques": [
+            "T1078"
+          ]
+        }
+      ],
+      "orphan": false,
+      "rank": 4
+    },
+    {
+      "rule_id": "df042863-c4fd-4860-b5b8-8bc34a314894",
+      "rule_file": "013_privileged_account_shift_violation.yml",
+      "rule_number": "013",
+      "rule_name": "privileged_account_shift_violation",
+      "rule_title": "Privileged Account Used Outside Its Observed Shift",
+      "tuned": false,
+      "level": "high",
+      "techniques": [
+        "T1078"
+      ],
+      "risk_score": 20,
+      "f1": 0.0,
+      "priority_score": 2.0,
+      "f1_floor_applied": true,
+      "covering_scenarios": [
+        {
+          "scenario_id": "RR-01",
+          "title": "External SSH brute force against patient DB",
+          "likelihood": "high",
+          "impact": "critical",
+          "likelihood_x_impact": 12,
+          "matched_techniques": [
+            "T1078"
+          ]
+        },
+        {
+          "scenario_id": "RR-02",
+          "title": "Off-hours privileged access to PHI workstation",
+          "likelihood": "medium",
+          "impact": "critical",
+          "likelihood_x_impact": 8,
+          "matched_techniques": [
+            "T1078"
+          ]
+        }
+      ],
+      "orphan": false,
+      "rank": 5
+    },
+    {
+      "rule_id": "09e73adf-b74c-46c8-917e-97f37dab6b31",
+      "rule_file": "001_ssh_brute_force.yml",
+      "rule_number": "001",
+      "rule_name": "ssh_brute_force",
+      "rule_title": "SSH Repeated Authentication Failures from Single Source",
+      "tuned": false,
+      "level": "high",
+      "techniques": [
+        "T1110.001"
+      ],
+      "risk_score": 12,
+      "f1": 0.0,
+      "priority_score": 1.2,
+      "f1_floor_applied": true,
+      "covering_scenarios": [
+        {
+          "scenario_id": "RR-01",
+          "title": "External SSH brute force against patient DB",
+          "likelihood": "high",
+          "impact": "critical",
+          "likelihood_x_impact": 12,
+          "matched_techniques": [
+            "T1110.001"
+          ]
+        }
+      ],
+      "orphan": false,
+      "rank": 6
+    },
+    {
+      "rule_id": "5f096f8b-cb91-484a-a7b6-239ca0d264fa",
+      "rule_file": "009_lateral_movement_smb.yml",
+      "rule_number": "009",
+      "rule_name": "lateral_movement_smb",
+      "rule_title": "Network Logons by One Account to Three or More Hosts in Five Minutes",
+      "tuned": false,
+      "level": "high",
+      "techniques": [
+        "T1021.002"
+      ],
+      "risk_score": 8,
+      "f1": 0.0,
+      "priority_score": 0.8,
+      "f1_floor_applied": true,
+      "covering_scenarios": [
+        {
+          "scenario_id": "RR-03",
+          "title": "Credential theft chain on clinical workstation",
+          "likelihood": "medium",
+          "impact": "critical",
+          "likelihood_x_impact": 8,
+          "matched_techniques": [
+            "T1021.002"
+          ]
+        }
+      ],
+      "orphan": false,
+      "rank": 7
+    },
+    {
+      "rule_id": "16f4c150-b961-46b7-bb66-3b16c9bb5e0a",
+      "rule_file": "tuned/009_lateral_movement_smb.yml",
+      "rule_number": "009",
+      "rule_name": "lateral_movement_smb",
+      "rule_title": "Network Logons by One Account to Three or More Hosts in Five Minutes (tuned)",
+      "tuned": true,
+      "level": "high",
+      "techniques": [
+        "T1021.002"
+      ],
+      "risk_score": 8,
+      "f1": 0.0,
+      "priority_score": 0.8,
+      "f1_floor_applied": true,
+      "covering_scenarios": [
+        {
+          "scenario_id": "RR-03",
+          "title": "Credential theft chain on clinical workstation",
+          "likelihood": "medium",
+          "impact": "critical",
+          "likelihood_x_impact": 8,
+          "matched_techniques": [
+            "T1021.002"
+          ]
+        }
+      ],
+      "orphan": false,
+      "rank": 8
+    },
+    {
+      "rule_id": "3bac997f-39ab-43d1-982f-87132593cad2",
+      "rule_file": "tuned/002_windows_offhours_privileged_logon.yml",
+      "rule_number": "002",
+      "rule_name": "windows_offhours_privileged_logon",
+      "rule_title": "Windows Privileged Logon Outside Business Hours (tuned)",
+      "tuned": true,
+      "level": "medium",
+      "techniques": [
+        "T1078"
+      ],
+      "risk_score": 20,
+      "f1": 0.0363,
+      "priority_score": 0.726,
+      "f1_floor_applied": false,
+      "covering_scenarios": [
+        {
+          "scenario_id": "RR-01",
+          "title": "External SSH brute force against patient DB",
+          "likelihood": "high",
+          "impact": "critical",
+          "likelihood_x_impact": 12,
+          "matched_techniques": [
+            "T1078"
+          ]
+        },
+        {
+          "scenario_id": "RR-02",
+          "title": "Off-hours privileged access to PHI workstation",
+          "likelihood": "medium",
+          "impact": "critical",
+          "likelihood_x_impact": 8,
+          "matched_techniques": [
+            "T1078"
+          ]
+        }
+      ],
+      "orphan": false,
+      "rank": 9
+    },
+    {
+      "rule_id": "603aab0c-eade-4fdb-a00b-aed89056501f",
+      "rule_file": "002_windows_offhours_privileged_logon.yml",
+      "rule_number": "002",
+      "rule_name": "windows_offhours_privileged_logon",
+      "rule_title": "Windows Privileged Logon Outside Business Hours",
+      "tuned": false,
+      "level": "medium",
+      "techniques": [
+        "T1078"
+      ],
+      "risk_score": 20,
+      "f1": 0.0004,
+      "priority_score": 0.008,
+      "f1_floor_applied": false,
+      "covering_scenarios": [
+        {
+          "scenario_id": "RR-01",
+          "title": "External SSH brute force against patient DB",
+          "likelihood": "high",
+          "impact": "critical",
+          "likelihood_x_impact": 12,
+          "matched_techniques": [
+            "T1078"
+          ]
+        },
+        {
+          "scenario_id": "RR-02",
+          "title": "Off-hours privileged access to PHI workstation",
+          "likelihood": "medium",
+          "impact": "critical",
+          "likelihood_x_impact": 8,
+          "matched_techniques": [
+            "T1078"
+          ]
+        }
+      ],
+      "orphan": false,
+      "rank": 10
+    },
+    {
+      "rule_id": "f08ef558-2c60-4bca-b052-2e1bf668de52",
+      "rule_file": "004_recon_tool_execution.yml",
+      "rule_number": "004",
+      "rule_name": "recon_tool_execution",
+      "rule_title": "Reconnaissance Tool Never Seen on Host in Baseline",
+      "tuned": false,
+      "level": "medium",
+      "techniques": [
+        "T1087",
+        "T1082"
+      ],
+      "risk_score": 0,
+      "f1": 0.0,
+      "priority_score": 0.0,
+      "f1_floor_applied": false,
+      "covering_scenarios": [],
+      "orphan": true,
+      "rank": 11
+    },
+    {
+      "rule_id": "00e530c2-280b-4c5b-aae8-bbd575af5fdf",
+      "rule_file": "005_scheduled_task_creation.yml",
+      "rule_number": "005",
+      "rule_name": "scheduled_task_creation",
+      "rule_title": "Scheduled Task Created by Non-System Account",
+      "tuned": false,
+      "level": "high",
+      "techniques": [
+        "T1053.005"
+      ],
+      "risk_score": 0,
+      "f1": 0.0,
+      "priority_score": 0.0,
+      "f1_floor_applied": false,
+      "covering_scenarios": [],
+      "orphan": true,
+      "rank": 12
+    },
+    {
+      "rule_id": "3e990b5b-db4a-45fd-9a72-7ee4188ad480",
+      "rule_file": "006_registry_autorun_modify.yml",
+      "rule_number": "006",
+      "rule_name": "registry_autorun_modify",
+      "rule_title": "Registry Run Key Autorun Modification",
+      "tuned": false,
+      "level": "high",
+      "techniques": [
+        "T1547.001"
+      ],
+      "risk_score": 0,
+      "f1": 0.0,
+      "priority_score": 0.0,
+      "f1_floor_applied": false,
+      "covering_scenarios": [],
+      "orphan": true,
+      "rank": 13
+    },
+    {
+      "rule_id": "1c8fdb1a-83f4-40b5-b1fa-8d0896f1b90e",
+      "rule_file": "008_uncommon_port_outbound.yml",
+      "rule_number": "008",
+      "rule_name": "uncommon_port_outbound",
+      "rule_title": "Outbound Connection on Uncommon Port New for Host",
+      "tuned": false,
+      "level": "medium",
+      "techniques": [
+        "T1571"
+      ],
+      "risk_score": 0,
+      "f1": 0.0,
+      "priority_score": 0.0,
+      "f1_floor_applied": false,
+      "covering_scenarios": [],
+      "orphan": true,
+      "rank": 14
+    },
+    {
+      "rule_id": "fa428c85-46bb-425f-8e7a-9a54c34885dc",
+      "rule_file": "011_patient_data_access.yml",
+      "rule_number": "011",
+      "rule_name": "patient_data_access",
+      "rule_title": "Patient Data Accessed by Account Outside Clinical Whitelist",
+      "tuned": false,
+      "level": "critical",
+      "techniques": [
+        "T1005"
+      ],
+      "risk_score": 0,
+      "f1": 0.0,
+      "priority_score": 0.0,
+      "f1_floor_applied": false,
+      "covering_scenarios": [],
+      "orphan": true,
+      "rank": 15
+    }
+  ],
+  "orphans": [
+    "004_recon_tool_execution.yml",
+    "005_scheduled_task_creation.yml",
+    "006_registry_autorun_modify.yml",
+    "008_uncommon_port_outbound.yml",
+    "011_patient_data_access.yml"
+  ]
+}
