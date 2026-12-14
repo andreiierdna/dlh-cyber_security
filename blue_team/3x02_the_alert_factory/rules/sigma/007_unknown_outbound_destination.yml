@@ -1,0 +1,35 @@
+title: Outbound Connection to Destination Unknown for Host
+id: ab2971f0-7418-4e90-aa42-7a8f340fbe65
+status: experimental
+description: >-
+  Detects an outbound connection from a MedDefense host to an external IP that the host never
+  contacted during the 3x01 baseline window. baseline_known_destination is computed by
+  3-sigma_runner.sh from per_host_destinations in $BASELINE_PKG/baselines/baseline_network.json;
+  external zones are INTERNET and unknown, as in the 3x01 taxonomy. New external talkers are the first
+  sign of command and control (T1071). Response: look up the destination, check what process or
+  device opened the connection and how much data left.
+references:
+  - 3x01 baseline_package anomalies/anomalies_network.json (unknown_destination_for_host)
+author: Andrei
+date: 2026-12-14
+tags:
+  - attack.command_and_control
+  - attack.t1071
+logsource:
+  category: network_connection
+detection:
+  selection:
+    entity_direction: outbound
+    dst_zone:
+      - INTERNET
+      - unknown
+    baseline_known_destination: false
+  condition: selection
+fields:
+  - src_ip
+  - dst_ip
+  - dst_port
+falsepositives:
+  - Vendor CDN or cloud endpoint rotation (new Microsoft or Google IPs) for an existing service
+  - New SaaS integration onboarded by IT without a network change ticket
+level: medium

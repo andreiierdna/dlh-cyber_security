@@ -1,0 +1,40 @@
+title: Outbound Connection on Uncommon Port New for Host
+id: 1c8fdb1a-83f4-40b5-b1fa-8d0896f1b90e
+status: experimental
+description: >-
+  Detects outbound connections on a port outside the MedDefense standard service set (53, 80, 123,
+  389, 443, 445, 636, 3306, 5432) when the host never used that port during the 3x01 baseline.
+  baseline_known_port is computed by 3-sigma_runner.sh from per_host_ports in baseline_network.json.
+  Non-standard ports are a common way to tunnel command and control (T1571). Response: identify the
+  process and service behind the port and confirm a change ticket.
+author: Andrei
+date: 2026-12-14
+tags:
+  - attack.command_and_control
+  - attack.t1571
+logsource:
+  category: network_connection
+detection:
+  selection:
+    entity_direction: outbound
+    baseline_known_port: false
+  filter_common_ports:
+    dst_port:
+      - 53
+      - 80
+      - 123
+      - 389
+      - 443
+      - 445
+      - 636
+      - 3306
+      - 5432
+  condition: selection and not filter_common_ports
+fields:
+  - src_ip
+  - dst_ip
+  - dst_port
+falsepositives:
+  - Developer hosts testing services on high ports
+  - Patch management servers and update agents using vendor-specific ports (WSUS 8530, vendor 8443)
+level: medium
