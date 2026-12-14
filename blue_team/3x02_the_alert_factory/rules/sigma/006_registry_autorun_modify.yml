@@ -1,0 +1,35 @@
+title: Registry Run Key Autorun Modification
+id: 3e990b5b-db4a-45fd-9a72-7ee4188ad480
+status: experimental
+description: >-
+  Detects Sysmon event 13 (registry value set) under the Run and RunOnce keys of HKLM and HKCU,
+  a boot or logon autostart persistence technique (T1547.001). Sysmon writes HKCU keys as
+  HKU\<SID>\..., covered by the HKU wildcard entries. Response: identify the binary the value points
+  to and whether it is signed and expected on that host.
+author: Andrei
+date: 2026-12-14
+tags:
+  - attack.persistence
+  - attack.t1547.001
+logsource:
+  product: windows
+  category: registry_set
+detection:
+  selection:
+    EventID: 13
+    TargetObject|contains:
+      - 'HKLM\Software\Microsoft\Windows\CurrentVersion\Run\'
+      - 'HKLM\Software\Microsoft\Windows\CurrentVersion\RunOnce\'
+      - 'HKCU\Software\Microsoft\Windows\CurrentVersion\Run\'
+      - 'HKCU\Software\Microsoft\Windows\CurrentVersion\RunOnce\'
+      - 'HKU\\*\Software\Microsoft\Windows\CurrentVersion\Run\'
+      - 'HKU\\*\Software\Microsoft\Windows\CurrentVersion\RunOnce\'
+  condition: selection
+fields:
+  - TargetObject
+  - Details
+  - Image
+falsepositives:
+  - OEM software (printer, audio and docking drivers) adding tray helpers to Run on install
+  - Clinical imaging vendor update agent registering its updater under RunOnce after a PACS viewer upgrade
+level: high

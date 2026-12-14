@@ -1,0 +1,39 @@
+title: Scheduled Task Created by Non-System Account
+id: 00e530c2-280b-4c5b-aae8-bbd575af5fdf
+status: experimental
+description: >-
+  Detects scheduled task creation, a persistence technique (T1053.005), from either the Security log
+  (event 4698) or Sysmon process creation of schtasks.exe with /create. Tasks registered by SYSTEM or
+  Windows Defender are excluded. Response: read the task action and trigger; a task that runs a
+  script from a user-writable path is treated as persistence until proven otherwise.
+author: Andrei
+date: 2026-12-14
+tags:
+  - attack.persistence
+  - attack.t1053.005
+logsource:
+  product: windows
+detection:
+  selection_security:
+    EventID: 4698
+  selection_schtasks:
+    EventID: 1
+    Image|endswith: '\schtasks.exe'
+    CommandLine|contains: '/create'
+  filter_system:
+    user:
+      - SYSTEM
+      - 'LOCAL SERVICE'
+      - 'NETWORK SERVICE'
+  filter_defender:
+    - TaskName|contains: 'Windows Defender'
+    - ParentImage|endswith: '\MsMpEng.exe'
+  condition: 1 of selection_* and not 1 of filter_*
+fields:
+  - user
+  - TaskName
+  - CommandLine
+falsepositives:
+  - Software installers (EHR client, PharmApp updates) registering their updater task
+  - Known MedDefense automation such as the nightly backup and log-rotation tasks deployed by IT
+level: high
