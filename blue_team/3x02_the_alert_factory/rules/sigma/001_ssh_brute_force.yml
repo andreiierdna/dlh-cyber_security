@@ -1,0 +1,34 @@
+title: SSH Repeated Authentication Failures from Single Source
+id: 09e73adf-b74c-46c8-917e-97f37dab6b31
+status: experimental
+description: >-
+  Detects an SSH password-guessing attack (brute force, ATT&CK T1110.001): more than five failed
+  SSH authentications from one source IP within 120 seconds on any MedDefense Linux host, read from
+  the auth.log stream normalized by the 3x00 pipeline (canonical_label login_failure). Day 8 of the
+  primary evidence pack shows this against db-patient-01 from 203.0.113.41-44, flagged by the 3x01
+  host_failure_burst anomaly. Response: block the source IP at the perimeter firewall, check the
+  same host for a later login_success for any targeted account, and escalate to Tier 2 if one exists.
+references:
+  - 3x01 baseline_package anomalies/anomalies_auth.json (host_failure_burst, unknown_account)
+author: Andrei
+date: 2026-12-14
+tags:
+  - attack.credential_access
+  - attack.t1110.001
+logsource:
+  product: linux
+  service: auth
+detection:
+  selection:
+    canonical_label: login_failure
+    event_category: authentication
+  timeframe: 120s
+  condition: selection | count() by src_ip > 5
+fields:
+  - src_ip
+  - user
+  - hostname
+falsepositives:
+  - Vulnerability scanner or Ansible run from srv-log-01 retrying a rotated service-account password
+  - Clinician repeatedly mistyping a password over SSH to a radiology server after a password reset
+level: high
