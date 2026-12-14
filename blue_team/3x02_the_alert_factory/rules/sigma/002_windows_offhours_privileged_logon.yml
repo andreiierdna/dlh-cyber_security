@@ -1,0 +1,43 @@
+title: Windows Privileged Logon Outside Business Hours
+id: 603aab0c-eade-4fdb-a00b-aed89056501f
+status: experimental
+description: >-
+  Detects network (LogonType 3) or remote interactive (LogonType 10) logons (event 4624) and special
+  privilege assignments (event 4672) between 18:00 and 05:59 UTC. Event 4672 carries no LogonType, so
+  it is selected on its own block. hour_of_day is a runner extension: 3-sigma_runner.sh computes it
+  from the event timestamp at execution time, it is not a field of the raw event. In a hospital,
+  clinical systems are staffed around the clock but administrative privilege is not: a privileged or
+  remote logon at night on a workstation that holds PHI (RR-02, clin-ws-07 at 02:17 UTC) is the
+  first visible step of off-hours data theft and must be reviewed the same night.
+references:
+  - 3x02_assets/risk_register.json scenario RR-02
+author: Andrei
+date: 2026-12-14
+tags:
+  - attack.initial_access
+  - attack.t1078
+logsource:
+  product: windows
+  service: security
+detection:
+  selection_logon:
+    EventID: 4624
+    LogonType:
+      - '3'
+      - '10'
+  selection_privileges:
+    EventID: 4672
+  offhours_evening:
+    hour_of_day|gte: 18
+  offhours_morning:
+    hour_of_day|lt: 6
+  condition: 1 of selection_* and 1 of offhours_*
+fields:
+  - user
+  - src_ip
+  - hostname
+  - logon_type
+falsepositives:
+  - After-hours IT support shift (night help desk) remoting into clinical workstations
+  - Scheduled administrative jobs (backup, patching, AD maintenance) that log on with privileged accounts at night
+level: medium
