@@ -1,0 +1,240 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://meddefense.local/3x02/alert_queue_schema.json",
+  "title": "MedDefense alert queue",
+  "description": "Contract between the 3x02 detection catalog and 3x03 triage. Locked at schema_version 1.0: fields may only be added in a new version, never renamed or removed.",
+  "schema_version": "1.0",
+  "locked": true,
+  "type": "array",
+  "ordering": "priority_score descending, then event_summary.timestamp ascending, then alert_id",
+  "deduplication": "same (rule_id, event_summary.hostname, event_summary.user) within 60 s of the previous kept alert is merged into it",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "alert_id",
+      "queue_rank",
+      "generated_at",
+      "rule_id",
+      "rule_file",
+      "rule_title",
+      "rule_level",
+      "priority_score",
+      "event_ref",
+      "event_summary",
+      "asset_context",
+      "attack_techniques",
+      "status",
+      "evidence_hash",
+      "duplicate_count",
+      "merged_event_refs"
+    ],
+    "properties": {
+      "alert_id": {
+        "type": "string",
+        "format": "uuid",
+        "description": "uuid5(namespace, rule_id:event_ref)"
+      },
+      "queue_rank": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "1 = work first"
+      },
+      "generated_at": {
+        "type": "string",
+        "format": "date-time"
+      },
+      "rule_id": {
+        "type": "string",
+        "format": "uuid",
+        "description": "Sigma rule id"
+      },
+      "rule_file": {
+        "type": "string",
+        "description": "rule path under rules/sigma/"
+      },
+      "rule_title": {
+        "type": "string"
+      },
+      "rule_level": {
+        "enum": [
+          "informational",
+          "low",
+          "medium",
+          "high",
+          "critical"
+        ]
+      },
+      "priority_score": {
+        "type": "number",
+        "description": "rule_prioritization.json priority_score"
+      },
+      "event_ref": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "record_id",
+          "source"
+        ],
+        "properties": {
+          "record_id": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          }
+        }
+      },
+      "event_summary": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "canonical_label",
+          "dst_ip",
+          "event_category",
+          "hostname",
+          "process_name",
+          "src_ip",
+          "timestamp",
+          "user"
+        ],
+        "properties": {
+          "timestamp": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "hostname": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "user": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "src_ip": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "dst_ip": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "process_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "canonical_label": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "event_category": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "asset_context": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "description": "asset_inventory.json entry of the host",
+        "properties": {
+          "hostname": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "ip": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "site": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "zone": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "role": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "os": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "criticality": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "data_classification": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "owner": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "attack_techniques": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^T\\d{4}(\\.\\d{3})?$"
+        }
+      },
+      "status": {
+        "const": "new"
+      },
+      "evidence_hash": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$",
+        "description": "sha256 of the matched raw line of normalized_events.json"
+      },
+      "duplicate_count": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "merged_event_refs": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,511 @@
+[
+  {
+    "alert_id": "34b0842c-dbc0-5788-a239-0573a6594f48",
+    "generated_at": "2026-03-26T00:00:00Z",
+    "rule_id": "ab2971f0-7418-4e90-aa42-7a8f340fbe65",
+    "rule_file": "007_unknown_outbound_destination.yml",
+    "rule_title": "Outbound Connection to Destination Unknown for Host",
+    "rule_level": "medium",
+    "priority_score": 6.0,
+    "event_ref": {
+      "record_id": "816c38a86b15b581d16184d23be29acf",
+      "source": "data/normalized_events.json"
+    },
+    "event_summary": {
+      "timestamp": "2026-03-25T11:44:00Z",
+      "hostname": "med-mri-02",
+      "user": null,
+      "src_ip": "10.2.3.2",
+      "dst_ip": "198.51.100.73",
+      "process_name": null,
+      "canonical_label": "network_connection_outbound",
+      "event_category": "network"
+    },
+    "asset_context": {
+      "hostname": "med-mri-02",
+      "ip": "10.2.3.2",
+      "site": "NORTH",
+      "zone": "MEDICAL_IOT",
+      "role": "MRI Scanner Gateway",
+      "os": "Embedded Linux (vendor managed)",
+      "criticality": "CRITICAL",
+      "data_classification": "PHI",
+      "owner": "robert.kim"
+    },
+    "attack_techniques": [
+      "T1071"
+    ],
+    "status": "new",
+    "evidence_hash": "e4f37103a7300bc285539dbd3da7e2f02ff4d04dfdb1430525e3cf31df0a4068",
+    "duplicate_count": 1,
+    "merged_event_refs": [
+      "b360cf9a991badafac70376c0fef41ff"
+    ],
+    "queue_rank": 1
+  },
+  {
+    "alert_id": "bca0e64a-b21b-52c4-91a4-cc4aebd88e48",
+    "generated_at": "2026-03-26T00:00:00Z",
+    "rule_id": "3562834a-1fb4-4e3a-9cda-10b282bc12a8",
+    "rule_file": "012_medical_segment_egress.yml",
+    "rule_title": "Medical Device Segment Egress",
+    "rule_level": "critical",
+    "priority_score": 6.0,
+    "event_ref": {
+      "record_id": "816c38a86b15b581d16184d23be29acf",
+      "source": "data/normalized_events.json"
+    },
+    "event_summary": {
+      "timestamp": "2026-03-25T11:44:00Z",
+      "hostname": "med-mri-02",
+      "user": null,
+      "src_ip": "10.2.3.2",
+      "dst_ip": "198.51.100.73",
+      "process_name": null,
+      "canonical_label": "network_connection_outbound",
+      "event_category": "network"
+    },
+    "asset_context": {
+      "hostname": "med-mri-02",
+      "ip": "10.2.3.2",
+      "site": "NORTH",
+      "zone": "MEDICAL_IOT",
+      "role": "MRI Scanner Gateway",
+      "os": "Embedded Linux (vendor managed)",
+      "criticality": "CRITICAL",
+      "data_classification": "PHI",
+      "owner": "robert.kim"
+    },
+    "attack_techniques": [
+      "T1071.001"
+    ],
+    "status": "new",
+    "evidence_hash": "e4f37103a7300bc285539dbd3da7e2f02ff4d04dfdb1430525e3cf31df0a4068",
+    "duplicate_count": 1,
+    "merged_event_refs": [
+      "b360cf9a991badafac70376c0fef41ff"
+    ],
+    "queue_rank": 2
+  },
+  {
+    "alert_id": "8f195850-5c41-576f-bed5-7c401a319978",
+    "generated_at": "2026-03-26T00:00:00Z",
+    "rule_id": "ab2971f0-7418-4e90-aa42-7a8f340fbe65",
+    "rule_file": "007_unknown_outbound_destination.yml",
+    "rule_title": "Outbound Connection to Destination Unknown for Host",
+    "rule_level": "medium",
+    "priority_score": 6.0,
+    "event_ref": {
+      "record_id": "61e510ae60fc16d0507f7c531d71727f",
+      "source": "data/normalized_events.json"
+    },
+    "event_summary": {
+      "timestamp": "2026-03-25T11:56:00Z",
+      "hostname": "med-mri-02",
+      "user": null,
+      "src_ip": "10.2.3.2",
+      "dst_ip": "198.51.100.73",
+      "process_name": null,
+      "canonical_label": "network_connection_outbound",
+      "event_category": "network"
+    },
+    "asset_context": {
+      "hostname": "med-mri-02",
+      "ip": "10.2.3.2",
+      "site": "NORTH",
+      "zone": "MEDICAL_IOT",
+      "role": "MRI Scanner Gateway",
+      "os": "Embedded Linux (vendor managed)",
+      "criticality": "CRITICAL",
+      "data_classification": "PHI",
+      "owner": "robert.kim"
+    },
+    "attack_techniques": [
+      "T1071"
+    ],
+    "status": "new",
+    "evidence_hash": "71f969e0d261400129f56b3a729e062cf882f87ac09d2dc03c2b862184659312",
+    "duplicate_count": 0,
+    "merged_event_refs": [],
+    "queue_rank": 3
+  },
+  {
+    "alert_id": "b17a0d6d-5f96-5cee-a477-f5e790807a3f",
+    "generated_at": "2026-03-26T00:00:00Z",
+    "rule_id": "3562834a-1fb4-4e3a-9cda-10b282bc12a8",
+    "rule_file": "012_medical_segment_egress.yml",
+    "rule_title": "Medical Device Segment Egress",
+    "rule_level": "critical",
+    "priority_score": 6.0,
+    "event_ref": {
+      "record_id": "61e510ae60fc16d0507f7c531d71727f",
+      "source": "data/normalized_events.json"
+    },
+    "event_summary": {
+      "timestamp": "2026-03-25T11:56:00Z",
+      "hostname": "med-mri-02",
+      "user": null,
+      "src_ip": "10.2.3.2",
+      "dst_ip": "198.51.100.73",
+      "process_name": null,
+      "canonical_label": "network_connection_outbound",
+      "event_category": "network"
+    },
+    "asset_context": {
+      "hostname": "med-mri-02",
+      "ip": "10.2.3.2",
+      "site": "NORTH",
+      "zone": "MEDICAL_IOT",
+      "role": "MRI Scanner Gateway",
+      "os": "Embedded Linux (vendor managed)",
+      "criticality": "CRITICAL",
+      "data_classification": "PHI",
+      "owner": "robert.kim"
+    },
+    "attack_techniques": [
+      "T1071.001"
+    ],
+    "status": "new",
+    "evidence_hash": "71f969e0d261400129f56b3a729e062cf882f87ac09d2dc03c2b862184659312",
+    "duplicate_count": 0,
+    "merged_event_refs": [],
+    "queue_rank": 4
+  },
+  {
+    "alert_id": "328eb63f-300c-581c-8677-73b287d130e5",
+    "generated_at": "2026-03-26T00:00:00Z",
+    "rule_id": "3562834a-1fb4-4e3a-9cda-10b282bc12a8",
+    "rule_file": "012_medical_segment_egress.yml",
+    "rule_title": "Medical Device Segment Egress",
+    "rule_level": "critical",
+    "priority_score": 6.0,
+    "event_ref": {
+      "record_id": "db54512f84c54bf27a9fba71dc5a1d99",
+      "source": "data/normalized_events.json"
+    },
+    "event_summary": {
+      "timestamp": "2026-03-25T12:08:00Z",
+      "hostname": "med-mri-02",
+      "user": null,
+      "src_ip": "10.2.3.2",
+      "dst_ip": "198.51.100.73",
+      "process_name": null,
+      "canonical_label": "network_connection_outbound",
+      "event_category": "network"
+    },
+    "asset_context": {
+      "hostname": "med-mri-02",
+      "ip": "10.2.3.2",
+      "site": "NORTH",
+      "zone": "MEDICAL_IOT",
+      "role": "MRI Scanner Gateway",
+      "os": "Embedded Linux (vendor managed)",
+      "criticality": "CRITICAL",
+      "data_classification": "PHI",
+      "owner": "robert.kim"
+    },
+    "attack_techniques": [
+      "T1071.001"
+    ],
+    "status": "new",
+    "evidence_hash": "dcf205e83b6097007e7d8683ee8ab8b75acb3b42c976381a7a075b85dc182bdb",
+    "duplicate_count": 0,
+    "merged_event_refs": [],
+    "queue_rank": 5
+  },
+  {
+    "alert_id": "9d4865ec-a3bb-5144-b15a-3d8a078ebe41",
+    "generated_at": "2026-03-26T00:00:00Z",
+    "rule_id": "ab2971f0-7418-4e90-aa42-7a8f340fbe65",
+    "rule_file": "007_unknown_outbound_destination.yml",
+    "rule_title": "Outbound Connection to Destination Unknown for Host",
+    "rule_level": "medium",
+    "priority_score": 6.0,
+    "event_ref": {
+      "record_id": "db54512f84c54bf27a9fba71dc5a1d99",
+      "source": "data/normalized_events.json"
+    },
+    "event_summary": {
+      "timestamp": "2026-03-25T12:08:00Z",
+      "hostname": "med-mri-02",
+      "user": null,
+      "src_ip": "10.2.3.2",
+      "dst_ip": "198.51.100.73",
+      "process_name": null,
+      "canonical_label": "network_connection_outbound",
+      "event_category": "network"
+    },
+    "asset_context": {
+      "hostname": "med-mri-02",
+      "ip": "10.2.3.2",
+      "site": "NORTH",
+      "zone": "MEDICAL_IOT",
+      "role": "MRI Scanner Gateway",
+      "os": "Embedded Linux (vendor managed)",
+      "criticality": "CRITICAL",
+      "data_classification": "PHI",
+      "owner": "robert.kim"
+    },
+    "attack_techniques": [
+      "T1071"
+    ],
+    "status": "new",
+    "evidence_hash": "dcf205e83b6097007e7d8683ee8ab8b75acb3b42c976381a7a075b85dc182bdb",
+    "duplicate_count": 0,
+    "merged_event_refs": [],
+    "queue_rank": 6
+  },
+  {
+    "alert_id": "15958907-99f9-54d9-8ed5-65632b24751e",
+    "generated_at": "2026-03-26T00:00:00Z",
+    "rule_id": "3562834a-1fb4-4e3a-9cda-10b282bc12a8",
+    "rule_file": "012_medical_segment_egress.yml",
+    "rule_title": "Medical Device Segment Egress",
+    "rule_level": "critical",
+    "priority_score": 6.0,
+    "event_ref": {
+      "record_id": "6f39b61fea814e4b71d4d2c901b4a74e",
+      "source": "data/normalized_events.json"
+    },
+    "event_summary": {
+      "timestamp": "2026-03-25T12:20:00Z",
+      "hostname": "med-mri-02",
+      "user": null,
+      "src_ip": "10.2.3.2",
+      "dst_ip": "198.51.100.73",
+      "process_name": null,
+      "canonical_label": "network_connection_outbound",
+      "event_category": "network"
+    },
+    "asset_context": {
+      "hostname": "med-mri-02",
+      "ip": "10.2.3.2",
+      "site": "NORTH",
+      "zone": "MEDICAL_IOT",
+      "role": "MRI Scanner Gateway",
+      "os": "Embedded Linux (vendor managed)",
+      "criticality": "CRITICAL",
+      "data_classification": "PHI",
+      "owner": "robert.kim"
+    },
+    "attack_techniques": [
+      "T1071.001"
+    ],
+    "status": "new",
+    "evidence_hash": "30ec6aeca4b4588b593782943f795156e0bc817fa2d76c050fe364d6faa7e0d3",
+    "duplicate_count": 0,
+    "merged_event_refs": [],
+    "queue_rank": 7
+  },
+  {
+    "alert_id": "c11d9b7b-fb68-543e-9445-33e93418dc3b",
+    "generated_at": "2026-03-26T00:00:00Z",
+    "rule_id": "ab2971f0-7418-4e90-aa42-7a8f340fbe65",
+    "rule_file": "007_unknown_outbound_destination.yml",
+    "rule_title": "Outbound Connection to Destination Unknown for Host",
+    "rule_level": "medium",
+    "priority_score": 6.0,
+    "event_ref": {
+      "record_id": "6f39b61fea814e4b71d4d2c901b4a74e",
+      "source": "data/normalized_events.json"
+    },
+    "event_summary": {
+      "timestamp": "2026-03-25T12:20:00Z",
+      "hostname": "med-mri-02",
+      "user": null,
+      "src_ip": "10.2.3.2",
+      "dst_ip": "198.51.100.73",
+      "process_name": null,
+      "canonical_label": "network_connection_outbound",
+      "event_category": "network"
+    },
+    "asset_context": {
+      "hostname": "med-mri-02",
+      "ip": "10.2.3.2",
+      "site": "NORTH",
+      "zone": "MEDICAL_IOT",
+      "role": "MRI Scanner Gateway",
+      "os": "Embedded Linux (vendor managed)",
+      "criticality": "CRITICAL",
+      "data_classification": "PHI",
+      "owner": "robert.kim"
+    },
+    "attack_techniques": [
+      "T1071"
+    ],
+    "status": "new",
+    "evidence_hash": "30ec6aeca4b4588b593782943f795156e0bc817fa2d76c050fe364d6faa7e0d3",
+    "duplicate_count": 0,
+    "merged_event_refs": [],
+    "queue_rank": 8
+  },
+  {
+    "alert_id": "18c97773-315f-5b75-8404-7d8a74a73284",
+    "generated_at": "2026-03-26T00:00:00Z",
+    "rule_id": "ab2971f0-7418-4e90-aa42-7a8f340fbe65",
+    "rule_file": "007_unknown_outbound_destination.yml",
+    "rule_title": "Outbound Connection to Destination Unknown for Host",
+    "rule_level": "medium",
+    "priority_score": 6.0,
+    "event_ref": {
+      "record_id": "cde6d11fed19030068dd4b13bcf86888",
+      "source": "data/normalized_events.json"
+    },
+    "event_summary": {
+      "timestamp": "2026-03-25T12:32:00Z",
+      "hostname": "med-mri-02",
+      "user": null,
+      "src_ip": "10.2.3.2",
+      "dst_ip": "198.51.100.73",
+      "process_name": null,
+      "canonical_label": "network_connection_outbound",
+      "event_category": "network"
+    },
+    "asset_context": {
+      "hostname": "med-mri-02",
+      "ip": "10.2.3.2",
+      "site": "NORTH",
+      "zone": "MEDICAL_IOT",
+      "role": "MRI Scanner Gateway",
+      "os": "Embedded Linux (vendor managed)",
+      "criticality": "CRITICAL",
+      "data_classification": "PHI",
+      "owner": "robert.kim"
+    },
+    "attack_techniques": [
+      "T1071"
+    ],
+    "status": "new",
+    "evidence_hash": "e84cec056b8ef90e45d3ae179f5e2932b2f66458636f9cd0dfeff1a2380a2c7b",
+    "duplicate_count": 0,
+    "merged_event_refs": [],
+    "queue_rank": 9
+  },
+  {
+    "alert_id": "426c9a64-155d-5d02-bd72-65a7716e15f3",
+    "generated_at": "2026-03-26T00:00:00Z",
+    "rule_id": "3562834a-1fb4-4e3a-9cda-10b282bc12a8",
+    "rule_file": "012_medical_segment_egress.yml",
+    "rule_title": "Medical Device Segment Egress",
+    "rule_level": "critical",
+    "priority_score": 6.0,
+    "event_ref": {
+      "record_id": "cde6d11fed19030068dd4b13bcf86888",
+      "source": "data/normalized_events.json"
+    },
+    "event_summary": {
+      "timestamp": "2026-03-25T12:32:00Z",
+      "hostname": "med-mri-02",
+      "user": null,
+      "src_ip": "10.2.3.2",
+      "dst_ip": "198.51.100.73",
+      "process_name": null,
+      "canonical_label": "network_connection_outbound",
+      "event_category": "network"
+    },
+    "asset_context": {
+      "hostname": "med-mri-02",
+      "ip": "10.2.3.2",
+      "site": "NORTH",
+      "zone": "MEDICAL_IOT",
+      "role": "MRI Scanner Gateway",
+      "os": "Embedded Linux (vendor managed)",
+      "criticality": "CRITICAL",
+      "data_classification": "PHI",
+      "owner": "robert.kim"
+    },
+    "attack_techniques": [
+      "T1071.001"
+    ],
+    "status": "new",
+    "evidence_hash": "e84cec056b8ef90e45d3ae179f5e2932b2f66458636f9cd0dfeff1a2380a2c7b",
+    "duplicate_count": 0,
+    "merged_event_refs": [],
+    "queue_rank": 10
+  },
+  {
+    "alert_id": "46a07016-1510-5f4f-9099-9c6b51fe2c81",
+    "generated_at": "2026-03-26T00:00:00Z",
+    "rule_id": "d3d40e4b-24a1-434f-b1ba-f2ce0de7d525",
+    "rule_file": "003_interpreter_abuse.yml",
+    "rule_title": "Command Interpreter Spawned by Unusual Parent Process",
+    "rule_level": "high",
+    "priority_score": 5.334,
+    "event_ref": {
+      "record_id": "16fcd5ddc0ece251ec47fedafbab7d23",
+      "source": "data/normalized_events.json"
+    },
+    "event_summary": {
+      "timestamp": "2026-03-25T02:20:00Z",
+      "hostname": "clin-ws-07",
+      "user": "p.morales",
+      "src_ip": null,
+      "dst_ip": null,
+      "process_name": "powershell.exe",
+      "canonical_label": "process_start",
+      "event_category": "process"
+    },
+    "asset_context": {
+      "hostname": "clin-ws-07",
+      "ip": "10.1.10.7",
+      "site": "MAIN",
+      "zone": "CLINICAL",
+      "role": "Clinical Workstation",
+      "os": "Windows 11 Enterprise",
+      "criticality": "MEDIUM",
+      "data_classification": "PHI",
+      "owner": "sarah.park"
+    },
+    "attack_techniques": [
+      "T1059.001",
+      "T1059.003"
+    ],
+    "status": "new",
+    "evidence_hash": "5e40e63f01845afe90e57bfe21f9e9b3a06df63d41841b67b48d163d93e0b73b",
+    "duplicate_count": 0,
+    "merged_event_refs": [],
+    "queue_rank": 11
+  },
+  {
+    "alert_id": "0e2dc0de-ecda-5c5a-8266-62a1f5af7ecf",
+    "generated_at": "2026-03-26T00:00:00Z",
+    "rule_id": "3bac997f-39ab-43d1-982f-87132593cad2",
+    "rule_file": "tuned/002_windows_offhours_privileged_logon.yml",
+    "rule_title": "Windows Privileged Logon Outside Business Hours (tuned)",
+    "rule_level": "medium",
+    "priority_score": 0.726,
+    "event_ref": {
+      "record_id": "82a7d1586c76f7319e81756c4bebf17a",
+      "source": "data/normalized_events.json"
+    },
+    "event_summary": {
+      "timestamp": "2026-03-25T02:17:00Z",
+      "hostname": "clin-ws-07",
+      "user": "p.morales",
+      "src_ip": "10.0.1.1",
+      "dst_ip": null,
+      "process_name": null,
+      "canonical_label": "login_success",
+      "event_category": "authentication"
+    },
+    "asset_context": {
+      "hostname": "clin-ws-07",
+      "ip": "10.1.10.7",
+      "site": "MAIN",
+      "zone": "CLINICAL",
+      "role": "Clinical Workstation",
+      "os": "Windows 11 Enterprise",
+      "criticality": "MEDIUM",
+      "data_classification": "PHI",
+      "owner": "sarah.park"
+    },
+    "attack_techniques": [
+      "T1078"
+    ],
+    "status": "new",
+    "evidence_hash": "f384c688aa534590dc8d9754b6d71d528dc8f15505a0e7259082f8cf91fbe1f7",
+    "duplicate_count": 0,
+    "merged_event_refs": [],
+    "queue_rank": 12
+  }
+]
