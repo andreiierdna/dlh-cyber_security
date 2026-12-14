@@ -1,0 +1,51 @@
+title: Reconnaissance Tool Never Seen on Host in Baseline
+id: f08ef558-2c60-4bca-b052-2e1bf668de52
+status: experimental
+description: >-
+  Detects host and network discovery tools (whoami, net, systeminfo, tasklist, netstat, nmap) on
+  Windows or Linux when the 3x01 process baseline never saw that tool on that host. baseline_seen is
+  computed by 3-sigma_runner.sh from $BASELINE_PKG/baselines/baseline_process.json; exec_name is the
+  binary of a Linux command record (sudo and options stripped). Source: the 3x01 anomaly report,
+  which uses the same unknown_process_for_host logic. Response: confirm who ran the tool and whether
+  it was followed by lateral movement.
+references:
+  - 3x01 baseline_package anomalies/anomalies_process.json (unknown_process_for_host)
+author: Andrei
+date: 2026-12-14
+tags:
+  - attack.discovery
+  - attack.t1087
+  - attack.t1082
+logsource:
+  category: process_creation
+detection:
+  selection_windows:
+    source_type: windows_json
+    Image|endswith:
+      - '\whoami.exe'
+      - '\net.exe'
+      - '\net1.exe'
+      - '\systeminfo.exe'
+      - '\tasklist.exe'
+      - '\netstat.exe'
+      - '\nmap.exe'
+  selection_linux:
+    source_type: linux_text
+    exec_name:
+      - whoami
+      - net
+      - systeminfo
+      - tasklist
+      - netstat
+      - nmap
+  unseen:
+    baseline_seen: false
+  condition: 1 of selection_* and unseen
+fields:
+  - user
+  - CommandLine
+  - hostname
+falsepositives:
+  - Help desk running whoami or systeminfo during a ticket on a host they rarely touch
+  - Network team running nmap from admin workstations during an approved segmentation audit
+level: medium

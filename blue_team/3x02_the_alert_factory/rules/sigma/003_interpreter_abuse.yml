@@ -1,0 +1,44 @@
+title: Command Interpreter Spawned by Unusual Parent Process
+id: d3d40e4b-24a1-434f-b1ba-f2ce0de7d525
+status: experimental
+description: >-
+  Detects PowerShell, cmd.exe, Windows Script Host (wscript/cscript) or mshta starting from a parent
+  that is not a standard shell. Attackers reach an interpreter through an exploited application, an
+  RDP session or a dropped script; MedDefense clinical software never launches interpreters. Source
+  is Sysmon process creation (event 1) normalized by the 3x00 pipeline; the 3x01 process anomalies
+  flagged powershell.exe -ExecutionPolicy Bypass on clin-ws-07 (RR-02). Response: review the command
+  line and parent, isolate the host if the script touches patient data.
+references:
+  - 3x01 baseline_package anomalies/anomalies_process.json (high_risk_process)
+author: Andrei
+date: 2026-12-14
+tags:
+  - attack.execution
+  - attack.t1059.001
+  - attack.t1059.003
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+      - '\powershell.exe'
+      - '\cmd.exe'
+      - '\wscript.exe'
+      - '\cscript.exe'
+      - '\mshta.exe'
+  filter_standard_shell:
+    ParentImage|endswith:
+      - '\cmd.exe'
+      - '\powershell.exe'
+      - '\pwsh.exe'
+      - '\conhost.exe'
+  condition: selection and not filter_standard_shell
+fields:
+  - CommandLine
+  - ParentImage
+  - user
+falsepositives:
+  - MedDefense IT maintenance scripts started from an administrator's Explorer session on admin-ws-01/02
+  - Software deployment agent running PowerShell install scripts during the patch window
+level: high
