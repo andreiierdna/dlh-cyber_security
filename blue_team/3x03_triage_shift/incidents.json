@@ -1,0 +1,405 @@
+{
+  "generated_by": "11-incident_assembly.sh",
+  "total": 6,
+  "incidents": [
+    {
+      "incident_id": "INC-20260326-0001",
+      "source_ticket": "incident_med-mri-02_2026-03-25T11:44:00Z",
+      "summary": "Medical Device Segment Egress on med-mri-02 (2 alerts, true_positive/escalate_tier2)",
+      "primary_rule": "medical_segment_egress",
+      "hostname": "med-mri-02",
+      "contributing_alerts": [
+        "34b0842c-dbc0-5788-a239-0573a6594f48",
+        "bca0e64a-b21b-52c4-91a4-cc4aebd88e48"
+      ],
+      "contributing_tickets": [
+        "TKT-B7-7284b048a527",
+        "TKT-B7-8d94c6a1cf30"
+      ],
+      "recommended_action": "escalate_tier2",
+      "timeline": [
+        {
+          "timestamp": "2026-03-25T11:44:00Z",
+          "hostname": "med-mri-02",
+          "event_category": "network",
+          "event_ref": "816c38a86b15b581d16184d23be29acf",
+          "source": "ticket_evidence",
+          "description": "firewall_allow src=10.2.3.2 dst=198.51.100.73:443"
+        },
+        {
+          "timestamp": null,
+          "hostname": null,
+          "event_category": null,
+          "event_ref": "b360cf9a991badafac70376c0fef41ff",
+          "source": "ticket_evidence",
+          "description": "event not in the enriched queue context"
+        }
+      ],
+      "affected_assets": [
+        {
+          "hostname": "med-mri-02",
+          "criticality": "CRITICAL",
+          "data_classification": "PHI",
+          "network_zone": "MEDICAL_IOT",
+          "role": "MRI Scanner Gateway"
+        }
+      ],
+      "iocs": {
+        "ips": [
+          "10.2.3.2",
+          "198.51.100.73"
+        ],
+        "domains": [],
+        "user_accounts": [],
+        "process_names": [],
+        "reputation": {
+          "198.51.100.73": "malicious"
+        }
+      },
+      "attack_techniques": [
+        "T1071",
+        "T1071.001"
+      ],
+      "recommended_containment": "block_ip_at_egress",
+      "containment_rationale": "malicious C2/exfil destination from a medical device that cannot be isolated",
+      "related_incidents": [
+        "INC-20260326-0002",
+        "INC-20260326-0003",
+        "INC-20260326-0004",
+        "INC-20260326-0005"
+      ]
+    },
+    {
+      "incident_id": "INC-20260326-0002",
+      "source_ticket": "incident_med-mri-02_2026-03-25T11:56:00Z",
+      "summary": "Medical Device Segment Egress on med-mri-02 (2 alerts, true_positive/escalate_tier2)",
+      "primary_rule": "medical_segment_egress",
+      "hostname": "med-mri-02",
+      "contributing_alerts": [
+        "8f195850-5c41-576f-bed5-7c401a319978",
+        "b17a0d6d-5f96-5cee-a477-f5e790807a3f"
+      ],
+      "contributing_tickets": [
+        "TKT-B7-29c2f6c50bd2",
+        "TKT-B7-f02c42d07389"
+      ],
+      "recommended_action": "escalate_tier2",
+      "timeline": [
+        {
+          "timestamp": "2026-03-25T11:56:00Z",
+          "hostname": "med-mri-02",
+          "event_category": "network",
+          "event_ref": "61e510ae60fc16d0507f7c531d71727f",
+          "source": "ticket_evidence",
+          "description": "firewall_allow src=10.2.3.2 dst=198.51.100.73:443"
+        }
+      ],
+      "affected_assets": [
+        {
+          "hostname": "med-mri-02",
+          "criticality": "CRITICAL",
+          "data_classification": "PHI",
+          "network_zone": "MEDICAL_IOT",
+          "role": "MRI Scanner Gateway"
+        }
+      ],
+      "iocs": {
+        "ips": [
+          "10.2.3.2",
+          "198.51.100.73"
+        ],
+        "domains": [],
+        "user_accounts": [],
+        "process_names": [],
+        "reputation": {
+          "198.51.100.73": "malicious"
+        }
+      },
+      "attack_techniques": [
+        "T1071",
+        "T1071.001"
+      ],
+      "recommended_containment": "block_ip_at_egress",
+      "containment_rationale": "malicious C2/exfil destination from a medical device that cannot be isolated",
+      "related_incidents": [
+        "INC-20260326-0001",
+        "INC-20260326-0003",
+        "INC-20260326-0004",
+        "INC-20260326-0005"
+      ]
+    },
+    {
+      "incident_id": "INC-20260326-0003",
+      "source_ticket": "incident_med-mri-02_2026-03-25T12:08:00Z",
+      "summary": "Outbound Connection to Destination Unknown for Host on med-mri-02 (2 alerts, true_positive/escalate_tier2)",
+      "primary_rule": "unknown_outbound_destination",
+      "hostname": "med-mri-02",
+      "contributing_alerts": [
+        "328eb63f-300c-581c-8677-73b287d130e5",
+        "9d4865ec-a3bb-5144-b15a-3d8a078ebe41"
+      ],
+      "contributing_tickets": [
+        "TKT-B7-4c01f9580dbe",
+        "TKT-B7-4d045b6be72c"
+      ],
+      "recommended_action": "escalate_tier2",
+      "timeline": [
+        {
+          "timestamp": "2026-03-25T12:08:00Z",
+          "hostname": "med-mri-02",
+          "event_category": "network",
+          "event_ref": "db54512f84c54bf27a9fba71dc5a1d99",
+          "source": "ticket_evidence",
+          "description": "firewall_allow src=10.2.3.2 dst=198.51.100.73:443"
+        }
+      ],
+      "affected_assets": [
+        {
+          "hostname": "med-mri-02",
+          "criticality": "CRITICAL",
+          "data_classification": "PHI",
+          "network_zone": "MEDICAL_IOT",
+          "role": "MRI Scanner Gateway"
+        }
+      ],
+      "iocs": {
+        "ips": [
+          "10.2.3.2",
+          "198.51.100.73"
+        ],
+        "domains": [],
+        "user_accounts": [],
+        "process_names": [],
+        "reputation": {
+          "198.51.100.73": "malicious"
+        }
+      },
+      "attack_techniques": [
+        "T1071",
+        "T1071.001"
+      ],
+      "recommended_containment": "block_ip_at_egress",
+      "containment_rationale": "malicious C2/exfil destination from a medical device that cannot be isolated",
+      "related_incidents": [
+        "INC-20260326-0001",
+        "INC-20260326-0002",
+        "INC-20260326-0004",
+        "INC-20260326-0005"
+      ]
+    },
+    {
+      "incident_id": "INC-20260326-0004",
+      "source_ticket": "incident_med-mri-02_2026-03-25T12:20:00Z",
+      "summary": "Outbound Connection to Destination Unknown for Host on med-mri-02 (2 alerts, true_positive/escalate_tier2)",
+      "primary_rule": "unknown_outbound_destination",
+      "hostname": "med-mri-02",
+      "contributing_alerts": [
+        "15958907-99f9-54d9-8ed5-65632b24751e",
+        "c11d9b7b-fb68-543e-9445-33e93418dc3b"
+      ],
+      "contributing_tickets": [
+        "TKT-B7-25f50ffb064f",
+        "TKT-B7-8b5c4b2da9c3"
+      ],
+      "recommended_action": "escalate_tier2",
+      "timeline": [
+        {
+          "timestamp": "2026-03-25T12:20:00Z",
+          "hostname": "med-mri-02",
+          "event_category": "network",
+          "event_ref": "6f39b61fea814e4b71d4d2c901b4a74e",
+          "source": "ticket_evidence",
+          "description": "firewall_allow src=10.2.3.2 dst=198.51.100.73:443"
+        }
+      ],
+      "affected_assets": [
+        {
+          "hostname": "med-mri-02",
+          "criticality": "CRITICAL",
+          "data_classification": "PHI",
+          "network_zone": "MEDICAL_IOT",
+          "role": "MRI Scanner Gateway"
+        }
+      ],
+      "iocs": {
+        "ips": [
+          "10.2.3.2",
+          "198.51.100.73"
+        ],
+        "domains": [],
+        "user_accounts": [],
+        "process_names": [],
+        "reputation": {
+          "198.51.100.73": "malicious"
+        }
+      },
+      "attack_techniques": [
+        "T1071",
+        "T1071.001"
+      ],
+      "recommended_containment": "block_ip_at_egress",
+      "containment_rationale": "malicious C2/exfil destination from a medical device that cannot be isolated",
+      "related_incidents": [
+        "INC-20260326-0001",
+        "INC-20260326-0002",
+        "INC-20260326-0003",
+        "INC-20260326-0005"
+      ]
+    },
+    {
+      "incident_id": "INC-20260326-0005",
+      "source_ticket": "incident_med-mri-02_2026-03-25T12:32:00Z",
+      "summary": "Medical Device Segment Egress on med-mri-02 (2 alerts, true_positive/escalate_tier2)",
+      "primary_rule": "medical_segment_egress",
+      "hostname": "med-mri-02",
+      "contributing_alerts": [
+        "18c97773-315f-5b75-8404-7d8a74a73284",
+        "426c9a64-155d-5d02-bd72-65a7716e15f3"
+      ],
+      "contributing_tickets": [
+        "TKT-B7-34edb8c19141",
+        "TKT-B7-b9d3f9481669"
+      ],
+      "recommended_action": "escalate_tier2",
+      "timeline": [
+        {
+          "timestamp": "2026-03-25T12:32:00Z",
+          "hostname": "med-mri-02",
+          "event_category": "network",
+          "event_ref": "cde6d11fed19030068dd4b13bcf86888",
+          "source": "ticket_evidence",
+          "description": "firewall_allow src=10.2.3.2 dst=198.51.100.73:443"
+        }
+      ],
+      "affected_assets": [
+        {
+          "hostname": "med-mri-02",
+          "criticality": "CRITICAL",
+          "data_classification": "PHI",
+          "network_zone": "MEDICAL_IOT",
+          "role": "MRI Scanner Gateway"
+        }
+      ],
+      "iocs": {
+        "ips": [
+          "10.2.3.2",
+          "198.51.100.73"
+        ],
+        "domains": [],
+        "user_accounts": [],
+        "process_names": [],
+        "reputation": {
+          "198.51.100.73": "malicious"
+        }
+      },
+      "attack_techniques": [
+        "T1071",
+        "T1071.001"
+      ],
+      "recommended_containment": "block_ip_at_egress",
+      "containment_rationale": "malicious C2/exfil destination from a medical device that cannot be isolated",
+      "related_incidents": [
+        "INC-20260326-0001",
+        "INC-20260326-0002",
+        "INC-20260326-0003",
+        "INC-20260326-0004"
+      ]
+    },
+    {
+      "incident_id": "INC-20260326-0006",
+      "source_ticket": "incident_clin-ws-07_2026-03-25T02:17:00Z",
+      "summary": "Command Interpreter Spawned by Unusual Parent Process on clin-ws-07 (2 alerts, true_positive/escalate_tier2; true_positive/monitor)",
+      "primary_rule": "interpreter_abuse",
+      "hostname": "clin-ws-07",
+      "contributing_alerts": [
+        "0e2dc0de-ecda-5c5a-8266-62a1f5af7ecf",
+        "46a07016-1510-5f4f-9099-9c6b51fe2c81"
+      ],
+      "contributing_tickets": [
+        "TKT-B5-2fe4965e7139",
+        "TKT-B7-a1049b07179b"
+      ],
+      "recommended_action": "escalate_tier2",
+      "timeline": [
+        {
+          "timestamp": "2026-03-25T02:17:00Z",
+          "hostname": "clin-ws-07",
+          "event_category": "authentication",
+          "event_ref": "82a7d1586c76f7319e81756c4bebf17a",
+          "source": "ticket_evidence",
+          "description": "logon user=p.morales src=10.0.1.1"
+        },
+        {
+          "timestamp": "2026-03-25T02:17:02Z",
+          "hostname": "clin-ws-07",
+          "event_category": "authentication",
+          "event_ref": "f23a7d346355cd3891a95a3b7461b45e",
+          "source": "correlated_event",
+          "description": "special_privileges_assigned user=p.morales"
+        },
+        {
+          "timestamp": "2026-03-25T02:20:00Z",
+          "hostname": "clin-ws-07",
+          "event_category": "process",
+          "event_ref": "16fcd5ddc0ece251ec47fedafbab7d23",
+          "source": "ticket_evidence",
+          "description": "process_create user=p.morales process=powershell.exe cmd=powershell.exe -ExecutionPolicy Bypass -File C:\\Temp\\export_records.ps1"
+        },
+        {
+          "timestamp": "2026-03-25T02:20:12Z",
+          "hostname": "clin-ws-07",
+          "event_category": "network",
+          "event_ref": "f092581fb7e364ff39c31072958d331f",
+          "source": "correlated_event",
+          "description": "network_connection user=p.morales process=powershell.exe src=10.1.10.7 dst=10.1.2.30:443"
+        }
+      ],
+      "affected_assets": [
+        {
+          "hostname": "clin-ws-07",
+          "criticality": "MEDIUM",
+          "data_classification": "PHI",
+          "network_zone": "CLINICAL",
+          "role": "Clinical Workstation"
+        },
+        {
+          "hostname": "srv-ehr-01",
+          "criticality": "CRITICAL",
+          "data_classification": "PHI",
+          "network_zone": "DATA",
+          "role": "EHR Application Server"
+        },
+        {
+          "hostname": "vpn-gw-01",
+          "criticality": "HIGH",
+          "data_classification": "INFRASTRUCTURE",
+          "network_zone": "DMZ",
+          "role": "VPN Gateway"
+        }
+      ],
+      "iocs": {
+        "ips": [
+          "10.0.1.1",
+          "10.1.10.7",
+          "10.1.2.30"
+        ],
+        "domains": [],
+        "user_accounts": [
+          "p.morales"
+        ],
+        "process_names": [
+          "powershell.exe"
+        ],
+        "reputation": {}
+      },
+      "attack_techniques": [
+        "T1059.001",
+        "T1059.003",
+        "T1078"
+      ],
+      "recommended_containment": "disable_account",
+      "containment_rationale": "account p.morales both logged on and ran code",
+      "related_incidents": []
+    }
+  ]
+}
