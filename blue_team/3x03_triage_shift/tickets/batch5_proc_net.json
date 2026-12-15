@@ -1,0 +1,510 @@
+[
+  {
+    "ticket_id": "TKT-B5-8d94c6a1cf30",
+    "alert_id": "34b0842c-dbc0-5788-a239-0573a6594f48",
+    "alert_ref": "alert_00001",
+    "batch": 5,
+    "classification": "true_positive",
+    "justification": "IOC event_summary.dst_ip=198.51.100.73 is malicious (c2, beacon, https_tunnel; feeds isac-health, internal-hunt, threatfox): dst_ip=198.51.100.73 dst_host=external dst_port=443; asset.criticality=CRITICAL; IOC reputations=malicious; baseline violations=network.destinations lacks 198.51.100.73; network.ports lacks 443.",
+    "evidence_refs": [
+      "816c38a86b15b581d16184d23be29acf",
+      "b360cf9a991badafac70376c0fef41ff"
+    ],
+    "ioc_hits": [
+      {
+        "indicator": "198.51.100.73",
+        "matched_field": "event_summary.dst_ip",
+        "reputation": "malicious",
+        "categories": [
+          "c2",
+          "beacon",
+          "https_tunnel"
+        ],
+        "ioc_flag": true
+      }
+    ],
+    "attack_techniques": [
+      "T1071"
+    ],
+    "recommended_action": "escalate_tier2",
+    "analyst_time_seconds": 600,
+    "created_at": "2026-03-26T00:25:00Z",
+    "rule_id": "ab2971f0-7418-4e90-aa42-7a8f340fbe65",
+    "rule_file": "007_unknown_outbound_destination.yml",
+    "rule_title": "Outbound Connection to Destination Unknown for Host",
+    "rule_category": "network",
+    "hostname": "med-mri-02",
+    "priority_band": "medium",
+    "priority_score": 6.0,
+    "grouped": true,
+    "correlation_group": "incident_med-mri-02_2026-03-25T11:44:00Z",
+    "observed": {
+      "process_name": null,
+      "parent_process_name": null,
+      "command_line": null,
+      "dst_ip": "198.51.100.73",
+      "dst_host": null,
+      "dst_port": 443
+    }
+  },
+  {
+    "ticket_id": "TKT-B5-7284b048a527",
+    "alert_id": "bca0e64a-b21b-52c4-91a4-cc4aebd88e48",
+    "alert_ref": "alert_00002",
+    "batch": 5,
+    "classification": "true_positive",
+    "justification": "IOC event_summary.dst_ip=198.51.100.73 is malicious (c2, beacon, https_tunnel; feeds isac-health, internal-hunt, threatfox): dst_ip=198.51.100.73 dst_host=external dst_port=443; asset.criticality=CRITICAL; IOC reputations=malicious; baseline violations=network.destinations lacks 198.51.100.73; network.ports lacks 443.",
+    "evidence_refs": [
+      "816c38a86b15b581d16184d23be29acf",
+      "b360cf9a991badafac70376c0fef41ff"
+    ],
+    "ioc_hits": [
+      {
+        "indicator": "198.51.100.73",
+        "matched_field": "event_summary.dst_ip",
+        "reputation": "malicious",
+        "categories": [
+          "c2",
+          "beacon",
+          "https_tunnel"
+        ],
+        "ioc_flag": true
+      }
+    ],
+    "attack_techniques": [
+      "T1071.001"
+    ],
+    "recommended_action": "escalate_tier2",
+    "analyst_time_seconds": 600,
+    "created_at": "2026-03-26T00:35:00Z",
+    "rule_id": "3562834a-1fb4-4e3a-9cda-10b282bc12a8",
+    "rule_file": "012_medical_segment_egress.yml",
+    "rule_title": "Medical Device Segment Egress",
+    "rule_category": "network",
+    "hostname": "med-mri-02",
+    "priority_band": "medium",
+    "priority_score": 6.0,
+    "grouped": true,
+    "correlation_group": "incident_med-mri-02_2026-03-25T11:44:00Z",
+    "observed": {
+      "process_name": null,
+      "parent_process_name": null,
+      "command_line": null,
+      "dst_ip": "198.51.100.73",
+      "dst_host": null,
+      "dst_port": 443
+    }
+  },
+  {
+    "ticket_id": "TKT-B5-29c2f6c50bd2",
+    "alert_id": "8f195850-5c41-576f-bed5-7c401a319978",
+    "alert_ref": "alert_00003",
+    "batch": 5,
+    "classification": "true_positive",
+    "justification": "IOC event_summary.dst_ip=198.51.100.73 is malicious (c2, beacon, https_tunnel; feeds isac-health, internal-hunt, threatfox): dst_ip=198.51.100.73 dst_host=external dst_port=443; asset.criticality=CRITICAL; IOC reputations=malicious; baseline violations=network.destinations lacks 198.51.100.73; network.ports lacks 443.",
+    "evidence_refs": [
+      "61e510ae60fc16d0507f7c531d71727f"
+    ],
+    "ioc_hits": [
+      {
+        "indicator": "198.51.100.73",
+        "matched_field": "event_summary.dst_ip",
+        "reputation": "malicious",
+        "categories": [
+          "c2",
+          "beacon",
+          "https_tunnel"
+        ],
+        "ioc_flag": true
+      }
+    ],
+    "attack_techniques": [
+      "T1071"
+    ],
+    "recommended_action": "escalate_tier2",
+    "analyst_time_seconds": 600,
+    "created_at": "2026-03-26T00:45:00Z",
+    "rule_id": "ab2971f0-7418-4e90-aa42-7a8f340fbe65",
+    "rule_file": "007_unknown_outbound_destination.yml",
+    "rule_title": "Outbound Connection to Destination Unknown for Host",
+    "rule_category": "network",
+    "hostname": "med-mri-02",
+    "priority_band": "medium",
+    "priority_score": 6.0,
+    "grouped": true,
+    "correlation_group": "incident_med-mri-02_2026-03-25T11:56:00Z",
+    "observed": {
+      "process_name": null,
+      "parent_process_name": null,
+      "command_line": null,
+      "dst_ip": "198.51.100.73",
+      "dst_host": null,
+      "dst_port": 443
+    }
+  },
+  {
+    "ticket_id": "TKT-B5-f02c42d07389",
+    "alert_id": "b17a0d6d-5f96-5cee-a477-f5e790807a3f",
+    "alert_ref": "alert_00004",
+    "batch": 5,
+    "classification": "true_positive",
+    "justification": "IOC event_summary.dst_ip=198.51.100.73 is malicious (c2, beacon, https_tunnel; feeds isac-health, internal-hunt, threatfox): dst_ip=198.51.100.73 dst_host=external dst_port=443; asset.criticality=CRITICAL; IOC reputations=malicious; baseline violations=network.destinations lacks 198.51.100.73; network.ports lacks 443.",
+    "evidence_refs": [
+      "61e510ae60fc16d0507f7c531d71727f"
+    ],
+    "ioc_hits": [
+      {
+        "indicator": "198.51.100.73",
+        "matched_field": "event_summary.dst_ip",
+        "reputation": "malicious",
+        "categories": [
+          "c2",
+          "beacon",
+          "https_tunnel"
+        ],
+        "ioc_flag": true
+      }
+    ],
+    "attack_techniques": [
+      "T1071.001"
+    ],
+    "recommended_action": "escalate_tier2",
+    "analyst_time_seconds": 600,
+    "created_at": "2026-03-26T00:55:00Z",
+    "rule_id": "3562834a-1fb4-4e3a-9cda-10b282bc12a8",
+    "rule_file": "012_medical_segment_egress.yml",
+    "rule_title": "Medical Device Segment Egress",
+    "rule_category": "network",
+    "hostname": "med-mri-02",
+    "priority_band": "medium",
+    "priority_score": 6.0,
+    "grouped": true,
+    "correlation_group": "incident_med-mri-02_2026-03-25T11:56:00Z",
+    "observed": {
+      "process_name": null,
+      "parent_process_name": null,
+      "command_line": null,
+      "dst_ip": "198.51.100.73",
+      "dst_host": null,
+      "dst_port": 443
+    }
+  },
+  {
+    "ticket_id": "TKT-B5-4d045b6be72c",
+    "alert_id": "328eb63f-300c-581c-8677-73b287d130e5",
+    "alert_ref": "alert_00005",
+    "batch": 5,
+    "classification": "true_positive",
+    "justification": "IOC event_summary.dst_ip=198.51.100.73 is malicious (c2, beacon, https_tunnel; feeds isac-health, internal-hunt, threatfox): dst_ip=198.51.100.73 dst_host=external dst_port=443; asset.criticality=CRITICAL; IOC reputations=malicious; baseline violations=network.destinations lacks 198.51.100.73; network.ports lacks 443.",
+    "evidence_refs": [
+      "db54512f84c54bf27a9fba71dc5a1d99"
+    ],
+    "ioc_hits": [
+      {
+        "indicator": "198.51.100.73",
+        "matched_field": "event_summary.dst_ip",
+        "reputation": "malicious",
+        "categories": [
+          "c2",
+          "beacon",
+          "https_tunnel"
+        ],
+        "ioc_flag": true
+      }
+    ],
+    "attack_techniques": [
+      "T1071.001"
+    ],
+    "recommended_action": "escalate_tier2",
+    "analyst_time_seconds": 600,
+    "created_at": "2026-03-26T01:05:00Z",
+    "rule_id": "3562834a-1fb4-4e3a-9cda-10b282bc12a8",
+    "rule_file": "012_medical_segment_egress.yml",
+    "rule_title": "Medical Device Segment Egress",
+    "rule_category": "network",
+    "hostname": "med-mri-02",
+    "priority_band": "medium",
+    "priority_score": 6.0,
+    "grouped": true,
+    "correlation_group": "incident_med-mri-02_2026-03-25T12:08:00Z",
+    "observed": {
+      "process_name": null,
+      "parent_process_name": null,
+      "command_line": null,
+      "dst_ip": "198.51.100.73",
+      "dst_host": null,
+      "dst_port": 443
+    }
+  },
+  {
+    "ticket_id": "TKT-B5-4c01f9580dbe",
+    "alert_id": "9d4865ec-a3bb-5144-b15a-3d8a078ebe41",
+    "alert_ref": "alert_00006",
+    "batch": 5,
+    "classification": "true_positive",
+    "justification": "IOC event_summary.dst_ip=198.51.100.73 is malicious (c2, beacon, https_tunnel; feeds isac-health, internal-hunt, threatfox): dst_ip=198.51.100.73 dst_host=external dst_port=443; asset.criticality=CRITICAL; IOC reputations=malicious; baseline violations=network.destinations lacks 198.51.100.73; network.ports lacks 443.",
+    "evidence_refs": [
+      "db54512f84c54bf27a9fba71dc5a1d99"
+    ],
+    "ioc_hits": [
+      {
+        "indicator": "198.51.100.73",
+        "matched_field": "event_summary.dst_ip",
+        "reputation": "malicious",
+        "categories": [
+          "c2",
+          "beacon",
+          "https_tunnel"
+        ],
+        "ioc_flag": true
+      }
+    ],
+    "attack_techniques": [
+      "T1071"
+    ],
+    "recommended_action": "escalate_tier2",
+    "analyst_time_seconds": 600,
+    "created_at": "2026-03-26T01:15:00Z",
+    "rule_id": "ab2971f0-7418-4e90-aa42-7a8f340fbe65",
+    "rule_file": "007_unknown_outbound_destination.yml",
+    "rule_title": "Outbound Connection to Destination Unknown for Host",
+    "rule_category": "network",
+    "hostname": "med-mri-02",
+    "priority_band": "medium",
+    "priority_score": 6.0,
+    "grouped": true,
+    "correlation_group": "incident_med-mri-02_2026-03-25T12:08:00Z",
+    "observed": {
+      "process_name": null,
+      "parent_process_name": null,
+      "command_line": null,
+      "dst_ip": "198.51.100.73",
+      "dst_host": null,
+      "dst_port": 443
+    }
+  },
+  {
+    "ticket_id": "TKT-B5-8b5c4b2da9c3",
+    "alert_id": "15958907-99f9-54d9-8ed5-65632b24751e",
+    "alert_ref": "alert_00007",
+    "batch": 5,
+    "classification": "true_positive",
+    "justification": "IOC event_summary.dst_ip=198.51.100.73 is malicious (c2, beacon, https_tunnel; feeds isac-health, internal-hunt, threatfox): dst_ip=198.51.100.73 dst_host=external dst_port=443; asset.criticality=CRITICAL; IOC reputations=malicious; baseline violations=network.destinations lacks 198.51.100.73; network.ports lacks 443.",
+    "evidence_refs": [
+      "6f39b61fea814e4b71d4d2c901b4a74e"
+    ],
+    "ioc_hits": [
+      {
+        "indicator": "198.51.100.73",
+        "matched_field": "event_summary.dst_ip",
+        "reputation": "malicious",
+        "categories": [
+          "c2",
+          "beacon",
+          "https_tunnel"
+        ],
+        "ioc_flag": true
+      }
+    ],
+    "attack_techniques": [
+      "T1071.001"
+    ],
+    "recommended_action": "escalate_tier2",
+    "analyst_time_seconds": 600,
+    "created_at": "2026-03-26T01:25:00Z",
+    "rule_id": "3562834a-1fb4-4e3a-9cda-10b282bc12a8",
+    "rule_file": "012_medical_segment_egress.yml",
+    "rule_title": "Medical Device Segment Egress",
+    "rule_category": "network",
+    "hostname": "med-mri-02",
+    "priority_band": "medium",
+    "priority_score": 6.0,
+    "grouped": true,
+    "correlation_group": "incident_med-mri-02_2026-03-25T12:20:00Z",
+    "observed": {
+      "process_name": null,
+      "parent_process_name": null,
+      "command_line": null,
+      "dst_ip": "198.51.100.73",
+      "dst_host": null,
+      "dst_port": 443
+    }
+  },
+  {
+    "ticket_id": "TKT-B5-25f50ffb064f",
+    "alert_id": "c11d9b7b-fb68-543e-9445-33e93418dc3b",
+    "alert_ref": "alert_00008",
+    "batch": 5,
+    "classification": "true_positive",
+    "justification": "IOC event_summary.dst_ip=198.51.100.73 is malicious (c2, beacon, https_tunnel; feeds isac-health, internal-hunt, threatfox): dst_ip=198.51.100.73 dst_host=external dst_port=443; asset.criticality=CRITICAL; IOC reputations=malicious; baseline violations=network.destinations lacks 198.51.100.73; network.ports lacks 443.",
+    "evidence_refs": [
+      "6f39b61fea814e4b71d4d2c901b4a74e"
+    ],
+    "ioc_hits": [
+      {
+        "indicator": "198.51.100.73",
+        "matched_field": "event_summary.dst_ip",
+        "reputation": "malicious",
+        "categories": [
+          "c2",
+          "beacon",
+          "https_tunnel"
+        ],
+        "ioc_flag": true
+      }
+    ],
+    "attack_techniques": [
+      "T1071"
+    ],
+    "recommended_action": "escalate_tier2",
+    "analyst_time_seconds": 600,
+    "created_at": "2026-03-26T01:35:00Z",
+    "rule_id": "ab2971f0-7418-4e90-aa42-7a8f340fbe65",
+    "rule_file": "007_unknown_outbound_destination.yml",
+    "rule_title": "Outbound Connection to Destination Unknown for Host",
+    "rule_category": "network",
+    "hostname": "med-mri-02",
+    "priority_band": "medium",
+    "priority_score": 6.0,
+    "grouped": true,
+    "correlation_group": "incident_med-mri-02_2026-03-25T12:20:00Z",
+    "observed": {
+      "process_name": null,
+      "parent_process_name": null,
+      "command_line": null,
+      "dst_ip": "198.51.100.73",
+      "dst_host": null,
+      "dst_port": 443
+    }
+  },
+  {
+    "ticket_id": "TKT-B5-b9d3f9481669",
+    "alert_id": "18c97773-315f-5b75-8404-7d8a74a73284",
+    "alert_ref": "alert_00009",
+    "batch": 5,
+    "classification": "true_positive",
+    "justification": "IOC event_summary.dst_ip=198.51.100.73 is malicious (c2, beacon, https_tunnel; feeds isac-health, internal-hunt, threatfox): dst_ip=198.51.100.73 dst_host=external dst_port=443; asset.criticality=CRITICAL; IOC reputations=malicious; baseline violations=network.destinations lacks 198.51.100.73; network.ports lacks 443.",
+    "evidence_refs": [
+      "cde6d11fed19030068dd4b13bcf86888"
+    ],
+    "ioc_hits": [
+      {
+        "indicator": "198.51.100.73",
+        "matched_field": "event_summary.dst_ip",
+        "reputation": "malicious",
+        "categories": [
+          "c2",
+          "beacon",
+          "https_tunnel"
+        ],
+        "ioc_flag": true
+      }
+    ],
+    "attack_techniques": [
+      "T1071"
+    ],
+    "recommended_action": "escalate_tier2",
+    "analyst_time_seconds": 600,
+    "created_at": "2026-03-26T01:45:00Z",
+    "rule_id": "ab2971f0-7418-4e90-aa42-7a8f340fbe65",
+    "rule_file": "007_unknown_outbound_destination.yml",
+    "rule_title": "Outbound Connection to Destination Unknown for Host",
+    "rule_category": "network",
+    "hostname": "med-mri-02",
+    "priority_band": "medium",
+    "priority_score": 6.0,
+    "grouped": true,
+    "correlation_group": "incident_med-mri-02_2026-03-25T12:32:00Z",
+    "observed": {
+      "process_name": null,
+      "parent_process_name": null,
+      "command_line": null,
+      "dst_ip": "198.51.100.73",
+      "dst_host": null,
+      "dst_port": 443
+    }
+  },
+  {
+    "ticket_id": "TKT-B5-34edb8c19141",
+    "alert_id": "426c9a64-155d-5d02-bd72-65a7716e15f3",
+    "alert_ref": "alert_00010",
+    "batch": 5,
+    "classification": "true_positive",
+    "justification": "IOC event_summary.dst_ip=198.51.100.73 is malicious (c2, beacon, https_tunnel; feeds isac-health, internal-hunt, threatfox): dst_ip=198.51.100.73 dst_host=external dst_port=443; asset.criticality=CRITICAL; IOC reputations=malicious; baseline violations=network.destinations lacks 198.51.100.73; network.ports lacks 443.",
+    "evidence_refs": [
+      "cde6d11fed19030068dd4b13bcf86888"
+    ],
+    "ioc_hits": [
+      {
+        "indicator": "198.51.100.73",
+        "matched_field": "event_summary.dst_ip",
+        "reputation": "malicious",
+        "categories": [
+          "c2",
+          "beacon",
+          "https_tunnel"
+        ],
+        "ioc_flag": true
+      }
+    ],
+    "attack_techniques": [
+      "T1071.001"
+    ],
+    "recommended_action": "escalate_tier2",
+    "analyst_time_seconds": 600,
+    "created_at": "2026-03-26T01:55:00Z",
+    "rule_id": "3562834a-1fb4-4e3a-9cda-10b282bc12a8",
+    "rule_file": "012_medical_segment_egress.yml",
+    "rule_title": "Medical Device Segment Egress",
+    "rule_category": "network",
+    "hostname": "med-mri-02",
+    "priority_band": "medium",
+    "priority_score": 6.0,
+    "grouped": true,
+    "correlation_group": "incident_med-mri-02_2026-03-25T12:32:00Z",
+    "observed": {
+      "process_name": null,
+      "parent_process_name": null,
+      "command_line": null,
+      "dst_ip": "198.51.100.73",
+      "dst_host": null,
+      "dst_port": 443
+    }
+  },
+  {
+    "ticket_id": "TKT-B5-2fe4965e7139",
+    "alert_id": "46a07016-1510-5f4f-9099-9c6b51fe2c81",
+    "alert_ref": "alert_00011",
+    "batch": 5,
+    "classification": "true_positive",
+    "justification": "No conclusive branch; monitored. Checked process_name=powershell.exe parent_process_name=explorer.exe command_line='powershell.exe -ExecutionPolicy Bypass -File C:\\\\Temp\\\\export_records.ps1'; asset.criticality=MEDIUM; IOC reputations=none; baseline violations=process.expected lacks powershell.exe; process.parent_child_pairs lacks explorer.exe->powershell.exe.",
+    "evidence_refs": [
+      "16fcd5ddc0ece251ec47fedafbab7d23"
+    ],
+    "ioc_hits": [],
+    "attack_techniques": [
+      "T1059.001",
+      "T1059.003"
+    ],
+    "recommended_action": "monitor",
+    "analyst_time_seconds": 600,
+    "created_at": "2026-03-26T02:05:00Z",
+    "rule_id": "d3d40e4b-24a1-434f-b1ba-f2ce0de7d525",
+    "rule_file": "003_interpreter_abuse.yml",
+    "rule_title": "Command Interpreter Spawned by Unusual Parent Process",
+    "rule_category": "process",
+    "hostname": "clin-ws-07",
+    "priority_band": "medium",
+    "priority_score": 5.334,
+    "grouped": true,
+    "correlation_group": "incident_clin-ws-07_2026-03-25T02:17:00Z",
+    "observed": {
+      "process_name": "powershell.exe",
+      "parent_process_name": "explorer.exe",
+      "command_line": "powershell.exe -ExecutionPolicy Bypass -File C:\\Temp\\export_records.ps1",
+      "dst_ip": null,
+      "dst_host": null,
+      "dst_port": null
+    }
+  }
+]
