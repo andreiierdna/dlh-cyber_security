@@ -1,0 +1,2868 @@
+[
+  {
+    "alert_id": "34b0842c-dbc0-5788-a239-0573a6594f48",
+    "generated_at": "2026-03-26T00:00:00Z",
+    "rule_id": "ab2971f0-7418-4e90-aa42-7a8f340fbe65",
+    "rule_file": "007_unknown_outbound_destination.yml",
+    "rule_title": "Outbound Connection to Destination Unknown for Host",
+    "rule_level": "medium",
+    "priority_score": 6.0,
+    "event_ref": {
+      "record_id": "816c38a86b15b581d16184d23be29acf",
+      "source": "data/normalized_events.json"
+    },
+    "event_summary": {
+      "timestamp": "2026-03-25T11:44:00Z",
+      "hostname": "med-mri-02",
+      "user": null,
+      "src_ip": "10.2.3.2",
+      "dst_ip": "198.51.100.73",
+      "process_name": null,
+      "canonical_label": "network_connection_outbound",
+      "event_category": "network"
+    },
+    "asset_context": {
+      "hostname": "med-mri-02",
+      "ip": "10.2.3.2",
+      "site": "NORTH",
+      "zone": "MEDICAL_IOT",
+      "role": "MRI Scanner Gateway",
+      "os": "Embedded Linux (vendor managed)",
+      "criticality": "CRITICAL",
+      "data_classification": "PHI",
+      "owner": "robert.kim"
+    },
+    "attack_techniques": [
+      "T1071"
+    ],
+    "status": "new",
+    "evidence_hash": "e4f37103a7300bc285539dbd3da7e2f02ff4d04dfdb1430525e3cf31df0a4068",
+    "duplicate_count": 1,
+    "merged_event_refs": [
+      "b360cf9a991badafac70376c0fef41ff"
+    ],
+    "queue_rank": 1,
+    "alert_ref": "alert_00001",
+    "priority_band": "medium",
+    "rule_category": "network",
+    "rule_tags": [
+      "attack.command_and_control",
+      "attack.t1071"
+    ],
+    "asset": {
+      "hostname": "med-mri-02",
+      "ip": "10.2.3.2",
+      "site": "NORTH",
+      "zone": "MEDICAL_IOT",
+      "role": "MRI Scanner Gateway",
+      "os": "Embedded Linux (vendor managed)",
+      "criticality": "CRITICAL",
+      "data_classification": "PHI",
+      "owner": "robert.kim",
+      "services": [
+        "DICOM SCP",
+        "Vendor Agent"
+      ],
+      "notes": "GE MRI. Vendor-managed firmware. Limited patching.",
+      "network_zone": "MEDICAL_IOT",
+      "regulated": true
+    },
+    "baseline_host_profile": {
+      "hostname": "med-mri-02",
+      "in_baseline": false,
+      "auth": {
+        "counts": null,
+        "logon_source_zones": {},
+        "max_failures_1h": null,
+        "max_failures_1h_window": 10
+      },
+      "process": {
+        "expected": [],
+        "parent_child_pairs": []
+      },
+      "network": {
+        "destinations": [],
+        "ports": [],
+        "hourly_outbound": null
+      },
+      "file": {
+        "paths": []
+      },
+      "relevant_category": "network"
+    },
+    "baseline_deviation": {
+      "violated": true,
+      "checks": [
+        {
+          "field": "network.destinations",
+          "value": "198.51.100.73",
+          "baseline_size": 0,
+          "violated": true
+        },
+        {
+          "field": "network.ports",
+          "value": 443,
+          "baseline_size": 0,
+          "violated": true
+        }
+      ]
+    },
+    "event_record": {
+      "record_id": "816c38a86b15b581d16184d23be29acf",
+      "timestamp": "2026-03-25T11:44:00Z",
+      "timestamp_raw": "1774439040",
+      "hostname": null,
+      "source_type": "firewall",
+      "source_origin": "evidence_pack",
+      "source_file": "network/firewall.csv",
+      "event_category": "network",
+      "event_action": "firewall_allow",
+      "event_outcome": "success",
+      "action": "ALLOW",
+      "severity": "info",
+      "event_id": null,
+      "channel": null,
+      "audit_type": null,
+      "user": null,
+      "user_domain": null,
+      "target_user": null,
+      "logon_type": null,
+      "process_name": null,
+      "process_id": null,
+      "parent_process_name": null,
+      "command_line": null,
+      "file_path": null,
+      "src_ip": "10.2.3.2",
+      "src_port": 49290,
+      "dst_ip": "198.51.100.73",
+      "dst_port": 443,
+      "protocol": "tcp",
+      "bytes_in": 1224,
+      "bytes_out": 10116,
+      "bytes_total": 11340,
+      "duration_seconds": null,
+      "rule_id": "permit_vendor_update",
+      "signature": null,
+      "asset": null,
+      "src_zone": "MEDICAL_IOT",
+      "dst_zone": "INTERNET",
+      "tags": [],
+      "source_fields": {
+        "interface": "lan_medical"
+      },
+      "raw_message": "1774439040,10.2.3.2,49290,198.51.100.73,443,TCP,ALLOW,lan_medical,permit_vendor_update,1224,10116",
+      "correlated_events": []
+    },
+    "ioc_hits": [
+      {
+        "indicator": "198.51.100.73",
+        "matched_field": "event_summary.dst_ip",
+        "reputation": "malicious",
+        "categories": [
+          "c2",
+          "beacon",
+          "https_tunnel"
+        ],
+        "first_seen": "2026-02-01T00:00:00Z",
+        "last_seen": "2026-03-25T12:32:17Z",
+        "geolocation": {
+          "country": "NL",
+          "city": "Amsterdam",
+          "asn": "AS206238"
+        },
+        "source_feeds": [
+          "isac-health",
+          "internal-hunt",
+          "threatfox"
+        ],
+        "threat_actor": "HC-RED7-CANDIDATE",
+        "notes": "C2 beacon observed from med-mri-02 (medical segment egress). Matches HC-RED7 IOC cluster.",
+        "ioc_flag": true
+      }
+    ],
+    "correlation_group": "incident_med-mri-02_2026-03-25T11:44:00Z",
+    "correlation_group_size": 2,
+    "grouped": true
+  },
+  {
+    "alert_id": "bca0e64a-b21b-52c4-91a4-cc4aebd88e48",
+    "generated_at": "2026-03-26T00:00:00Z",
+    "rule_id": "3562834a-1fb4-4e3a-9cda-10b282bc12a8",
+    "rule_file": "012_medical_segment_egress.yml",
+    "rule_title": "Medical Device Segment Egress",
+    "rule_level": "critical",
+    "priority_score": 6.0,
+    "event_ref": {
+      "record_id": "816c38a86b15b581d16184d23be29acf",
+      "source": "data/normalized_events.json"
+    },
+    "event_summary": {
+      "timestamp": "2026-03-25T11:44:00Z",
+      "hostname": "med-mri-02",
+      "user": null,
+      "src_ip": "10.2.3.2",
+      "dst_ip": "198.51.100.73",
+      "process_name": null,
+      "canonical_label": "network_connection_outbound",
+      "event_category": "network"
+    },
+    "asset_context": {
+      "hostname": "med-mri-02",
+      "ip": "10.2.3.2",
+      "site": "NORTH",
+      "zone": "MEDICAL_IOT",
+      "role": "MRI Scanner Gateway",
+      "os": "Embedded Linux (vendor managed)",
+      "criticality": "CRITICAL",
+      "data_classification": "PHI",
+      "owner": "robert.kim"
+    },
+    "attack_techniques": [
+      "T1071.001"
+    ],
+    "status": "new",
+    "evidence_hash": "e4f37103a7300bc285539dbd3da7e2f02ff4d04dfdb1430525e3cf31df0a4068",
+    "duplicate_count": 1,
+    "merged_event_refs": [
+      "b360cf9a991badafac70376c0fef41ff"
+    ],
+    "queue_rank": 2,
+    "alert_ref": "alert_00002",
+    "priority_band": "medium",
+    "rule_category": "network",
+    "rule_tags": [
+      "attack.command_and_control",
+      "attack.t1071.001"
+    ],
+    "asset": {
+      "hostname": "med-mri-02",
+      "ip": "10.2.3.2",
+      "site": "NORTH",
+      "zone": "MEDICAL_IOT",
+      "role": "MRI Scanner Gateway",
+      "os": "Embedded Linux (vendor managed)",
+      "criticality": "CRITICAL",
+      "data_classification": "PHI",
+      "owner": "robert.kim",
+      "services": [
+        "DICOM SCP",
+        "Vendor Agent"
+      ],
+      "notes": "GE MRI. Vendor-managed firmware. Limited patching.",
+      "network_zone": "MEDICAL_IOT",
+      "regulated": true
+    },
+    "baseline_host_profile": {
+      "hostname": "med-mri-02",
+      "in_baseline": false,
+      "auth": {
+        "counts": null,
+        "logon_source_zones": {},
+        "max_failures_1h": null,
+        "max_failures_1h_window": 10
+      },
+      "process": {
+        "expected": [],
+        "parent_child_pairs": []
+      },
+      "network": {
+        "destinations": [],
+        "ports": [],
+        "hourly_outbound": null
+      },
+      "file": {
+        "paths": []
+      },
+      "relevant_category": "network"
+    },
+    "baseline_deviation": {
+      "violated": true,
+      "checks": [
+        {
+          "field": "network.destinations",
+          "value": "198.51.100.73",
+          "baseline_size": 0,
+          "violated": true
+        },
+        {
+          "field": "network.ports",
+          "value": 443,
+          "baseline_size": 0,
+          "violated": true
+        }
+      ]
+    },
+    "event_record": {
+      "record_id": "816c38a86b15b581d16184d23be29acf",
+      "timestamp": "2026-03-25T11:44:00Z",
+      "timestamp_raw": "1774439040",
+      "hostname": null,
+      "source_type": "firewall",
+      "source_origin": "evidence_pack",
+      "source_file": "network/firewall.csv",
+      "event_category": "network",
+      "event_action": "firewall_allow",
+      "event_outcome": "success",
+      "action": "ALLOW",
+      "severity": "info",
+      "event_id": null,
+      "channel": null,
+      "audit_type": null,
+      "user": null,
+      "user_domain": null,
+      "target_user": null,
+      "logon_type": null,
+      "process_name": null,
+      "process_id": null,
+      "parent_process_name": null,
+      "command_line": null,
+      "file_path": null,
+      "src_ip": "10.2.3.2",
+      "src_port": 49290,
+      "dst_ip": "198.51.100.73",
+      "dst_port": 443,
+      "protocol": "tcp",
+      "bytes_in": 1224,
+      "bytes_out": 10116,
+      "bytes_total": 11340,
+      "duration_seconds": null,
+      "rule_id": "permit_vendor_update",
+      "signature": null,
+      "asset": null,
+      "src_zone": "MEDICAL_IOT",
+      "dst_zone": "INTERNET",
+      "tags": [],
+      "source_fields": {
+        "interface": "lan_medical"
+      },
+      "raw_message": "1774439040,10.2.3.2,49290,198.51.100.73,443,TCP,ALLOW,lan_medical,permit_vendor_update,1224,10116",
+      "correlated_events": []
+    },
+    "ioc_hits": [
+      {
+        "indicator": "198.51.100.73",
+        "matched_field": "event_summary.dst_ip",
+        "reputation": "malicious",
+        "categories": [
+          "c2",
+          "beacon",
+          "https_tunnel"
+        ],
+        "first_seen": "2026-02-01T00:00:00Z",
+        "last_seen": "2026-03-25T12:32:17Z",
+        "geolocation": {
+          "country": "NL",
+          "city": "Amsterdam",
+          "asn": "AS206238"
+        },
+        "source_feeds": [
+          "isac-health",
+          "internal-hunt",
+          "threatfox"
+        ],
+        "threat_actor": "HC-RED7-CANDIDATE",
+        "notes": "C2 beacon observed from med-mri-02 (medical segment egress). Matches HC-RED7 IOC cluster.",
+        "ioc_flag": true
+      }
+    ],
+    "correlation_group": "incident_med-mri-02_2026-03-25T11:44:00Z",
+    "correlation_group_size": 2,
+    "grouped": true
+  },
+  {
+    "alert_id": "8f195850-5c41-576f-bed5-7c401a319978",
+    "generated_at": "2026-03-26T00:00:00Z",
+    "rule_id": "ab2971f0-7418-4e90-aa42-7a8f340fbe65",
+    "rule_file": "007_unknown_outbound_destination.yml",
+    "rule_title": "Outbound Connection to Destination Unknown for Host",
+    "rule_level": "medium",
+    "priority_score": 6.0,
+    "event_ref": {
+      "record_id": "61e510ae60fc16d0507f7c531d71727f",
+      "source": "data/normalized_events.json"
+    },
+    "event_summary": {
+      "timestamp": "2026-03-25T11:56:00Z",
+      "hostname": "med-mri-02",
+      "user": null,
+      "src_ip": "10.2.3.2",
+      "dst_ip": "198.51.100.73",
+      "process_name": null,
+      "canonical_label": "network_connection_outbound",
+      "event_category": "network"
+    },
+    "asset_context": {
+      "hostname": "med-mri-02",
+      "ip": "10.2.3.2",
+      "site": "NORTH",
+      "zone": "MEDICAL_IOT",
+      "role": "MRI Scanner Gateway",
+      "os": "Embedded Linux (vendor managed)",
+      "criticality": "CRITICAL",
+      "data_classification": "PHI",
+      "owner": "robert.kim"
+    },
+    "attack_techniques": [
+      "T1071"
+    ],
+    "status": "new",
+    "evidence_hash": "71f969e0d261400129f56b3a729e062cf882f87ac09d2dc03c2b862184659312",
+    "duplicate_count": 0,
+    "merged_event_refs": [],
+    "queue_rank": 3,
+    "alert_ref": "alert_00003",
+    "priority_band": "medium",
+    "rule_category": "network",
+    "rule_tags": [
+      "attack.command_and_control",
+      "attack.t1071"
+    ],
+    "asset": {
+      "hostname": "med-mri-02",
+      "ip": "10.2.3.2",
+      "site": "NORTH",
+      "zone": "MEDICAL_IOT",
+      "role": "MRI Scanner Gateway",
+      "os": "Embedded Linux (vendor managed)",
+      "criticality": "CRITICAL",
+      "data_classification": "PHI",
+      "owner": "robert.kim",
+      "services": [
+        "DICOM SCP",
+        "Vendor Agent"
+      ],
+      "notes": "GE MRI. Vendor-managed firmware. Limited patching.",
+      "network_zone": "MEDICAL_IOT",
+      "regulated": true
+    },
+    "baseline_host_profile": {
+      "hostname": "med-mri-02",
+      "in_baseline": false,
+      "auth": {
+        "counts": null,
+        "logon_source_zones": {},
+        "max_failures_1h": null,
+        "max_failures_1h_window": 10
+      },
+      "process": {
+        "expected": [],
+        "parent_child_pairs": []
+      },
+      "network": {
+        "destinations": [],
+        "ports": [],
+        "hourly_outbound": null
+      },
+      "file": {
+        "paths": []
+      },
+      "relevant_category": "network"
+    },
+    "baseline_deviation": {
+      "violated": true,
+      "checks": [
+        {
+          "field": "network.destinations",
+          "value": "198.51.100.73",
+          "baseline_size": 0,
+          "violated": true
+        },
+        {
+          "field": "network.ports",
+          "value": 443,
+          "baseline_size": 0,
+          "violated": true
+        }
+      ]
+    },
+    "event_record": {
+      "record_id": "61e510ae60fc16d0507f7c531d71727f",
+      "timestamp": "2026-03-25T11:56:00Z",
+      "timestamp_raw": "1774439760",
+      "hostname": null,
+      "source_type": "firewall",
+      "source_origin": "evidence_pack",
+      "source_file": "network/firewall.csv",
+      "event_category": "network",
+      "event_action": "firewall_allow",
+      "event_outcome": "success",
+      "action": "ALLOW",
+      "severity": "info",
+      "event_id": null,
+      "channel": null,
+      "audit_type": null,
+      "user": null,
+      "user_domain": null,
+      "target_user": null,
+      "logon_type": null,
+      "process_name": null,
+      "process_id": null,
+      "parent_process_name": null,
+      "command_line": null,
+      "file_path": null,
+      "src_ip": "10.2.3.2",
+      "src_port": 59253,
+      "dst_ip": "198.51.100.73",
+      "dst_port": 443,
+      "protocol": "tcp",
+      "bytes_in": 1006,
+      "bytes_out": 26315,
+      "bytes_total": 27321,
+      "duration_seconds": null,
+      "rule_id": "permit_vendor_update",
+      "signature": null,
+      "asset": null,
+      "src_zone": "MEDICAL_IOT",
+      "dst_zone": "INTERNET",
+      "tags": [],
+      "source_fields": {
+        "interface": "lan_medical"
+      },
+      "raw_message": "1774439760,10.2.3.2,59253,198.51.100.73,443,TCP,ALLOW,lan_medical,permit_vendor_update,1006,26315",
+      "correlated_events": []
+    },
+    "ioc_hits": [
+      {
+        "indicator": "198.51.100.73",
+        "matched_field": "event_summary.dst_ip",
+        "reputation": "malicious",
+        "categories": [
+          "c2",
+          "beacon",
+          "https_tunnel"
+        ],
+        "first_seen": "2026-02-01T00:00:00Z",
+        "last_seen": "2026-03-25T12:32:17Z",
+        "geolocation": {
+          "country": "NL",
+          "city": "Amsterdam",
+          "asn": "AS206238"
+        },
+        "source_feeds": [
+          "isac-health",
+          "internal-hunt",
+          "threatfox"
+        ],
+        "threat_actor": "HC-RED7-CANDIDATE",
+        "notes": "C2 beacon observed from med-mri-02 (medical segment egress). Matches HC-RED7 IOC cluster.",
+        "ioc_flag": true
+      }
+    ],
+    "correlation_group": "incident_med-mri-02_2026-03-25T11:56:00Z",
+    "correlation_group_size": 2,
+    "grouped": true
+  },
+  {
+    "alert_id": "b17a0d6d-5f96-5cee-a477-f5e790807a3f",
+    "generated_at": "2026-03-26T00:00:00Z",
+    "rule_id": "3562834a-1fb4-4e3a-9cda-10b282bc12a8",
+    "rule_file": "012_medical_segment_egress.yml",
+    "rule_title": "Medical Device Segment Egress",
+    "rule_level": "critical",
+    "priority_score": 6.0,
+    "event_ref": {
+      "record_id": "61e510ae60fc16d0507f7c531d71727f",
+      "source": "data/normalized_events.json"
+    },
+    "event_summary": {
+      "timestamp": "2026-03-25T11:56:00Z",
+      "hostname": "med-mri-02",
+      "user": null,
+      "src_ip": "10.2.3.2",
+      "dst_ip": "198.51.100.73",
+      "process_name": null,
+      "canonical_label": "network_connection_outbound",
+      "event_category": "network"
+    },
+    "asset_context": {
+      "hostname": "med-mri-02",
+      "ip": "10.2.3.2",
+      "site": "NORTH",
+      "zone": "MEDICAL_IOT",
+      "role": "MRI Scanner Gateway",
+      "os": "Embedded Linux (vendor managed)",
+      "criticality": "CRITICAL",
+      "data_classification": "PHI",
+      "owner": "robert.kim"
+    },
+    "attack_techniques": [
+      "T1071.001"
+    ],
+    "status": "new",
+    "evidence_hash": "71f969e0d261400129f56b3a729e062cf882f87ac09d2dc03c2b862184659312",
+    "duplicate_count": 0,
+    "merged_event_refs": [],
+    "queue_rank": 4,
+    "alert_ref": "alert_00004",
+    "priority_band": "medium",
+    "rule_category": "network",
+    "rule_tags": [
+      "attack.command_and_control",
+      "attack.t1071.001"
+    ],
+    "asset": {
+      "hostname": "med-mri-02",
+      "ip": "10.2.3.2",
+      "site": "NORTH",
+      "zone": "MEDICAL_IOT",
+      "role": "MRI Scanner Gateway",
+      "os": "Embedded Linux (vendor managed)",
+      "criticality": "CRITICAL",
+      "data_classification": "PHI",
+      "owner": "robert.kim",
+      "services": [
+        "DICOM SCP",
+        "Vendor Agent"
+      ],
+      "notes": "GE MRI. Vendor-managed firmware. Limited patching.",
+      "network_zone": "MEDICAL_IOT",
+      "regulated": true
+    },
+    "baseline_host_profile": {
+      "hostname": "med-mri-02",
+      "in_baseline": false,
+      "auth": {
+        "counts": null,
+        "logon_source_zones": {},
+        "max_failures_1h": null,
+        "max_failures_1h_window": 10
+      },
+      "process": {
+        "expected": [],
+        "parent_child_pairs": []
+      },
+      "network": {
+        "destinations": [],
+        "ports": [],
+        "hourly_outbound": null
+      },
+      "file": {
+        "paths": []
+      },
+      "relevant_category": "network"
+    },
+    "baseline_deviation": {
+      "violated": true,
+      "checks": [
+        {
+          "field": "network.destinations",
+          "value": "198.51.100.73",
+          "baseline_size": 0,
+          "violated": true
+        },
+        {
+          "field": "network.ports",
+          "value": 443,
+          "baseline_size": 0,
+          "violated": true
+        }
+      ]
+    },
+    "event_record": {
+      "record_id": "61e510ae60fc16d0507f7c531d71727f",
+      "timestamp": "2026-03-25T11:56:00Z",
+      "timestamp_raw": "1774439760",
+      "hostname": null,
+      "source_type": "firewall",
+      "source_origin": "evidence_pack",
+      "source_file": "network/firewall.csv",
+      "event_category": "network",
+      "event_action": "firewall_allow",
+      "event_outcome": "success",
+      "action": "ALLOW",
+      "severity": "info",
+      "event_id": null,
+      "channel": null,
+      "audit_type": null,
+      "user": null,
+      "user_domain": null,
+      "target_user": null,
+      "logon_type": null,
+      "process_name": null,
+      "process_id": null,
+      "parent_process_name": null,
+      "command_line": null,
+      "file_path": null,
+      "src_ip": "10.2.3.2",
+      "src_port": 59253,
+      "dst_ip": "198.51.100.73",
+      "dst_port": 443,
+      "protocol": "tcp",
+      "bytes_in": 1006,
+      "bytes_out": 26315,
+      "bytes_total": 27321,
+      "duration_seconds": null,
+      "rule_id": "permit_vendor_update",
+      "signature": null,
+      "asset": null,
+      "src_zone": "MEDICAL_IOT",
+      "dst_zone": "INTERNET",
+      "tags": [],
+      "source_fields": {
+        "interface": "lan_medical"
+      },
+      "raw_message": "1774439760,10.2.3.2,59253,198.51.100.73,443,TCP,ALLOW,lan_medical,permit_vendor_update,1006,26315",
+      "correlated_events": []
+    },
+    "ioc_hits": [
+      {
+        "indicator": "198.51.100.73",
+        "matched_field": "event_summary.dst_ip",
+        "reputation": "malicious",
+        "categories": [
+          "c2",
+          "beacon",
+          "https_tunnel"
+        ],
+        "first_seen": "2026-02-01T00:00:00Z",
+        "last_seen": "2026-03-25T12:32:17Z",
+        "geolocation": {
+          "country": "NL",
+          "city": "Amsterdam",
+          "asn": "AS206238"
+        },
+        "source_feeds": [
+          "isac-health",
+          "internal-hunt",
+          "threatfox"
+        ],
+        "threat_actor": "HC-RED7-CANDIDATE",
+        "notes": "C2 beacon observed from med-mri-02 (medical segment egress). Matches HC-RED7 IOC cluster.",
+        "ioc_flag": true
+      }
+    ],
+    "correlation_group": "incident_med-mri-02_2026-03-25T11:56:00Z",
+    "correlation_group_size": 2,
+    "grouped": true
+  },
+  {
+    "alert_id": "328eb63f-300c-581c-8677-73b287d130e5",
+    "generated_at": "2026-03-26T00:00:00Z",
+    "rule_id": "3562834a-1fb4-4e3a-9cda-10b282bc12a8",
+    "rule_file": "012_medical_segment_egress.yml",
+    "rule_title": "Medical Device Segment Egress",
+    "rule_level": "critical",
+    "priority_score": 6.0,
+    "event_ref": {
+      "record_id": "db54512f84c54bf27a9fba71dc5a1d99",
+      "source": "data/normalized_events.json"
+    },
+    "event_summary": {
+      "timestamp": "2026-03-25T12:08:00Z",
+      "hostname": "med-mri-02",
+      "user": null,
+      "src_ip": "10.2.3.2",
+      "dst_ip": "198.51.100.73",
+      "process_name": null,
+      "canonical_label": "network_connection_outbound",
+      "event_category": "network"
+    },
+    "asset_context": {
+      "hostname": "med-mri-02",
+      "ip": "10.2.3.2",
+      "site": "NORTH",
+      "zone": "MEDICAL_IOT",
+      "role": "MRI Scanner Gateway",
+      "os": "Embedded Linux (vendor managed)",
+      "criticality": "CRITICAL",
+      "data_classification": "PHI",
+      "owner": "robert.kim"
+    },
+    "attack_techniques": [
+      "T1071.001"
+    ],
+    "status": "new",
+    "evidence_hash": "dcf205e83b6097007e7d8683ee8ab8b75acb3b42c976381a7a075b85dc182bdb",
+    "duplicate_count": 0,
+    "merged_event_refs": [],
+    "queue_rank": 5,
+    "alert_ref": "alert_00005",
+    "priority_band": "medium",
+    "rule_category": "network",
+    "rule_tags": [
+      "attack.command_and_control",
+      "attack.t1071.001"
+    ],
+    "asset": {
+      "hostname": "med-mri-02",
+      "ip": "10.2.3.2",
+      "site": "NORTH",
+      "zone": "MEDICAL_IOT",
+      "role": "MRI Scanner Gateway",
+      "os": "Embedded Linux (vendor managed)",
+      "criticality": "CRITICAL",
+      "data_classification": "PHI",
+      "owner": "robert.kim",
+      "services": [
+        "DICOM SCP",
+        "Vendor Agent"
+      ],
+      "notes": "GE MRI. Vendor-managed firmware. Limited patching.",
+      "network_zone": "MEDICAL_IOT",
+      "regulated": true
+    },
+    "baseline_host_profile": {
+      "hostname": "med-mri-02",
+      "in_baseline": false,
+      "auth": {
+        "counts": null,
+        "logon_source_zones": {},
+        "max_failures_1h": null,
+        "max_failures_1h_window": 10
+      },
+      "process": {
+        "expected": [],
+        "parent_child_pairs": []
+      },
+      "network": {
+        "destinations": [],
+        "ports": [],
+        "hourly_outbound": null
+      },
+      "file": {
+        "paths": []
+      },
+      "relevant_category": "network"
+    },
+    "baseline_deviation": {
+      "violated": true,
+      "checks": [
+        {
+          "field": "network.destinations",
+          "value": "198.51.100.73",
+          "baseline_size": 0,
+          "violated": true
+        },
+        {
+          "field": "network.ports",
+          "value": 443,
+          "baseline_size": 0,
+          "violated": true
+        }
+      ]
+    },
+    "event_record": {
+      "record_id": "db54512f84c54bf27a9fba71dc5a1d99",
+      "timestamp": "2026-03-25T12:08:00Z",
+      "timestamp_raw": "1774440480",
+      "hostname": null,
+      "source_type": "firewall",
+      "source_origin": "evidence_pack",
+      "source_file": "network/firewall.csv",
+      "event_category": "network",
+      "event_action": "firewall_allow",
+      "event_outcome": "success",
+      "action": "ALLOW",
+      "severity": "info",
+      "event_id": null,
+      "channel": null,
+      "audit_type": null,
+      "user": null,
+      "user_domain": null,
+      "target_user": null,
+      "logon_type": null,
+      "process_name": null,
+      "process_id": null,
+      "parent_process_name": null,
+      "command_line": null,
+      "file_path": null,
+      "src_ip": "10.2.3.2",
+      "src_port": 44100,
+      "dst_ip": "198.51.100.73",
+      "dst_port": 443,
+      "protocol": "tcp",
+      "bytes_in": 1252,
+      "bytes_out": 28015,
+      "bytes_total": 29267,
+      "duration_seconds": null,
+      "rule_id": "permit_vendor_update",
+      "signature": null,
+      "asset": null,
+      "src_zone": "MEDICAL_IOT",
+      "dst_zone": "INTERNET",
+      "tags": [],
+      "source_fields": {
+        "interface": "lan_medical"
+      },
+      "raw_message": "1774440480,10.2.3.2,44100,198.51.100.73,443,TCP,ALLOW,lan_medical,permit_vendor_update,1252,28015",
+      "correlated_events": []
+    },
+    "ioc_hits": [
+      {
+        "indicator": "198.51.100.73",
+        "matched_field": "event_summary.dst_ip",
+        "reputation": "malicious",
+        "categories": [
+          "c2",
+          "beacon",
+          "https_tunnel"
+        ],
+        "first_seen": "2026-02-01T00:00:00Z",
+        "last_seen": "2026-03-25T12:32:17Z",
+        "geolocation": {
+          "country": "NL",
+          "city": "Amsterdam",
+          "asn": "AS206238"
+        },
+        "source_feeds": [
+          "isac-health",
+          "internal-hunt",
+          "threatfox"
+        ],
+        "threat_actor": "HC-RED7-CANDIDATE",
+        "notes": "C2 beacon observed from med-mri-02 (medical segment egress). Matches HC-RED7 IOC cluster.",
+        "ioc_flag": true
+      }
+    ],
+    "correlation_group": "incident_med-mri-02_2026-03-25T12:08:00Z",
+    "correlation_group_size": 2,
+    "grouped": true
+  },
+  {
+    "alert_id": "9d4865ec-a3bb-5144-b15a-3d8a078ebe41",
+    "generated_at": "2026-03-26T00:00:00Z",
+    "rule_id": "ab2971f0-7418-4e90-aa42-7a8f340fbe65",
+    "rule_file": "007_unknown_outbound_destination.yml",
+    "rule_title": "Outbound Connection to Destination Unknown for Host",
+    "rule_level": "medium",
+    "priority_score": 6.0,
+    "event_ref": {
+      "record_id": "db54512f84c54bf27a9fba71dc5a1d99",
+      "source": "data/normalized_events.json"
+    },
+    "event_summary": {
+      "timestamp": "2026-03-25T12:08:00Z",
+      "hostname": "med-mri-02",
+      "user": null,
+      "src_ip": "10.2.3.2",
+      "dst_ip": "198.51.100.73",
+      "process_name": null,
+      "canonical_label": "network_connection_outbound",
+      "event_category": "network"
+    },
+    "asset_context": {
+      "hostname": "med-mri-02",
+      "ip": "10.2.3.2",
+      "site": "NORTH",
+      "zone": "MEDICAL_IOT",
+      "role": "MRI Scanner Gateway",
+      "os": "Embedded Linux (vendor managed)",
+      "criticality": "CRITICAL",
+      "data_classification": "PHI",
+      "owner": "robert.kim"
+    },
+    "attack_techniques": [
+      "T1071"
+    ],
+    "status": "new",
+    "evidence_hash": "dcf205e83b6097007e7d8683ee8ab8b75acb3b42c976381a7a075b85dc182bdb",
+    "duplicate_count": 0,
+    "merged_event_refs": [],
+    "queue_rank": 6,
+    "alert_ref": "alert_00006",
+    "priority_band": "medium",
+    "rule_category": "network",
+    "rule_tags": [
+      "attack.command_and_control",
+      "attack.t1071"
+    ],
+    "asset": {
+      "hostname": "med-mri-02",
+      "ip": "10.2.3.2",
+      "site": "NORTH",
+      "zone": "MEDICAL_IOT",
+      "role": "MRI Scanner Gateway",
+      "os": "Embedded Linux (vendor managed)",
+      "criticality": "CRITICAL",
+      "data_classification": "PHI",
+      "owner": "robert.kim",
+      "services": [
+        "DICOM SCP",
+        "Vendor Agent"
+      ],
+      "notes": "GE MRI. Vendor-managed firmware. Limited patching.",
+      "network_zone": "MEDICAL_IOT",
+      "regulated": true
+    },
+    "baseline_host_profile": {
+      "hostname": "med-mri-02",
+      "in_baseline": false,
+      "auth": {
+        "counts": null,
+        "logon_source_zones": {},
+        "max_failures_1h": null,
+        "max_failures_1h_window": 10
+      },
+      "process": {
+        "expected": [],
+        "parent_child_pairs": []
+      },
+      "network": {
+        "destinations": [],
+        "ports": [],
+        "hourly_outbound": null
+      },
+      "file": {
+        "paths": []
+      },
+      "relevant_category": "network"
+    },
+    "baseline_deviation": {
+      "violated": true,
+      "checks": [
+        {
+          "field": "network.destinations",
+          "value": "198.51.100.73",
+          "baseline_size": 0,
+          "violated": true
+        },
+        {
+          "field": "network.ports",
+          "value": 443,
+          "baseline_size": 0,
+          "violated": true
+        }
+      ]
+    },
+    "event_record": {
+      "record_id": "db54512f84c54bf27a9fba71dc5a1d99",
+      "timestamp": "2026-03-25T12:08:00Z",
+      "timestamp_raw": "1774440480",
+      "hostname": null,
+      "source_type": "firewall",
+      "source_origin": "evidence_pack",
+      "source_file": "network/firewall.csv",
+      "event_category": "network",
+      "event_action": "firewall_allow",
+      "event_outcome": "success",
+      "action": "ALLOW",
+      "severity": "info",
+      "event_id": null,
+      "channel": null,
+      "audit_type": null,
+      "user": null,
+      "user_domain": null,
+      "target_user": null,
+      "logon_type": null,
+      "process_name": null,
+      "process_id": null,
+      "parent_process_name": null,
+      "command_line": null,
+      "file_path": null,
+      "src_ip": "10.2.3.2",
+      "src_port": 44100,
+      "dst_ip": "198.51.100.73",
+      "dst_port": 443,
+      "protocol": "tcp",
+      "bytes_in": 1252,
+      "bytes_out": 28015,
+      "bytes_total": 29267,
+      "duration_seconds": null,
+      "rule_id": "permit_vendor_update",
+      "signature": null,
+      "asset": null,
+      "src_zone": "MEDICAL_IOT",
+      "dst_zone": "INTERNET",
+      "tags": [],
+      "source_fields": {
+        "interface": "lan_medical"
+      },
+      "raw_message": "1774440480,10.2.3.2,44100,198.51.100.73,443,TCP,ALLOW,lan_medical,permit_vendor_update,1252,28015",
+      "correlated_events": []
+    },
+    "ioc_hits": [
+      {
+        "indicator": "198.51.100.73",
+        "matched_field": "event_summary.dst_ip",
+        "reputation": "malicious",
+        "categories": [
+          "c2",
+          "beacon",
+          "https_tunnel"
+        ],
+        "first_seen": "2026-02-01T00:00:00Z",
+        "last_seen": "2026-03-25T12:32:17Z",
+        "geolocation": {
+          "country": "NL",
+          "city": "Amsterdam",
+          "asn": "AS206238"
+        },
+        "source_feeds": [
+          "isac-health",
+          "internal-hunt",
+          "threatfox"
+        ],
+        "threat_actor": "HC-RED7-CANDIDATE",
+        "notes": "C2 beacon observed from med-mri-02 (medical segment egress). Matches HC-RED7 IOC cluster.",
+        "ioc_flag": true
+      }
+    ],
+    "correlation_group": "incident_med-mri-02_2026-03-25T12:08:00Z",
+    "correlation_group_size": 2,
+    "grouped": true
+  },
+  {
+    "alert_id": "15958907-99f9-54d9-8ed5-65632b24751e",
+    "generated_at": "2026-03-26T00:00:00Z",
+    "rule_id": "3562834a-1fb4-4e3a-9cda-10b282bc12a8",
+    "rule_file": "012_medical_segment_egress.yml",
+    "rule_title": "Medical Device Segment Egress",
+    "rule_level": "critical",
+    "priority_score": 6.0,
+    "event_ref": {
+      "record_id": "6f39b61fea814e4b71d4d2c901b4a74e",
+      "source": "data/normalized_events.json"
+    },
+    "event_summary": {
+      "timestamp": "2026-03-25T12:20:00Z",
+      "hostname": "med-mri-02",
+      "user": null,
+      "src_ip": "10.2.3.2",
+      "dst_ip": "198.51.100.73",
+      "process_name": null,
+      "canonical_label": "network_connection_outbound",
+      "event_category": "network"
+    },
+    "asset_context": {
+      "hostname": "med-mri-02",
+      "ip": "10.2.3.2",
+      "site": "NORTH",
+      "zone": "MEDICAL_IOT",
+      "role": "MRI Scanner Gateway",
+      "os": "Embedded Linux (vendor managed)",
+      "criticality": "CRITICAL",
+      "data_classification": "PHI",
+      "owner": "robert.kim"
+    },
+    "attack_techniques": [
+      "T1071.001"
+    ],
+    "status": "new",
+    "evidence_hash": "30ec6aeca4b4588b593782943f795156e0bc817fa2d76c050fe364d6faa7e0d3",
+    "duplicate_count": 0,
+    "merged_event_refs": [],
+    "queue_rank": 7,
+    "alert_ref": "alert_00007",
+    "priority_band": "medium",
+    "rule_category": "network",
+    "rule_tags": [
+      "attack.command_and_control",
+      "attack.t1071.001"
+    ],
+    "asset": {
+      "hostname": "med-mri-02",
+      "ip": "10.2.3.2",
+      "site": "NORTH",
+      "zone": "MEDICAL_IOT",
+      "role": "MRI Scanner Gateway",
+      "os": "Embedded Linux (vendor managed)",
+      "criticality": "CRITICAL",
+      "data_classification": "PHI",
+      "owner": "robert.kim",
+      "services": [
+        "DICOM SCP",
+        "Vendor Agent"
+      ],
+      "notes": "GE MRI. Vendor-managed firmware. Limited patching.",
+      "network_zone": "MEDICAL_IOT",
+      "regulated": true
+    },
+    "baseline_host_profile": {
+      "hostname": "med-mri-02",
+      "in_baseline": false,
+      "auth": {
+        "counts": null,
+        "logon_source_zones": {},
+        "max_failures_1h": null,
+        "max_failures_1h_window": 10
+      },
+      "process": {
+        "expected": [],
+        "parent_child_pairs": []
+      },
+      "network": {
+        "destinations": [],
+        "ports": [],
+        "hourly_outbound": null
+      },
+      "file": {
+        "paths": []
+      },
+      "relevant_category": "network"
+    },
+    "baseline_deviation": {
+      "violated": true,
+      "checks": [
+        {
+          "field": "network.destinations",
+          "value": "198.51.100.73",
+          "baseline_size": 0,
+          "violated": true
+        },
+        {
+          "field": "network.ports",
+          "value": 443,
+          "baseline_size": 0,
+          "violated": true
+        }
+      ]
+    },
+    "event_record": {
+      "record_id": "6f39b61fea814e4b71d4d2c901b4a74e",
+      "timestamp": "2026-03-25T12:20:00Z",
+      "timestamp_raw": "1774441200",
+      "hostname": null,
+      "source_type": "firewall",
+      "source_origin": "evidence_pack",
+      "source_file": "network/firewall.csv",
+      "event_category": "network",
+      "event_action": "firewall_allow",
+      "event_outcome": "success",
+      "action": "ALLOW",
+      "severity": "info",
+      "event_id": null,
+      "channel": null,
+      "audit_type": null,
+      "user": null,
+      "user_domain": null,
+      "target_user": null,
+      "logon_type": null,
+      "process_name": null,
+      "process_id": null,
+      "parent_process_name": null,
+      "command_line": null,
+      "file_path": null,
+      "src_ip": "10.2.3.2",
+      "src_port": 57845,
+      "dst_ip": "198.51.100.73",
+      "dst_port": 443,
+      "protocol": "tcp",
+      "bytes_in": 776,
+      "bytes_out": 31254,
+      "bytes_total": 32030,
+      "duration_seconds": null,
+      "rule_id": "permit_vendor_update",
+      "signature": null,
+      "asset": null,
+      "src_zone": "MEDICAL_IOT",
+      "dst_zone": "INTERNET",
+      "tags": [],
+      "source_fields": {
+        "interface": "lan_medical"
+      },
+      "raw_message": "1774441200,10.2.3.2,57845,198.51.100.73,443,TCP,ALLOW,lan_medical,permit_vendor_update,776,31254",
+      "correlated_events": []
+    },
+    "ioc_hits": [
+      {
+        "indicator": "198.51.100.73",
+        "matched_field": "event_summary.dst_ip",
+        "reputation": "malicious",
+        "categories": [
+          "c2",
+          "beacon",
+          "https_tunnel"
+        ],
+        "first_seen": "2026-02-01T00:00:00Z",
+        "last_seen": "2026-03-25T12:32:17Z",
+        "geolocation": {
+          "country": "NL",
+          "city": "Amsterdam",
+          "asn": "AS206238"
+        },
+        "source_feeds": [
+          "isac-health",
+          "internal-hunt",
+          "threatfox"
+        ],
+        "threat_actor": "HC-RED7-CANDIDATE",
+        "notes": "C2 beacon observed from med-mri-02 (medical segment egress). Matches HC-RED7 IOC cluster.",
+        "ioc_flag": true
+      }
+    ],
+    "correlation_group": "incident_med-mri-02_2026-03-25T12:20:00Z",
+    "correlation_group_size": 2,
+    "grouped": true
+  },
+  {
+    "alert_id": "c11d9b7b-fb68-543e-9445-33e93418dc3b",
+    "generated_at": "2026-03-26T00:00:00Z",
+    "rule_id": "ab2971f0-7418-4e90-aa42-7a8f340fbe65",
+    "rule_file": "007_unknown_outbound_destination.yml",
+    "rule_title": "Outbound Connection to Destination Unknown for Host",
+    "rule_level": "medium",
+    "priority_score": 6.0,
+    "event_ref": {
+      "record_id": "6f39b61fea814e4b71d4d2c901b4a74e",
+      "source": "data/normalized_events.json"
+    },
+    "event_summary": {
+      "timestamp": "2026-03-25T12:20:00Z",
+      "hostname": "med-mri-02",
+      "user": null,
+      "src_ip": "10.2.3.2",
+      "dst_ip": "198.51.100.73",
+      "process_name": null,
+      "canonical_label": "network_connection_outbound",
+      "event_category": "network"
+    },
+    "asset_context": {
+      "hostname": "med-mri-02",
+      "ip": "10.2.3.2",
+      "site": "NORTH",
+      "zone": "MEDICAL_IOT",
+      "role": "MRI Scanner Gateway",
+      "os": "Embedded Linux (vendor managed)",
+      "criticality": "CRITICAL",
+      "data_classification": "PHI",
+      "owner": "robert.kim"
+    },
+    "attack_techniques": [
+      "T1071"
+    ],
+    "status": "new",
+    "evidence_hash": "30ec6aeca4b4588b593782943f795156e0bc817fa2d76c050fe364d6faa7e0d3",
+    "duplicate_count": 0,
+    "merged_event_refs": [],
+    "queue_rank": 8,
+    "alert_ref": "alert_00008",
+    "priority_band": "medium",
+    "rule_category": "network",
+    "rule_tags": [
+      "attack.command_and_control",
+      "attack.t1071"
+    ],
+    "asset": {
+      "hostname": "med-mri-02",
+      "ip": "10.2.3.2",
+      "site": "NORTH",
+      "zone": "MEDICAL_IOT",
+      "role": "MRI Scanner Gateway",
+      "os": "Embedded Linux (vendor managed)",
+      "criticality": "CRITICAL",
+      "data_classification": "PHI",
+      "owner": "robert.kim",
+      "services": [
+        "DICOM SCP",
+        "Vendor Agent"
+      ],
+      "notes": "GE MRI. Vendor-managed firmware. Limited patching.",
+      "network_zone": "MEDICAL_IOT",
+      "regulated": true
+    },
+    "baseline_host_profile": {
+      "hostname": "med-mri-02",
+      "in_baseline": false,
+      "auth": {
+        "counts": null,
+        "logon_source_zones": {},
+        "max_failures_1h": null,
+        "max_failures_1h_window": 10
+      },
+      "process": {
+        "expected": [],
+        "parent_child_pairs": []
+      },
+      "network": {
+        "destinations": [],
+        "ports": [],
+        "hourly_outbound": null
+      },
+      "file": {
+        "paths": []
+      },
+      "relevant_category": "network"
+    },
+    "baseline_deviation": {
+      "violated": true,
+      "checks": [
+        {
+          "field": "network.destinations",
+          "value": "198.51.100.73",
+          "baseline_size": 0,
+          "violated": true
+        },
+        {
+          "field": "network.ports",
+          "value": 443,
+          "baseline_size": 0,
+          "violated": true
+        }
+      ]
+    },
+    "event_record": {
+      "record_id": "6f39b61fea814e4b71d4d2c901b4a74e",
+      "timestamp": "2026-03-25T12:20:00Z",
+      "timestamp_raw": "1774441200",
+      "hostname": null,
+      "source_type": "firewall",
+      "source_origin": "evidence_pack",
+      "source_file": "network/firewall.csv",
+      "event_category": "network",
+      "event_action": "firewall_allow",
+      "event_outcome": "success",
+      "action": "ALLOW",
+      "severity": "info",
+      "event_id": null,
+      "channel": null,
+      "audit_type": null,
+      "user": null,
+      "user_domain": null,
+      "target_user": null,
+      "logon_type": null,
+      "process_name": null,
+      "process_id": null,
+      "parent_process_name": null,
+      "command_line": null,
+      "file_path": null,
+      "src_ip": "10.2.3.2",
+      "src_port": 57845,
+      "dst_ip": "198.51.100.73",
+      "dst_port": 443,
+      "protocol": "tcp",
+      "bytes_in": 776,
+      "bytes_out": 31254,
+      "bytes_total": 32030,
+      "duration_seconds": null,
+      "rule_id": "permit_vendor_update",
+      "signature": null,
+      "asset": null,
+      "src_zone": "MEDICAL_IOT",
+      "dst_zone": "INTERNET",
+      "tags": [],
+      "source_fields": {
+        "interface": "lan_medical"
+      },
+      "raw_message": "1774441200,10.2.3.2,57845,198.51.100.73,443,TCP,ALLOW,lan_medical,permit_vendor_update,776,31254",
+      "correlated_events": []
+    },
+    "ioc_hits": [
+      {
+        "indicator": "198.51.100.73",
+        "matched_field": "event_summary.dst_ip",
+        "reputation": "malicious",
+        "categories": [
+          "c2",
+          "beacon",
+          "https_tunnel"
+        ],
+        "first_seen": "2026-02-01T00:00:00Z",
+        "last_seen": "2026-03-25T12:32:17Z",
+        "geolocation": {
+          "country": "NL",
+          "city": "Amsterdam",
+          "asn": "AS206238"
+        },
+        "source_feeds": [
+          "isac-health",
+          "internal-hunt",
+          "threatfox"
+        ],
+        "threat_actor": "HC-RED7-CANDIDATE",
+        "notes": "C2 beacon observed from med-mri-02 (medical segment egress). Matches HC-RED7 IOC cluster.",
+        "ioc_flag": true
+      }
+    ],
+    "correlation_group": "incident_med-mri-02_2026-03-25T12:20:00Z",
+    "correlation_group_size": 2,
+    "grouped": true
+  },
+  {
+    "alert_id": "18c97773-315f-5b75-8404-7d8a74a73284",
+    "generated_at": "2026-03-26T00:00:00Z",
+    "rule_id": "ab2971f0-7418-4e90-aa42-7a8f340fbe65",
+    "rule_file": "007_unknown_outbound_destination.yml",
+    "rule_title": "Outbound Connection to Destination Unknown for Host",
+    "rule_level": "medium",
+    "priority_score": 6.0,
+    "event_ref": {
+      "record_id": "cde6d11fed19030068dd4b13bcf86888",
+      "source": "data/normalized_events.json"
+    },
+    "event_summary": {
+      "timestamp": "2026-03-25T12:32:00Z",
+      "hostname": "med-mri-02",
+      "user": null,
+      "src_ip": "10.2.3.2",
+      "dst_ip": "198.51.100.73",
+      "process_name": null,
+      "canonical_label": "network_connection_outbound",
+      "event_category": "network"
+    },
+    "asset_context": {
+      "hostname": "med-mri-02",
+      "ip": "10.2.3.2",
+      "site": "NORTH",
+      "zone": "MEDICAL_IOT",
+      "role": "MRI Scanner Gateway",
+      "os": "Embedded Linux (vendor managed)",
+      "criticality": "CRITICAL",
+      "data_classification": "PHI",
+      "owner": "robert.kim"
+    },
+    "attack_techniques": [
+      "T1071"
+    ],
+    "status": "new",
+    "evidence_hash": "e84cec056b8ef90e45d3ae179f5e2932b2f66458636f9cd0dfeff1a2380a2c7b",
+    "duplicate_count": 0,
+    "merged_event_refs": [],
+    "queue_rank": 9,
+    "alert_ref": "alert_00009",
+    "priority_band": "medium",
+    "rule_category": "network",
+    "rule_tags": [
+      "attack.command_and_control",
+      "attack.t1071"
+    ],
+    "asset": {
+      "hostname": "med-mri-02",
+      "ip": "10.2.3.2",
+      "site": "NORTH",
+      "zone": "MEDICAL_IOT",
+      "role": "MRI Scanner Gateway",
+      "os": "Embedded Linux (vendor managed)",
+      "criticality": "CRITICAL",
+      "data_classification": "PHI",
+      "owner": "robert.kim",
+      "services": [
+        "DICOM SCP",
+        "Vendor Agent"
+      ],
+      "notes": "GE MRI. Vendor-managed firmware. Limited patching.",
+      "network_zone": "MEDICAL_IOT",
+      "regulated": true
+    },
+    "baseline_host_profile": {
+      "hostname": "med-mri-02",
+      "in_baseline": false,
+      "auth": {
+        "counts": null,
+        "logon_source_zones": {},
+        "max_failures_1h": null,
+        "max_failures_1h_window": 10
+      },
+      "process": {
+        "expected": [],
+        "parent_child_pairs": []
+      },
+      "network": {
+        "destinations": [],
+        "ports": [],
+        "hourly_outbound": null
+      },
+      "file": {
+        "paths": []
+      },
+      "relevant_category": "network"
+    },
+    "baseline_deviation": {
+      "violated": true,
+      "checks": [
+        {
+          "field": "network.destinations",
+          "value": "198.51.100.73",
+          "baseline_size": 0,
+          "violated": true
+        },
+        {
+          "field": "network.ports",
+          "value": 443,
+          "baseline_size": 0,
+          "violated": true
+        }
+      ]
+    },
+    "event_record": {
+      "record_id": "cde6d11fed19030068dd4b13bcf86888",
+      "timestamp": "2026-03-25T12:32:00Z",
+      "timestamp_raw": "1774441920",
+      "hostname": null,
+      "source_type": "firewall",
+      "source_origin": "evidence_pack",
+      "source_file": "network/firewall.csv",
+      "event_category": "network",
+      "event_action": "firewall_allow",
+      "event_outcome": "success",
+      "action": "ALLOW",
+      "severity": "info",
+      "event_id": null,
+      "channel": null,
+      "audit_type": null,
+      "user": null,
+      "user_domain": null,
+      "target_user": null,
+      "logon_type": null,
+      "process_name": null,
+      "process_id": null,
+      "parent_process_name": null,
+      "command_line": null,
+      "file_path": null,
+      "src_ip": "10.2.3.2",
+      "src_port": 43456,
+      "dst_ip": "198.51.100.73",
+      "dst_port": 443,
+      "protocol": "tcp",
+      "bytes_in": 942,
+      "bytes_out": 8263,
+      "bytes_total": 9205,
+      "duration_seconds": null,
+      "rule_id": "permit_vendor_update",
+      "signature": null,
+      "asset": null,
+      "src_zone": "MEDICAL_IOT",
+      "dst_zone": "INTERNET",
+      "tags": [],
+      "source_fields": {
+        "interface": "lan_medical"
+      },
+      "raw_message": "1774441920,10.2.3.2,43456,198.51.100.73,443,TCP,ALLOW,lan_medical,permit_vendor_update,942,8263",
+      "correlated_events": []
+    },
+    "ioc_hits": [
+      {
+        "indicator": "198.51.100.73",
+        "matched_field": "event_summary.dst_ip",
+        "reputation": "malicious",
+        "categories": [
+          "c2",
+          "beacon",
+          "https_tunnel"
+        ],
+        "first_seen": "2026-02-01T00:00:00Z",
+        "last_seen": "2026-03-25T12:32:17Z",
+        "geolocation": {
+          "country": "NL",
+          "city": "Amsterdam",
+          "asn": "AS206238"
+        },
+        "source_feeds": [
+          "isac-health",
+          "internal-hunt",
+          "threatfox"
+        ],
+        "threat_actor": "HC-RED7-CANDIDATE",
+        "notes": "C2 beacon observed from med-mri-02 (medical segment egress). Matches HC-RED7 IOC cluster.",
+        "ioc_flag": true
+      }
+    ],
+    "correlation_group": "incident_med-mri-02_2026-03-25T12:32:00Z",
+    "correlation_group_size": 2,
+    "grouped": true
+  },
+  {
+    "alert_id": "426c9a64-155d-5d02-bd72-65a7716e15f3",
+    "generated_at": "2026-03-26T00:00:00Z",
+    "rule_id": "3562834a-1fb4-4e3a-9cda-10b282bc12a8",
+    "rule_file": "012_medical_segment_egress.yml",
+    "rule_title": "Medical Device Segment Egress",
+    "rule_level": "critical",
+    "priority_score": 6.0,
+    "event_ref": {
+      "record_id": "cde6d11fed19030068dd4b13bcf86888",
+      "source": "data/normalized_events.json"
+    },
+    "event_summary": {
+      "timestamp": "2026-03-25T12:32:00Z",
+      "hostname": "med-mri-02",
+      "user": null,
+      "src_ip": "10.2.3.2",
+      "dst_ip": "198.51.100.73",
+      "process_name": null,
+      "canonical_label": "network_connection_outbound",
+      "event_category": "network"
+    },
+    "asset_context": {
+      "hostname": "med-mri-02",
+      "ip": "10.2.3.2",
+      "site": "NORTH",
+      "zone": "MEDICAL_IOT",
+      "role": "MRI Scanner Gateway",
+      "os": "Embedded Linux (vendor managed)",
+      "criticality": "CRITICAL",
+      "data_classification": "PHI",
+      "owner": "robert.kim"
+    },
+    "attack_techniques": [
+      "T1071.001"
+    ],
+    "status": "new",
+    "evidence_hash": "e84cec056b8ef90e45d3ae179f5e2932b2f66458636f9cd0dfeff1a2380a2c7b",
+    "duplicate_count": 0,
+    "merged_event_refs": [],
+    "queue_rank": 10,
+    "alert_ref": "alert_00010",
+    "priority_band": "medium",
+    "rule_category": "network",
+    "rule_tags": [
+      "attack.command_and_control",
+      "attack.t1071.001"
+    ],
+    "asset": {
+      "hostname": "med-mri-02",
+      "ip": "10.2.3.2",
+      "site": "NORTH",
+      "zone": "MEDICAL_IOT",
+      "role": "MRI Scanner Gateway",
+      "os": "Embedded Linux (vendor managed)",
+      "criticality": "CRITICAL",
+      "data_classification": "PHI",
+      "owner": "robert.kim",
+      "services": [
+        "DICOM SCP",
+        "Vendor Agent"
+      ],
+      "notes": "GE MRI. Vendor-managed firmware. Limited patching.",
+      "network_zone": "MEDICAL_IOT",
+      "regulated": true
+    },
+    "baseline_host_profile": {
+      "hostname": "med-mri-02",
+      "in_baseline": false,
+      "auth": {
+        "counts": null,
+        "logon_source_zones": {},
+        "max_failures_1h": null,
+        "max_failures_1h_window": 10
+      },
+      "process": {
+        "expected": [],
+        "parent_child_pairs": []
+      },
+      "network": {
+        "destinations": [],
+        "ports": [],
+        "hourly_outbound": null
+      },
+      "file": {
+        "paths": []
+      },
+      "relevant_category": "network"
+    },
+    "baseline_deviation": {
+      "violated": true,
+      "checks": [
+        {
+          "field": "network.destinations",
+          "value": "198.51.100.73",
+          "baseline_size": 0,
+          "violated": true
+        },
+        {
+          "field": "network.ports",
+          "value": 443,
+          "baseline_size": 0,
+          "violated": true
+        }
+      ]
+    },
+    "event_record": {
+      "record_id": "cde6d11fed19030068dd4b13bcf86888",
+      "timestamp": "2026-03-25T12:32:00Z",
+      "timestamp_raw": "1774441920",
+      "hostname": null,
+      "source_type": "firewall",
+      "source_origin": "evidence_pack",
+      "source_file": "network/firewall.csv",
+      "event_category": "network",
+      "event_action": "firewall_allow",
+      "event_outcome": "success",
+      "action": "ALLOW",
+      "severity": "info",
+      "event_id": null,
+      "channel": null,
+      "audit_type": null,
+      "user": null,
+      "user_domain": null,
+      "target_user": null,
+      "logon_type": null,
+      "process_name": null,
+      "process_id": null,
+      "parent_process_name": null,
+      "command_line": null,
+      "file_path": null,
+      "src_ip": "10.2.3.2",
+      "src_port": 43456,
+      "dst_ip": "198.51.100.73",
+      "dst_port": 443,
+      "protocol": "tcp",
+      "bytes_in": 942,
+      "bytes_out": 8263,
+      "bytes_total": 9205,
+      "duration_seconds": null,
+      "rule_id": "permit_vendor_update",
+      "signature": null,
+      "asset": null,
+      "src_zone": "MEDICAL_IOT",
+      "dst_zone": "INTERNET",
+      "tags": [],
+      "source_fields": {
+        "interface": "lan_medical"
+      },
+      "raw_message": "1774441920,10.2.3.2,43456,198.51.100.73,443,TCP,ALLOW,lan_medical,permit_vendor_update,942,8263",
+      "correlated_events": []
+    },
+    "ioc_hits": [
+      {
+        "indicator": "198.51.100.73",
+        "matched_field": "event_summary.dst_ip",
+        "reputation": "malicious",
+        "categories": [
+          "c2",
+          "beacon",
+          "https_tunnel"
+        ],
+        "first_seen": "2026-02-01T00:00:00Z",
+        "last_seen": "2026-03-25T12:32:17Z",
+        "geolocation": {
+          "country": "NL",
+          "city": "Amsterdam",
+          "asn": "AS206238"
+        },
+        "source_feeds": [
+          "isac-health",
+          "internal-hunt",
+          "threatfox"
+        ],
+        "threat_actor": "HC-RED7-CANDIDATE",
+        "notes": "C2 beacon observed from med-mri-02 (medical segment egress). Matches HC-RED7 IOC cluster.",
+        "ioc_flag": true
+      }
+    ],
+    "correlation_group": "incident_med-mri-02_2026-03-25T12:32:00Z",
+    "correlation_group_size": 2,
+    "grouped": true
+  },
+  {
+    "alert_id": "46a07016-1510-5f4f-9099-9c6b51fe2c81",
+    "generated_at": "2026-03-26T00:00:00Z",
+    "rule_id": "d3d40e4b-24a1-434f-b1ba-f2ce0de7d525",
+    "rule_file": "003_interpreter_abuse.yml",
+    "rule_title": "Command Interpreter Spawned by Unusual Parent Process",
+    "rule_level": "high",
+    "priority_score": 5.334,
+    "event_ref": {
+      "record_id": "16fcd5ddc0ece251ec47fedafbab7d23",
+      "source": "data/normalized_events.json"
+    },
+    "event_summary": {
+      "timestamp": "2026-03-25T02:20:00Z",
+      "hostname": "clin-ws-07",
+      "user": "p.morales",
+      "src_ip": null,
+      "dst_ip": null,
+      "process_name": "powershell.exe",
+      "canonical_label": "process_start",
+      "event_category": "process"
+    },
+    "asset_context": {
+      "hostname": "clin-ws-07",
+      "ip": "10.1.10.7",
+      "site": "MAIN",
+      "zone": "CLINICAL",
+      "role": "Clinical Workstation",
+      "os": "Windows 11 Enterprise",
+      "criticality": "MEDIUM",
+      "data_classification": "PHI",
+      "owner": "sarah.park"
+    },
+    "attack_techniques": [
+      "T1059.001",
+      "T1059.003"
+    ],
+    "status": "new",
+    "evidence_hash": "5e40e63f01845afe90e57bfe21f9e9b3a06df63d41841b67b48d163d93e0b73b",
+    "duplicate_count": 0,
+    "merged_event_refs": [],
+    "queue_rank": 11,
+    "alert_ref": "alert_00011",
+    "priority_band": "medium",
+    "rule_category": "process",
+    "rule_tags": [
+      "attack.execution",
+      "attack.t1059.001",
+      "attack.t1059.003"
+    ],
+    "asset": {
+      "hostname": "clin-ws-07",
+      "ip": "10.1.10.7",
+      "site": "MAIN",
+      "zone": "CLINICAL",
+      "role": "Clinical Workstation",
+      "os": "Windows 11 Enterprise",
+      "criticality": "MEDIUM",
+      "data_classification": "PHI",
+      "owner": "sarah.park",
+      "services": [
+        "EHR Client",
+        "Sysmon"
+      ],
+      "notes": "Lab technician station, Floor 1",
+      "network_zone": "CLINICAL",
+      "regulated": true
+    },
+    "baseline_host_profile": {
+      "hostname": "clin-ws-07",
+      "in_baseline": true,
+      "auth": {
+        "counts": {
+          "login_success": 936,
+          "login_failure": 0,
+          "logout": 697,
+          "account_lockout": 0,
+          "privilege_escalation": 259
+        },
+        "logon_source_zones": {
+          "ADMIN": 146,
+          "BILLING": 77,
+          "CLINICAL": 391,
+          "DATA": 157,
+          "SERVERS": 165
+        },
+        "max_failures_1h": null,
+        "max_failures_1h_window": 10
+      },
+      "process": {
+        "expected": [
+          "EHRClient.exe",
+          "MsMpEng.exe",
+          "PharmApp.exe",
+          "RuntimeBroker.exe",
+          "chrome.exe",
+          "conhost.exe",
+          "csrss.exe",
+          "dllhost.exe",
+          "explorer.exe",
+          "lsass.exe",
+          "msedge.exe",
+          "spoolsv.exe",
+          "svchost.exe",
+          "taskhostw.exe"
+        ],
+        "parent_child_pairs": [
+          "explorer.exe->EHRClient.exe",
+          "explorer.exe->MsMpEng.exe",
+          "explorer.exe->PharmApp.exe",
+          "explorer.exe->RuntimeBroker.exe",
+          "explorer.exe->chrome.exe",
+          "explorer.exe->conhost.exe",
+          "explorer.exe->dllhost.exe",
+          "explorer.exe->msedge.exe",
+          "explorer.exe->spoolsv.exe",
+          "explorer.exe->taskhostw.exe",
+          "services.exe->svchost.exe",
+          "smss.exe->csrss.exe",
+          "userinit.exe->explorer.exe",
+          "wininit.exe->lsass.exe"
+        ]
+      },
+      "network": {
+        "destinations": [
+          "10.1.1.10",
+          "10.1.1.11",
+          "10.1.1.30",
+          "10.1.1.40",
+          "10.1.1.50",
+          "10.1.10.1",
+          "10.1.10.12",
+          "10.1.10.3",
+          "10.1.10.5",
+          "10.1.10.7",
+          "10.1.11.9",
+          "10.1.12.1",
+          "10.1.12.2",
+          "10.1.2.10",
+          "10.1.2.11",
+          "10.1.2.20",
+          "10.1.2.30",
+          "10.1.2.40",
+          "10.2.1.10",
+          "10.2.1.11",
+          "104.16.51.111",
+          "13.107.42.14",
+          "140.82.112.22",
+          "151.101.65.140",
+          "192.0.2.100",
+          "192.0.2.200",
+          "198.51.100.10",
+          "52.168.112.45",
+          "52.168.112.78"
+        ],
+        "ports": [
+          "22",
+          "25",
+          "53",
+          "80",
+          "88",
+          "135",
+          "389",
+          "443",
+          "445",
+          "636",
+          "993",
+          "1433",
+          "3389",
+          "5432"
+        ],
+        "hourly_outbound": {
+          "mean": 24.6369,
+          "max": 37,
+          "window_hours": 168
+        }
+      },
+      "file": {
+        "paths": []
+      },
+      "relevant_category": "process"
+    },
+    "baseline_deviation": {
+      "violated": true,
+      "checks": [
+        {
+          "field": "process.expected",
+          "value": "powershell.exe",
+          "baseline_size": 14,
+          "violated": true
+        },
+        {
+          "field": "process.parent_child_pairs",
+          "value": "explorer.exe->powershell.exe",
+          "baseline_size": 14,
+          "violated": true
+        }
+      ]
+    },
+    "event_record": {
+      "record_id": "16fcd5ddc0ece251ec47fedafbab7d23",
+      "timestamp": "2026-03-25T02:20:00Z",
+      "timestamp_raw": "2026-03-25T02:20:00Z",
+      "hostname": "clin-ws-07",
+      "source_type": "windows_json",
+      "source_origin": "evidence_pack",
+      "source_file": "windows/sysmon.json",
+      "event_category": "process",
+      "event_action": "process_create",
+      "event_outcome": null,
+      "action": null,
+      "severity": "info",
+      "event_id": 1,
+      "channel": "Microsoft-Windows-Sysmon/Operational",
+      "audit_type": null,
+      "user": "p.morales",
+      "user_domain": "MEDDEFENSE",
+      "target_user": null,
+      "logon_type": null,
+      "process_name": "powershell.exe",
+      "process_id": 8412,
+      "parent_process_name": "explorer.exe",
+      "command_line": "powershell.exe -ExecutionPolicy Bypass -File C:\\Temp\\export_records.ps1",
+      "file_path": null,
+      "src_ip": null,
+      "src_port": null,
+      "dst_ip": null,
+      "dst_port": null,
+      "protocol": null,
+      "bytes_in": null,
+      "bytes_out": null,
+      "bytes_total": null,
+      "duration_seconds": null,
+      "rule_id": null,
+      "signature": null,
+      "asset": {
+        "role": "Clinical Workstation",
+        "criticality": "MEDIUM",
+        "os": "Windows 11 Enterprise",
+        "owner": "sarah.park",
+        "zone": "CLINICAL"
+      },
+      "src_zone": null,
+      "dst_zone": null,
+      "tags": [],
+      "source_fields": {
+        "RuleName": "-",
+        "UtcTime": "2026-03-25T02:20:00Z",
+        "ProcessId": "8412",
+        "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "CommandLine": "powershell.exe -ExecutionPolicy Bypass -File C:\\Temp\\export_records.ps1",
+        "User": "MEDDEFENSE\\p.morales",
+        "IntegrityLevel": "High",
+        "ParentImage": "C:\\Windows\\explorer.exe",
+        "ParentCommandLine": "C:\\Windows\\explorer.exe",
+        "ParentUser": "MEDDEFENSE\\p.morales",
+        "Provider": "Microsoft-Windows-Sysmon"
+      },
+      "raw_message": "Process Create: powershell.exe spawned by explorer.exe",
+      "correlated_events": [
+        {
+          "record_id": "5b0d58f2d1b49979671403c9439c065c",
+          "timestamp": "2026-03-25T02:14:37Z",
+          "hostname": "clin-ws-07",
+          "user": null,
+          "src_ip": null,
+          "dst_ip": null,
+          "dst_port": null,
+          "event_category": "file",
+          "event_action": "network_share_access",
+          "event_outcome": "success",
+          "process_name": null,
+          "source_type": "windows_json"
+        },
+        {
+          "record_id": "82a7d1586c76f7319e81756c4bebf17a",
+          "timestamp": "2026-03-25T02:17:00Z",
+          "hostname": "clin-ws-07",
+          "user": "p.morales",
+          "src_ip": "10.0.1.1",
+          "dst_ip": null,
+          "dst_port": null,
+          "event_category": "authentication",
+          "event_action": "logon",
+          "event_outcome": "success",
+          "process_name": null,
+          "source_type": "windows_json"
+        },
+        {
+          "record_id": "f23a7d346355cd3891a95a3b7461b45e",
+          "timestamp": "2026-03-25T02:17:02Z",
+          "hostname": "clin-ws-07",
+          "user": "p.morales",
+          "src_ip": null,
+          "dst_ip": null,
+          "dst_port": null,
+          "event_category": "authentication",
+          "event_action": "special_privileges_assigned",
+          "event_outcome": "success",
+          "process_name": null,
+          "source_type": "windows_json"
+        },
+        {
+          "record_id": "862b937e2151941c7c55775e8e97a3ad",
+          "timestamp": "2026-03-25T02:17:20Z",
+          "hostname": "clin-ws-07",
+          "user": "m.johnson",
+          "src_ip": "10.1.10.12",
+          "dst_ip": null,
+          "dst_port": null,
+          "event_category": "authentication",
+          "event_action": "logon",
+          "event_outcome": "success",
+          "process_name": null,
+          "source_type": "windows_json"
+        },
+        {
+          "record_id": "5625267ed996b489ef0349bd9f56c29f",
+          "timestamp": "2026-03-25T02:17:48Z",
+          "hostname": "clin-ws-07",
+          "user": "f.lee",
+          "src_ip": "10.1.12.1",
+          "dst_ip": null,
+          "dst_port": null,
+          "event_category": "authentication",
+          "event_action": "logon",
+          "event_outcome": "success",
+          "process_name": null,
+          "source_type": "windows_json"
+        },
+        {
+          "record_id": "b8c90963dbdf7b7938c2a4bd2d781037",
+          "timestamp": "2026-03-25T02:18:23Z",
+          "hostname": "clin-ws-07",
+          "user": null,
+          "src_ip": null,
+          "dst_ip": null,
+          "dst_port": null,
+          "event_category": "file",
+          "event_action": "file_delete",
+          "event_outcome": null,
+          "process_name": null,
+          "source_type": "windows_json"
+        },
+        {
+          "record_id": "1b6a39ab1ef532dec2f230ecc7260204",
+          "timestamp": "2026-03-25T02:19:37Z",
+          "hostname": "clin-ws-07",
+          "user": null,
+          "src_ip": null,
+          "dst_ip": null,
+          "dst_port": null,
+          "event_category": "file",
+          "event_action": "network_share_access",
+          "event_outcome": "success",
+          "process_name": null,
+          "source_type": "windows_json"
+        },
+        {
+          "record_id": "0fda7b0d8663b7973fa53312ddcf0ed6",
+          "timestamp": "2026-03-25T02:19:42Z",
+          "hostname": "clin-ws-07",
+          "user": "a.thompson",
+          "src_ip": "10.1.10.7",
+          "dst_ip": "13.107.42.14",
+          "dst_port": 80,
+          "event_category": "network",
+          "event_action": "network_connection",
+          "event_outcome": null,
+          "process_name": "explorer.exe",
+          "source_type": "windows_json"
+        },
+        {
+          "record_id": "f092581fb7e364ff39c31072958d331f",
+          "timestamp": "2026-03-25T02:20:12Z",
+          "hostname": "clin-ws-07",
+          "user": "p.morales",
+          "src_ip": "10.1.10.7",
+          "dst_ip": "10.1.2.30",
+          "dst_port": 443,
+          "event_category": "network",
+          "event_action": "network_connection",
+          "event_outcome": null,
+          "process_name": "powershell.exe",
+          "source_type": "windows_json"
+        },
+        {
+          "record_id": "1dd54cc4756bd892a355d104646472a8",
+          "timestamp": "2026-03-25T02:21:13Z",
+          "hostname": "clin-ws-07",
+          "user": "y.walker",
+          "src_ip": null,
+          "dst_ip": null,
+          "dst_port": null,
+          "event_category": "process",
+          "event_action": "process_create",
+          "event_outcome": null,
+          "process_name": "csrss.exe",
+          "source_type": "windows_json"
+        },
+        {
+          "record_id": "03f0132c74f3cb1d570a3489e34db038",
+          "timestamp": "2026-03-25T02:22:39Z",
+          "hostname": "clin-ws-07",
+          "user": null,
+          "src_ip": null,
+          "dst_ip": null,
+          "dst_port": null,
+          "event_category": "script",
+          "event_action": "script_block_logged",
+          "event_outcome": null,
+          "process_name": null,
+          "source_type": "windows_json"
+        },
+        {
+          "record_id": "0494052eb96a85012ec42198e7df1199",
+          "timestamp": "2026-03-25T02:23:51Z",
+          "hostname": "clin-ws-03",
+          "user": "p.morales",
+          "src_ip": "10.1.1.10",
+          "dst_ip": null,
+          "dst_port": null,
+          "event_category": "authentication",
+          "event_action": "logon",
+          "event_outcome": "success",
+          "process_name": null,
+          "source_type": "windows_json"
+        },
+        {
+          "record_id": "baaa2b296decc3b077bd1f0c6ffb82ce",
+          "timestamp": "2026-03-25T02:24:05Z",
+          "hostname": "clin-ws-07",
+          "user": null,
+          "src_ip": null,
+          "dst_ip": null,
+          "dst_port": null,
+          "event_category": "script",
+          "event_action": "script_block_logged",
+          "event_outcome": null,
+          "process_name": null,
+          "source_type": "windows_json"
+        },
+        {
+          "record_id": "4505a1c3f0dc6b7e3c65a88fa122c9d7",
+          "timestamp": "2026-03-25T02:24:47Z",
+          "hostname": "clin-ws-07",
+          "user": "e.thomas",
+          "src_ip": "10.1.12.1",
+          "dst_ip": null,
+          "dst_port": null,
+          "event_category": "authentication",
+          "event_action": "logon",
+          "event_outcome": "success",
+          "process_name": null,
+          "source_type": "windows_json"
+        },
+        {
+          "record_id": "d60cedeb115fab490c819aa19d361556",
+          "timestamp": "2026-03-25T02:25:22Z",
+          "hostname": "clin-ws-07",
+          "user": "r.garcia",
+          "src_ip": "10.1.10.7",
+          "dst_ip": "140.82.112.22",
+          "dst_port": 53,
+          "event_category": "network",
+          "event_action": "network_connection",
+          "event_outcome": null,
+          "process_name": "taskhostw.exe",
+          "source_type": "windows_json"
+        },
+        {
+          "record_id": "03699e974c1fab43348b63856a252903",
+          "timestamp": "2026-03-25T02:26:55Z",
+          "hostname": "clin-ws-07",
+          "user": "g.clark",
+          "src_ip": "10.1.1.10",
+          "dst_ip": null,
+          "dst_port": null,
+          "event_category": "authentication",
+          "event_action": "logon",
+          "event_outcome": "success",
+          "process_name": null,
+          "source_type": "windows_json"
+        }
+      ]
+    },
+    "ioc_hits": [],
+    "correlation_group": "incident_clin-ws-07_2026-03-25T02:17:00Z",
+    "correlation_group_size": 2,
+    "grouped": true
+  },
+  {
+    "alert_id": "0e2dc0de-ecda-5c5a-8266-62a1f5af7ecf",
+    "generated_at": "2026-03-26T00:00:00Z",
+    "rule_id": "3bac997f-39ab-43d1-982f-87132593cad2",
+    "rule_file": "tuned/002_windows_offhours_privileged_logon.yml",
+    "rule_title": "Windows Privileged Logon Outside Business Hours (tuned)",
+    "rule_level": "medium",
+    "priority_score": 0.726,
+    "event_ref": {
+      "record_id": "82a7d1586c76f7319e81756c4bebf17a",
+      "source": "data/normalized_events.json"
+    },
+    "event_summary": {
+      "timestamp": "2026-03-25T02:17:00Z",
+      "hostname": "clin-ws-07",
+      "user": "p.morales",
+      "src_ip": "10.0.1.1",
+      "dst_ip": null,
+      "process_name": null,
+      "canonical_label": "login_success",
+      "event_category": "authentication"
+    },
+    "asset_context": {
+      "hostname": "clin-ws-07",
+      "ip": "10.1.10.7",
+      "site": "MAIN",
+      "zone": "CLINICAL",
+      "role": "Clinical Workstation",
+      "os": "Windows 11 Enterprise",
+      "criticality": "MEDIUM",
+      "data_classification": "PHI",
+      "owner": "sarah.park"
+    },
+    "attack_techniques": [
+      "T1078"
+    ],
+    "status": "new",
+    "evidence_hash": "f384c688aa534590dc8d9754b6d71d528dc8f15505a0e7259082f8cf91fbe1f7",
+    "duplicate_count": 0,
+    "merged_event_refs": [],
+    "queue_rank": 12,
+    "alert_ref": "alert_00012",
+    "priority_band": "low",
+    "rule_category": "auth",
+    "rule_tags": [
+      "attack.initial_access",
+      "attack.t1078"
+    ],
+    "asset": {
+      "hostname": "clin-ws-07",
+      "ip": "10.1.10.7",
+      "site": "MAIN",
+      "zone": "CLINICAL",
+      "role": "Clinical Workstation",
+      "os": "Windows 11 Enterprise",
+      "criticality": "MEDIUM",
+      "data_classification": "PHI",
+      "owner": "sarah.park",
+      "services": [
+        "EHR Client",
+        "Sysmon"
+      ],
+      "notes": "Lab technician station, Floor 1",
+      "network_zone": "CLINICAL",
+      "regulated": true
+    },
+    "baseline_host_profile": {
+      "hostname": "clin-ws-07",
+      "in_baseline": true,
+      "auth": {
+        "counts": {
+          "login_success": 936,
+          "login_failure": 0,
+          "logout": 697,
+          "account_lockout": 0,
+          "privilege_escalation": 259
+        },
+        "logon_source_zones": {
+          "ADMIN": 146,
+          "BILLING": 77,
+          "CLINICAL": 391,
+          "DATA": 157,
+          "SERVERS": 165
+        },
+        "max_failures_1h": null,
+        "max_failures_1h_window": 10
+      },
+      "process": {
+        "expected": [
+          "EHRClient.exe",
+          "MsMpEng.exe",
+          "PharmApp.exe",
+          "RuntimeBroker.exe",
+          "chrome.exe",
+          "conhost.exe",
+          "csrss.exe",
+          "dllhost.exe",
+          "explorer.exe",
+          "lsass.exe",
+          "msedge.exe",
+          "spoolsv.exe",
+          "svchost.exe",
+          "taskhostw.exe"
+        ],
+        "parent_child_pairs": [
+          "explorer.exe->EHRClient.exe",
+          "explorer.exe->MsMpEng.exe",
+          "explorer.exe->PharmApp.exe",
+          "explorer.exe->RuntimeBroker.exe",
+          "explorer.exe->chrome.exe",
+          "explorer.exe->conhost.exe",
+          "explorer.exe->dllhost.exe",
+          "explorer.exe->msedge.exe",
+          "explorer.exe->spoolsv.exe",
+          "explorer.exe->taskhostw.exe",
+          "services.exe->svchost.exe",
+          "smss.exe->csrss.exe",
+          "userinit.exe->explorer.exe",
+          "wininit.exe->lsass.exe"
+        ]
+      },
+      "network": {
+        "destinations": [
+          "10.1.1.10",
+          "10.1.1.11",
+          "10.1.1.30",
+          "10.1.1.40",
+          "10.1.1.50",
+          "10.1.10.1",
+          "10.1.10.12",
+          "10.1.10.3",
+          "10.1.10.5",
+          "10.1.10.7",
+          "10.1.11.9",
+          "10.1.12.1",
+          "10.1.12.2",
+          "10.1.2.10",
+          "10.1.2.11",
+          "10.1.2.20",
+          "10.1.2.30",
+          "10.1.2.40",
+          "10.2.1.10",
+          "10.2.1.11",
+          "104.16.51.111",
+          "13.107.42.14",
+          "140.82.112.22",
+          "151.101.65.140",
+          "192.0.2.100",
+          "192.0.2.200",
+          "198.51.100.10",
+          "52.168.112.45",
+          "52.168.112.78"
+        ],
+        "ports": [
+          "22",
+          "25",
+          "53",
+          "80",
+          "88",
+          "135",
+          "389",
+          "443",
+          "445",
+          "636",
+          "993",
+          "1433",
+          "3389",
+          "5432"
+        ],
+        "hourly_outbound": {
+          "mean": 24.6369,
+          "max": 37,
+          "window_hours": 168
+        }
+      },
+      "file": {
+        "paths": []
+      },
+      "relevant_category": "auth"
+    },
+    "baseline_deviation": {
+      "violated": true,
+      "checks": [
+        {
+          "field": "auth.logon_source_zones",
+          "value": "DMZ",
+          "baseline_size": 5,
+          "violated": true
+        },
+        {
+          "field": "auth.known_accounts",
+          "value": "p.morales",
+          "baseline_size": 32,
+          "violated": false
+        }
+      ]
+    },
+    "event_record": {
+      "record_id": "82a7d1586c76f7319e81756c4bebf17a",
+      "timestamp": "2026-03-25T02:17:00Z",
+      "timestamp_raw": "2026-03-25T02:17:00Z",
+      "hostname": "clin-ws-07",
+      "source_type": "windows_json",
+      "source_origin": "evidence_pack",
+      "source_file": "windows/security.json",
+      "event_category": "authentication",
+      "event_action": "logon",
+      "event_outcome": "success",
+      "action": null,
+      "severity": "info",
+      "event_id": 4624,
+      "channel": "Security",
+      "audit_type": null,
+      "user": "p.morales",
+      "user_domain": "MEDDEFENSE",
+      "target_user": null,
+      "logon_type": 10,
+      "process_name": null,
+      "process_id": null,
+      "parent_process_name": null,
+      "command_line": null,
+      "file_path": null,
+      "src_ip": "10.0.1.1",
+      "src_port": 52341,
+      "dst_ip": null,
+      "dst_port": null,
+      "protocol": null,
+      "bytes_in": null,
+      "bytes_out": null,
+      "bytes_total": null,
+      "duration_seconds": null,
+      "rule_id": null,
+      "signature": null,
+      "asset": {
+        "role": "Clinical Workstation",
+        "criticality": "MEDIUM",
+        "os": "Windows 11 Enterprise",
+        "owner": "sarah.park",
+        "zone": "CLINICAL"
+      },
+      "src_zone": "DMZ",
+      "dst_zone": null,
+      "tags": [],
+      "source_fields": {
+        "TargetUserName": "p.morales",
+        "TargetDomainName": "MEDDEFENSE",
+        "LogonType": "10",
+        "IpAddress": "10.0.1.1",
+        "IpPort": "52341",
+        "WorkstationName": "CLIN-WS-07",
+        "Provider": "Microsoft-Windows-Security-Auditing"
+      },
+      "raw_message": "An account was successfully logged on. Subject: p.morales Logon Type: 10",
+      "correlated_events": [
+        {
+          "record_id": "9c85f3d42c9207966915a1bed47a4129",
+          "timestamp": "2026-03-25T02:07:35Z",
+          "hostname": "clin-ws-07",
+          "user": null,
+          "src_ip": null,
+          "dst_ip": null,
+          "dst_port": null,
+          "event_category": "scheduled_task",
+          "event_action": "scheduled_task_updated",
+          "event_outcome": "success",
+          "process_name": null,
+          "source_type": "windows_json"
+        },
+        {
+          "record_id": "43e853a1224106d0261fe773cf727416",
+          "timestamp": "2026-03-25T02:07:43Z",
+          "hostname": "clin-ws-07",
+          "user": "b.martin",
+          "src_ip": null,
+          "dst_ip": null,
+          "dst_port": null,
+          "event_category": "process",
+          "event_action": "process_create",
+          "event_outcome": null,
+          "process_name": "svchost.exe",
+          "source_type": "windows_json"
+        },
+        {
+          "record_id": "602952da4d07cd14386548526eb1bb8d",
+          "timestamp": "2026-03-25T02:08:00Z",
+          "hostname": "clin-ws-07",
+          "user": "n.white",
+          "src_ip": null,
+          "dst_ip": null,
+          "dst_port": null,
+          "event_category": "session",
+          "event_action": "logoff",
+          "event_outcome": "success",
+          "process_name": null,
+          "source_type": "windows_json"
+        },
+        {
+          "record_id": "15372fc5243c726068dee84e282ba3bc",
+          "timestamp": "2026-03-25T02:08:56Z",
+          "hostname": "clin-ws-07",
+          "user": "n.white",
+          "src_ip": null,
+          "dst_ip": null,
+          "dst_port": null,
+          "event_category": "process",
+          "event_action": "process_create",
+          "event_outcome": null,
+          "process_name": "PharmApp.exe",
+          "source_type": "windows_json"
+        },
+        {
+          "record_id": "5b0d58f2d1b49979671403c9439c065c",
+          "timestamp": "2026-03-25T02:14:37Z",
+          "hostname": "clin-ws-07",
+          "user": null,
+          "src_ip": null,
+          "dst_ip": null,
+          "dst_port": null,
+          "event_category": "file",
+          "event_action": "network_share_access",
+          "event_outcome": "success",
+          "process_name": null,
+          "source_type": "windows_json"
+        },
+        {
+          "record_id": "f23a7d346355cd3891a95a3b7461b45e",
+          "timestamp": "2026-03-25T02:17:02Z",
+          "hostname": "clin-ws-07",
+          "user": "p.morales",
+          "src_ip": null,
+          "dst_ip": null,
+          "dst_port": null,
+          "event_category": "authentication",
+          "event_action": "special_privileges_assigned",
+          "event_outcome": "success",
+          "process_name": null,
+          "source_type": "windows_json"
+        },
+        {
+          "record_id": "862b937e2151941c7c55775e8e97a3ad",
+          "timestamp": "2026-03-25T02:17:20Z",
+          "hostname": "clin-ws-07",
+          "user": "m.johnson",
+          "src_ip": "10.1.10.12",
+          "dst_ip": null,
+          "dst_port": null,
+          "event_category": "authentication",
+          "event_action": "logon",
+          "event_outcome": "success",
+          "process_name": null,
+          "source_type": "windows_json"
+        },
+        {
+          "record_id": "5625267ed996b489ef0349bd9f56c29f",
+          "timestamp": "2026-03-25T02:17:48Z",
+          "hostname": "clin-ws-07",
+          "user": "f.lee",
+          "src_ip": "10.1.12.1",
+          "dst_ip": null,
+          "dst_port": null,
+          "event_category": "authentication",
+          "event_action": "logon",
+          "event_outcome": "success",
+          "process_name": null,
+          "source_type": "windows_json"
+        },
+        {
+          "record_id": "b8c90963dbdf7b7938c2a4bd2d781037",
+          "timestamp": "2026-03-25T02:18:23Z",
+          "hostname": "clin-ws-07",
+          "user": null,
+          "src_ip": null,
+          "dst_ip": null,
+          "dst_port": null,
+          "event_category": "file",
+          "event_action": "file_delete",
+          "event_outcome": null,
+          "process_name": null,
+          "source_type": "windows_json"
+        },
+        {
+          "record_id": "1b6a39ab1ef532dec2f230ecc7260204",
+          "timestamp": "2026-03-25T02:19:37Z",
+          "hostname": "clin-ws-07",
+          "user": null,
+          "src_ip": null,
+          "dst_ip": null,
+          "dst_port": null,
+          "event_category": "file",
+          "event_action": "network_share_access",
+          "event_outcome": "success",
+          "process_name": null,
+          "source_type": "windows_json"
+        },
+        {
+          "record_id": "0fda7b0d8663b7973fa53312ddcf0ed6",
+          "timestamp": "2026-03-25T02:19:42Z",
+          "hostname": "clin-ws-07",
+          "user": "a.thompson",
+          "src_ip": "10.1.10.7",
+          "dst_ip": "13.107.42.14",
+          "dst_port": 80,
+          "event_category": "network",
+          "event_action": "network_connection",
+          "event_outcome": null,
+          "process_name": "explorer.exe",
+          "source_type": "windows_json"
+        },
+        {
+          "record_id": "16fcd5ddc0ece251ec47fedafbab7d23",
+          "timestamp": "2026-03-25T02:20:00Z",
+          "hostname": "clin-ws-07",
+          "user": "p.morales",
+          "src_ip": null,
+          "dst_ip": null,
+          "dst_port": null,
+          "event_category": "process",
+          "event_action": "process_create",
+          "event_outcome": null,
+          "process_name": "powershell.exe",
+          "source_type": "windows_json"
+        },
+        {
+          "record_id": "f092581fb7e364ff39c31072958d331f",
+          "timestamp": "2026-03-25T02:20:12Z",
+          "hostname": "clin-ws-07",
+          "user": "p.morales",
+          "src_ip": "10.1.10.7",
+          "dst_ip": "10.1.2.30",
+          "dst_port": 443,
+          "event_category": "network",
+          "event_action": "network_connection",
+          "event_outcome": null,
+          "process_name": "powershell.exe",
+          "source_type": "windows_json"
+        },
+        {
+          "record_id": "1dd54cc4756bd892a355d104646472a8",
+          "timestamp": "2026-03-25T02:21:13Z",
+          "hostname": "clin-ws-07",
+          "user": "y.walker",
+          "src_ip": null,
+          "dst_ip": null,
+          "dst_port": null,
+          "event_category": "process",
+          "event_action": "process_create",
+          "event_outcome": null,
+          "process_name": "csrss.exe",
+          "source_type": "windows_json"
+        },
+        {
+          "record_id": "03f0132c74f3cb1d570a3489e34db038",
+          "timestamp": "2026-03-25T02:22:39Z",
+          "hostname": "clin-ws-07",
+          "user": null,
+          "src_ip": null,
+          "dst_ip": null,
+          "dst_port": null,
+          "event_category": "script",
+          "event_action": "script_block_logged",
+          "event_outcome": null,
+          "process_name": null,
+          "source_type": "windows_json"
+        },
+        {
+          "record_id": "0494052eb96a85012ec42198e7df1199",
+          "timestamp": "2026-03-25T02:23:51Z",
+          "hostname": "clin-ws-03",
+          "user": "p.morales",
+          "src_ip": "10.1.1.10",
+          "dst_ip": null,
+          "dst_port": null,
+          "event_category": "authentication",
+          "event_action": "logon",
+          "event_outcome": "success",
+          "process_name": null,
+          "source_type": "windows_json"
+        },
+        {
+          "record_id": "baaa2b296decc3b077bd1f0c6ffb82ce",
+          "timestamp": "2026-03-25T02:24:05Z",
+          "hostname": "clin-ws-07",
+          "user": null,
+          "src_ip": null,
+          "dst_ip": null,
+          "dst_port": null,
+          "event_category": "script",
+          "event_action": "script_block_logged",
+          "event_outcome": null,
+          "process_name": null,
+          "source_type": "windows_json"
+        },
+        {
+          "record_id": "4505a1c3f0dc6b7e3c65a88fa122c9d7",
+          "timestamp": "2026-03-25T02:24:47Z",
+          "hostname": "clin-ws-07",
+          "user": "e.thomas",
+          "src_ip": "10.1.12.1",
+          "dst_ip": null,
+          "dst_port": null,
+          "event_category": "authentication",
+          "event_action": "logon",
+          "event_outcome": "success",
+          "process_name": null,
+          "source_type": "windows_json"
+        },
+        {
+          "record_id": "d60cedeb115fab490c819aa19d361556",
+          "timestamp": "2026-03-25T02:25:22Z",
+          "hostname": "clin-ws-07",
+          "user": "r.garcia",
+          "src_ip": "10.1.10.7",
+          "dst_ip": "140.82.112.22",
+          "dst_port": 53,
+          "event_category": "network",
+          "event_action": "network_connection",
+          "event_outcome": null,
+          "process_name": "taskhostw.exe",
+          "source_type": "windows_json"
+        },
+        {
+          "record_id": "03699e974c1fab43348b63856a252903",
+          "timestamp": "2026-03-25T02:26:55Z",
+          "hostname": "clin-ws-07",
+          "user": "g.clark",
+          "src_ip": "10.1.1.10",
+          "dst_ip": null,
+          "dst_port": null,
+          "event_category": "authentication",
+          "event_action": "logon",
+          "event_outcome": "success",
+          "process_name": null,
+          "source_type": "windows_json"
+        }
+      ]
+    },
+    "ioc_hits": [],
+    "correlation_group": "incident_clin-ws-07_2026-03-25T02:17:00Z",
+    "correlation_group_size": 2,
+    "grouped": true
+  }
+]
