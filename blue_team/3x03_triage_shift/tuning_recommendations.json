@@ -1,0 +1,20 @@
+{
+  "generated_by": "10-fp_tuning.sh",
+  "min_group_size": 2,
+  "final_false_positives": 0,
+  "recommendations": [],
+  "below_threshold_groups": [],
+  "reversed_false_positives": [
+    {
+      "alert_id": "0e2dc0de-ecda-5c5a-8266-62a1f5af7ecf",
+      "alert_ref": "alert_00012",
+      "rule_file": "tuned/002_windows_offhours_privileged_logon.yml",
+      "fp_ticket": "TKT-B4-a1049b07179b",
+      "fp_reason": "unknown_ip_low_asset",
+      "final_ticket": "TKT-B7-a1049b07179b",
+      "final_classification": "true_positive",
+      "override_reason": "correlated_incident_true_positive",
+      "note": "decision-tree false positive reversed by a later batch; do not tune the rule on this ticket"
+    }
+  ]
+}
