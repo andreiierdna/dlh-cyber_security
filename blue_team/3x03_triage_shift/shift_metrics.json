@@ -1,0 +1,63 @@
+{
+  "generated_by": "12-shift_metrics.sh",
+  "shift_start": "2026-03-26T00:00:00Z",
+  "shift_end": "2026-03-26T04:30:00Z",
+  "queue_size": 12,
+  "tickets_total": 12,
+  "tickets_all_batches": 29,
+  "tickets_by_classification": {
+    "true_positive": 12,
+    "false_positive": 0,
+    "benign": 0,
+    "escalated": 0
+  },
+  "incidents_total": 6,
+  "incidents_escalated": 6,
+  "fp_rate": 0.0,
+  "escalation_ratio": 0.917,
+  "mttd_seconds": 43080.0,
+  "mttr_seconds": 14550.0,
+  "sla_budgets_seconds": {
+    "critical": 900,
+    "high": 1800,
+    "medium": 3600,
+    "low": 86400
+  },
+  "sla_compliance": 100.0,
+  "per_rule_metrics": {
+    "d3d40e4b-24a1-434f-b1ba-f2ce0de7d525": {
+      "rule_file": "003_interpreter_abuse.yml",
+      "tp": 1,
+      "fp": 0,
+      "benign": 0,
+      "fp_rate": 0.0
+    },
+    "ab2971f0-7418-4e90-aa42-7a8f340fbe65": {
+      "rule_file": "007_unknown_outbound_destination.yml",
+      "tp": 5,
+      "fp": 0,
+      "benign": 0,
+      "fp_rate": 0.0
+    },
+    "3562834a-1fb4-4e3a-9cda-10b282bc12a8": {
+      "rule_file": "012_medical_segment_egress.yml",
+      "tp": 5,
+      "fp": 0,
+      "benign": 0,
+      "fp_rate": 0.0
+    },
+    "3bac997f-39ab-43d1-982f-87132593cad2": {
+      "rule_file": "tuned/002_windows_offhours_privileged_logon.yml",
+      "tp": 1,
+      "fp": 0,
+      "benign": 0,
+      "fp_rate": 0.0
+    }
+  },
+  "definitions": {
+    "verdict": "latest ticket per alert; batch 7 overrides supersede",
+    "mttd": "median(generated_at - event timestamp) over true positives",
+    "mttr": "median(created_at - generated_at) over all verdicts",
+    "clock": "ticket created_at follows the simulated shift clock of the batch scripts"
+  }
+}
