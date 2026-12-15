@@ -1,0 +1,85 @@
+{
+  "generated_by": "0-queue_assessment.sh",
+  "queue_path": "alerts/alert_queue.json",
+  "queue_generated_at": "2026-03-26T00:00:00Z",
+  "queue_size": 12,
+  "validation_errors": [],
+  "band_thresholds": {
+    "critical": ">= 20",
+    "high": "10-19.x",
+    "medium": "5-9.x",
+    "low": "< 5"
+  },
+  "by_priority_band": {
+    "critical": 0,
+    "high": 0,
+    "medium": 11,
+    "low": 1
+  },
+  "by_rule": [
+    {
+      "rule_id": "3562834a-1fb4-4e3a-9cda-10b282bc12a8",
+      "rule_file": "012_medical_segment_egress.yml",
+      "rule_title": "Medical Device Segment Egress",
+      "count": 5
+    },
+    {
+      "rule_id": "ab2971f0-7418-4e90-aa42-7a8f340fbe65",
+      "rule_file": "007_unknown_outbound_destination.yml",
+      "rule_title": "Outbound Connection to Destination Unknown for Host",
+      "count": 5
+    },
+    {
+      "rule_id": "3bac997f-39ab-43d1-982f-87132593cad2",
+      "rule_file": "tuned/002_windows_offhours_privileged_logon.yml",
+      "rule_title": "Windows Privileged Logon Outside Business Hours (tuned)",
+      "count": 1
+    },
+    {
+      "rule_id": "d3d40e4b-24a1-434f-b1ba-f2ce0de7d525",
+      "rule_file": "003_interpreter_abuse.yml",
+      "rule_title": "Command Interpreter Spawned by Unusual Parent Process",
+      "count": 1
+    }
+  ],
+  "by_hostname": [
+    {
+      "hostname": "med-mri-02",
+      "count": 10
+    },
+    {
+      "hostname": "clin-ws-07",
+      "count": 2
+    }
+  ],
+  "by_attack_tactic": [
+    {
+      "tactic": "command_and_control",
+      "count": 10
+    },
+    {
+      "tactic": "execution",
+      "count": 1
+    },
+    {
+      "tactic": "initial_access",
+      "count": 1
+    }
+  ],
+  "time_span": {
+    "first": "2026-03-25T02:17:00Z",
+    "last": "2026-03-25T12:32:00Z"
+  },
+  "top_targets": [
+    {
+      "hostname": "med-mri-02",
+      "cumulative_priority_score": 60.0,
+      "alerts": 10
+    },
+    {
+      "hostname": "clin-ws-07",
+      "cumulative_priority_score": 6.06,
+      "alerts": 2
+    }
+  ]
+}
