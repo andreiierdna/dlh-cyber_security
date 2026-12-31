@@ -1,0 +1,49 @@
+{
+  "finding_id": "scenario_c_wazuh_export",
+  "scenario_id": "scenario_c",
+  "interface": "wazuh_export",
+  "investigation_start": "2026-12-31T00:16:29Z",
+  "investigation_end": "2026-12-31T00:16:31Z",
+  "time_to_first_answer_seconds": 1,
+  "actions": [
+    "Navigate to Discover → index meddefense-evidence-2026-03",
+    "Set time range: 2026-03-25T11:00:00Z to 2026-03-25T13:00:00Z",
+    "Type KQL: source.ip:\"10.2.3.2\" AND destination.ip:\"198.51.100.73\"",
+    "Sort by @timestamp ascending",
+    "Note 5 matching flows — consistent 12-minute beacon interval",
+    "Check source.zone field — MEDICAL_IOT (should have no direct internet access)",
+    "Note bytes_out increasing per flow: 8KB, 14KB, 28KB, 42KB, 48KB — data staging pattern",
+    "Count check: trace notes 5 flows; export holds 5 firewall flows + 1 IDS alert (hits_total 6)",
+    "Discrepancy: trace claims bytes_out increasing per flow; documents show 10KB, 26KB, 27KB, 31KB, 8KB"
+  ],
+  "fields_touched": [
+    "@timestamp",
+    "_id",
+    "agent.name",
+    "agent.type",
+    "destination.ip",
+    "destination.zone",
+    "event_data.bytes_out",
+    "full_log",
+    "network.direction",
+    "network.transport",
+    "rule.description",
+    "source.ip",
+    "source.zone"
+  ],
+  "event_refs": [
+    "5161e1a6-6faf-47be-b647-9a6be7f1f34f",
+    "47d9731e-da35-4e02-87c9-14a1d70abd16",
+    "057fb629-deda-4b97-be19-87ed1c8329fa",
+    "e0f33d27-a580-4f7d-9799-d10370ec76f4",
+    "c0973003-dd64-4968-ba70-c5d8c114e8f1",
+    "f425f331-5e21-4533-86b8-423292a59186"
+  ],
+  "attack_techniques": [
+    "T1071.001",
+    "T1041"
+  ],
+  "hypothesis": "10.2.3.2 (MEDICAL_IOT zone) made 5 firewall-allowed connections to 198.51.100.73:443 (INTERNET) every 12 minutes from 11:44Z to 12:32Z, sending 101 KB in total, and the IDS flagged the segment. A medical device must never reach the internet directly, so this is C2 beaconing with probable data exfiltration.",
+  "confidence": "high",
+  "created_at": "2026-12-31T00:16:31Z"
+}
