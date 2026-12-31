@@ -1,0 +1,46 @@
+{
+  "finding_id": "scenario_a_cli",
+  "scenario_id": "scenario_a",
+  "interface": "cli",
+  "investigation_start": "2026-12-31T00:16:07Z",
+  "investigation_end": "2026-12-31T00:16:11Z",
+  "time_to_first_answer_seconds": 4,
+  "actions": [
+    "jq '{host_path, time_window, mitre_techniques}' scenario_a_credential_theft.json",
+    "grep -F '\"hostname\":\"clin-ws-12\"' enriched_events.json | jq -c 'select(.timestamp >= \"2026-03-25T14:22:00Z\" and .timestamp <= \"2026-03-25T14:28:00Z\")' > scope",
+    "jq -s 'map(select(.channel == \"Microsoft-Windows-Sysmon/Operational\" and (.event_id | IN(10, 11, 3)))) | sort_by(.timestamp)' scope",
+    "jq 'map(select(.event_id == 11 and .process_name == \"rundll32.exe\" and .timestamp >= \"2026-03-25T14:22:00Z\")) | first' chain",
+    "jq -s 'map(select(.event_id == 1 and .process_name == \"rundll32.exe\")) | .command_line' scope",
+    "jq 'map(select(.event_id == 3 and (.dst_port | IN(445, 135, 3389, 5985, 5986)) and .timestamp >= \"2026-03-25T14:22:11Z\")) | first' chain",
+    "jq '.assets[] | select(.ip == \"10.1.1.10\") | .hostname' asset_inventory.json"
+  ],
+  "fields_touched": [
+    "hostname",
+    "timestamp",
+    "channel",
+    "event_id",
+    "process_name",
+    "source_fields.TargetImage",
+    "source_fields.GrantedAccess",
+    "file_path",
+    "command_line",
+    "dst_ip",
+    "dst_port",
+    "record_id"
+  ],
+  "event_refs": [
+    "35e92481ffb7a43635d21deb4ad6423f",
+    "43d2325eaac746bb967e9dc7c225dda0",
+    "4847c6bae697a26bf8c3bc6c9955440e",
+    "52da3d4888f10e9066a3cc71583fd89e",
+    "57d606b74a81f07b7b2568cd8b13c027"
+  ],
+  "attack_techniques": [
+    "T1003.001",
+    "T1550.002",
+    "T1021.002"
+  ],
+  "hypothesis": "rundll32.exe opened lsass.exe (GrantedAccess 0x1010) on clin-ws-12 at 14:22:00Z and wrote C:\\Temp\\debug.dmp at 14:22:11Z, an LSASS memory dump. At 14:24:11Z cmd.exe connected to srv-dc-01 (10.1.1.10:445), consistent with reuse of the dumped credentials for lateral movement over SMB.",
+  "confidence": "high",
+  "created_at": "2026-12-31T00:16:11Z"
+}
