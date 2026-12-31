@@ -17,7 +17,7 @@ export LC_ALL=C
 
 ASSETS_DIR="${ASSETS_DIR:-$HOME/3x04_assets}"
 WAZUH_EXPORTS="${WAZUH_EXPORTS:-$ASSETS_DIR/wazuh_exports}"
-RESULTS="$WAZUH_EXPORTS/anchor_search_results.json"
+SEARCH_EXPORT="$WAZUH_EXPORTS/anchor_search_results.json"
 TRACE="$WAZUH_EXPORTS/anchor_dashboard_trace.json"
 MAPPING="$WAZUH_EXPORTS/field_mapping.json"
 
@@ -55,25 +55,25 @@ write_finding() {
 }
 # -----------------------------------------------------------------------------
 
-for f in "$RESULTS" "$TRACE" "$MAPPING"; do [[ -s $f ]] || die "not found: $f"; done
+for f in "$SEARCH_EXPORT" "$TRACE" "$MAPPING"; do [[ -s $f ]] || die "not found: $f"; done
 
 T0=$(clock)
 START=$(iso_now)
 READS=0
 
-echo "reading     : $RESULTS"
+echo "reading     : $SEARCH_EXPORT"
 READS=$((READS + 1))
-HITS=$(jq '.hits_total' "$RESULTS")
-RETURNED=$(jq '.events | length' "$RESULTS")
-KQL=$(jq -r '.query.kql' "$RESULTS")
+HITS=$(jq '.hits_total' "$SEARCH_EXPORT")
+RETURNED=$(jq '.events | length' "$SEARCH_EXPORT")
+KQL=$(jq -r '.query.kql' "$SEARCH_EXPORT")
 echo "hits_total  : $HITS"
 [[ $RETURNED == "$HITS" ]] || echo "returned    : $RETURNED of $HITS hits in the export"
 echo "kql_query   : $KQL"
-echo "time range  : $(jq -r '.query.time_start + " -> " + .query.time_end' "$RESULTS")"
+echo "time range  : $(jq -r '.query.time_start + " -> " + .query.time_end' "$SEARCH_EXPORT")"
 # Export hit order is not chronological: sort before taking first and last.
 read -r FIRST FIRST_IP LAST LAST_IP < <(jq -r '
     .events | sort_by(."@timestamp")
-    | [first."@timestamp", first._source.source.ip, last."@timestamp", last._source.source.ip] | @tsv' "$RESULTS")
+    | [first."@timestamp", first._source.source.ip, last."@timestamp", last._source.source.ip] | @tsv' "$SEARCH_EXPORT")
 TTFA=$(elapsed "$T0")
 echo "first event : $FIRST (source.ip $FIRST_IP)"
 echo "last event  : $LAST (source.ip $LAST_IP)"
@@ -81,7 +81,7 @@ read -r SOURCES TYPES AUTH_HITS < <(jq -r '
     .events | [(map(._source.source.ip) | unique | length),
                (map(._source.agent.type) | unique | join(",")),
                (map(select(._source.user.name != null or (._source.full_log | test("Accepted|Failed password")))) | length)]
-    | @tsv' "$RESULTS")
+    | @tsv' "$SEARCH_EXPORT")
 echo "hit sources : $SOURCES distinct source.ip, agent.type $TYPES, $AUTH_HITS authentication records"
 
 READS=$((READS + 1))
@@ -97,7 +97,7 @@ echo "trace time  : ${EST}s estimated for the browser click path"
 # export (as a hit key or a _source path; user.name is present but null in
 # these firewall hits).
 READS=$((READS + 1))
-jq -r -e --slurpfile r "$RESULTS" '
+jq -r -e --slurpfile r "$SEARCH_EXPORT" '
     def present($f): $r[0].events | any(has($f) or (._source | has($f))
         or ([._source | paths | map(tostring) | join(".")] | index([$f]) != null));
     (.mappings | map({(.normalized): .wazuh}) | add) as $m
@@ -121,14 +121,14 @@ if [[ $AUTH_HITS -eq 0 ]]; then
     act "Look for the accepted root login in the hits: none (all hits are firewall flows; the KQL on destination.ip excludes auth.log records)"
     echo "login result: not in export (0 authentication records among $HITS hits)"
     CONF=medium
-    HYP="$SOURCES external IPs opened $HITS firewall-allowed TCP sessions to SSH on $(jq -r '.events[0]._source.destination.ip' "$RESULTS") between $FIRST and $LAST, a brute force pattern. The export holds no authentication record, so the successful root login named in the dashboard trace cannot be confirmed from this interface."
+    HYP="$SOURCES external IPs opened $HITS firewall-allowed TCP sessions to SSH on $(jq -r '.events[0]._source.destination.ip' "$SEARCH_EXPORT") between $FIRST and $LAST, a brute force pattern. The export holds no authentication record, so the successful root login named in the dashboard trace cannot be confirmed from this interface."
 else
     CONF=high
     HYP="$SOURCES external IPs hit SSH on the target $HITS times between $FIRST and $LAST and the hits include authentication records. The pattern is a brute force with a recorded login outcome."
 fi
 
 FIELDS=$(jq -c '[.fields_examined[], "_id", "full_log", "agent.type"] | unique' "$TRACE")
-REFS=$(jq -c '.events | sort_by(."@timestamp", ._id) | map(._id)' "$RESULTS")
+REFS=$(jq -c '.events | sort_by(."@timestamp", ._id) | map(._id)' "$SEARCH_EXPORT")
 TECHS=$(jq -c '.attack_techniques' "$TRACE")
 
 echo "elapsed     : $(elapsed "$T0") seconds, $READS file reads (first answer after ${TTFA}s)"
