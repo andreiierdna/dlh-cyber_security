@@ -11,6 +11,7 @@
 # investigation had to add (discrepancies, unanswered questions).
 # time_to_first_answer_seconds: wall clock from the first file read until the
 # hit set and its time span are known. event_refs are the Wazuh _id values.
+
 set -euo pipefail
 export LC_ALL=C
 
@@ -65,7 +66,8 @@ READS=$((READS + 1))
 HITS=$(jq '.hits_total' "$RESULTS")
 RETURNED=$(jq '.events | length' "$RESULTS")
 KQL=$(jq -r '.query.kql' "$RESULTS")
-echo "hits_total  : $HITS ($RETURNED returned)"
+echo "hits_total  : $HITS"
+[[ $RETURNED == "$HITS" ]] || echo "returned    : $RETURNED of $HITS hits in the export"
 echo "kql_query   : $KQL"
 echo "time range  : $(jq -r '.query.time_start + " -> " + .query.time_end' "$RESULTS")"
 # Export hit order is not chronological: sort before taking first and last.
@@ -86,24 +88,26 @@ READS=$((READS + 1))
 mapfile -t CLICKS < <(jq -r '.click_path[]' "$TRACE")
 EST=$(jq '.estimated_time_seconds' "$TRACE")
 for step in "${CLICKS[@]}"; do act "$step"; done
-echo "click_path  : ${#CLICKS[@]} steps loaded from dashboard_trace (estimated ${EST}s in a browser)"
+echo "click_path  : ${#CLICKS[@]} steps loaded from dashboard_trace"
+echo "trace time  : ${EST}s estimated for the browser click path"
 
-# Five normalized -> Wazuh translations that carry a value in this export, in
-# analyst priority order, with the value of the first hit as the example.
+# Five normalized -> Wazuh translations (src_ip -> source.ip, hostname ->
+# agent.name, user -> user.name, event_ref -> _id, raw_message -> full_log),
+# taken from field_mapping.json; each Wazuh field must exist in the anchor
+# export (as a hit key or a _source path; user.name is present but null in
+# these firewall hits).
 READS=$((READS + 1))
-jq -r --slurpfile r "$RESULTS" '
-    def val($f): ($r[0].events | sort_by(."@timestamp") | first) as $e
-        | if ($e | has($f)) then $e[$f]
-          elif ($e._source | has($f)) then $e._source[$f]
-          else $e._source | getpath($f | split(".")) end;
+jq -r -e --slurpfile r "$RESULTS" '
+    def present($f): $r[0].events | any(has($f) or (._source | has($f))
+        or ([._source | paths | map(tostring) | join(".")] | index([$f]) != null));
     (.mappings | map({(.normalized): .wazuh}) | add) as $m
-    | ["src_ip", "hostname", "user", "event_ref", "raw_message", "dst_ip", "dst_port", "timestamp"]
-    | map(select($m[.] != null) | {n: ., w: $m[.], v: val($m[.])}
-          | select(.v != null and .v != "" and .v != []))
-    | .[:5] | to_entries[]
+    | ["src_ip", "hostname", "user", "event_ref", "raw_message"]
+    | map({n: ., w: ($m[.] // error("field_mapping.json has no entry for \(.)"))})
+    | map(if present(.w) then . else error("\(.w) does not appear in the anchor export") end)
+    | to_entries[]
     | (if .key == 0 then "field map   : " else "              " end)
-      + "\(.value.n | . + " " * (13 - length)) -> \(.value.w | . + " " * (12 - length)) e.g. \(.value.v | tostring | .[:60])"' \
-    "$MAPPING"
+      + "\(.value.n | . + " " * (13 - length)) -> \(.value.w)"' \
+    "$MAPPING" || die "field mapping check failed"
 
 # The trace narrates a successful root login, but the KQL filters on
 # destination.ip, which auth.log records do not carry: the exported hit set is
