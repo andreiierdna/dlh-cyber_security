@@ -1,0 +1,44 @@
+{
+  "finding_id": "scenario_c_cli",
+  "scenario_id": "scenario_c",
+  "interface": "cli",
+  "investigation_start": "2026-12-31T00:16:18Z",
+  "investigation_end": "2026-12-31T00:16:21Z",
+  "time_to_first_answer_seconds": 1,
+  "actions": [
+    "jq '{host_path, time_window, mitre_techniques, zone_violation}' scenario_c_medical_egress.json",
+    "jq '.assets[] | select(.hostname == \"med-mri-02\") | .ip' asset_inventory.json",
+    "grep -F '\"10.2.3.2\"' network_events.json | jq -c 'select(.src_ip == \"10.2.3.2\" and .dst_ip == \"198.51.100.73\")' > scope",
+    "jq --slurpfile z network_zones.json '\"10.2.3.2\", \"198.51.100.73\" | zone_of($z[0].zones)' + inter_zone_rules lookup",
+    "jq -s 'map(select(.source_type == \"firewall\")) | sort_by(.timestamp) | intervals, bytes_out' scope",
+    "jq '.indicators[\"198.51.100.73\"]' ioc_context.json"
+  ],
+  "fields_touched": [
+    "src_ip",
+    "dst_ip",
+    "dst_port",
+    "source_type",
+    "timestamp",
+    "bytes_out",
+    "signature",
+    "record_id",
+    "zones.cidrs",
+    "inter_zone_rules",
+    "indicators.reputation"
+  ],
+  "event_refs": [
+    "816c38a86b15b581d16184d23be29acf",
+    "b360cf9a991badafac70376c0fef41ff",
+    "61e510ae60fc16d0507f7c531d71727f",
+    "db54512f84c54bf27a9fba71dc5a1d99",
+    "6f39b61fea814e4b71d4d2c901b4a74e",
+    "cde6d11fed19030068dd4b13bcf86888"
+  ],
+  "attack_techniques": [
+    "T1071.001",
+    "T1041"
+  ],
+  "hypothesis": "med-mri-02 (10.2.3.2, MEDICAL_IOT) made 5 firewall-allowed connections to 198.51.100.73:443 every 12 minutes from 11:44Z to 12:32Z, sending 101 KB in total. The destination is malicious (c2,beacon,https_tunnel; HC-RED7-CANDIDATE) in the IOC feed and the zone policy forbids this egress, so this is C2 beaconing with probable data exfiltration from a medical device.",
+  "confidence": "high",
+  "created_at": "2026-12-31T00:16:21Z"
+}
