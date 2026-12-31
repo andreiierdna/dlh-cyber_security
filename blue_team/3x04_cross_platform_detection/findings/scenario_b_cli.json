@@ -1,0 +1,48 @@
+{
+  "finding_id": "scenario_b_cli",
+  "scenario_id": "scenario_b",
+  "interface": "cli",
+  "investigation_start": "2026-12-31T00:16:12Z",
+  "investigation_end": "2026-12-31T00:16:18Z",
+  "time_to_first_answer_seconds": 4,
+  "actions": [
+    "jq '{host_path, time_window, mitre_techniques, ambiguity_note}' scenario_b_offhours_phi.json",
+    "jq '.assets[] | select(.hostname == \"clin-ws-07\") | {criticality, data_classification}' asset_inventory.json",
+    "grep -F '\"hostname\":\"clin-ws-07\"' enriched_events.json | jq -c 'select(.timestamp >= \"2026-03-25T02:17:00Z\" and .timestamp <= \"2026-03-25T02:23:00Z\")' > scope",
+    "jq -s 'map(select((.channel == \"Security\" and (.event_id | IN(4624, 4672))) or (.channel | test(\"Sysmon\")) and .event_id == 1)) | sort_by(.timestamp)' scope",
+    "jq '.assets[] | select(.ip == \"10.0.1.1\") | .hostname' asset_inventory.json",
+    "jq -s 'map(select(.event_id == 3 and .process_name == \"powershell.exe\" and .timestamp >= \"2026-03-25T02:20:00Z\"))' scope | asset_inventory.json join on dst_ip",
+    "jq '[.. | .clinical_access_whitelist? // empty | .[]] | unique' risk_register.json",
+    "Ambiguity (scenario manifest): p.morales is the CISO and IS authorized for EHR access, but the off-hours timing + ExecutionPolicy Bypass warrants escalation. This is the classic FP/TP grey zone — document your reasoning."
+  ],
+  "fields_touched": [
+    "hostname",
+    "timestamp",
+    "channel",
+    "event_id",
+    "user",
+    "logon_type",
+    "src_ip",
+    "source_fields.PrivilegeList",
+    "process_name",
+    "command_line",
+    "dst_ip",
+    "dst_port",
+    "dst_zone",
+    "asset.criticality",
+    "record_id"
+  ],
+  "event_refs": [
+    "16fcd5ddc0ece251ec47fedafbab7d23",
+    "82a7d1586c76f7319e81756c4bebf17a",
+    "f092581fb7e364ff39c31072958d331f",
+    "f23a7d346355cd3891a95a3b7461b45e"
+  ],
+  "attack_techniques": [
+    "T1078.002",
+    "T1059.001"
+  ],
+  "hypothesis": "p.morales logged on to PHI workstation clin-ws-07 (RemoteInteractive, from vpn-gw-01) at 02:17:00Z, outside business hours, received SeBackupPrivilege SeRestorePrivilege and ran powershell.exe -ExecutionPolicy Bypass -File C:\\Temp\\export_records.ps1, which connected to srv-ehr-01 (PHI):443. Although the account is on the clinical access whitelist, the off-hours timing and the execution policy bypass make this a probable misuse of valid privileged credentials that must be escalated.",
+  "confidence": "medium",
+  "created_at": "2026-12-31T00:16:18Z"
+}
