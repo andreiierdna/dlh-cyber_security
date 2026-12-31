@@ -1,1 +1,0 @@
-1-wazuh_workspace.sh
